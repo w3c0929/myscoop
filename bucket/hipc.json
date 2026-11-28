@@ -1,10 +1,18 @@
 {
-    "version": "5.6.6.174a",
+    "version": "6.0.9.231",
     "description": "HiPC - PC assistant and remote control tool",
     "license": {
         "identifier": "Freeware"
     },
-    "url": "https://github.com/w3c0929/myscoop/releases/download/v5.6.6.174a-hipc/hipc-5.6.6.174a.exe",
-    "hash": "sha256:e7dea8db39bea88bd03c83280b9538d1985e2075611d81f8c24747256d9a6c47",
-    "post_install": "Start-Process \"$dir\\hipc-5.6.6.174a.exe\""
+    "url": "https://github.com/w3c0929/myscoop/releases/download/vHiPC/HiPC_6.0.9.231.exe",
+    "hash": "sha256:d90ea5da46db74d339ea28cc9a2a688e6e63f88e9b4e91f2ac1c2b204d18c36c",
+    "post_install": "$e = Get-ChildItem \"$dir\\HiPC*.exe\" | Select-Object -First 1; if ($e) { Start-Process $e.FullName }",
+    "autoupdate": {
+        "url": "https://github.com/w3c0929/myscoop/releases/download/vHiPC/HiPC_$version.exe"
+    },
+    "notes": [
+        "多版本自托管（同 hcsstudio 模式）：固定 tag vHiPC 下挂各版本 exe（HiPC_<版本>.exe），autoupdate 用 $version 模板。",
+        "安装指定版本：scoop install myscoop/hipc@<版本>。旧版 5.6.6.174a 已迁移到 vHiPC（HiPC_5.6.6.174a.exe），@5.6.6.174a 可用。",
+        "scoop 下载后自动启动安装器（post_install 通配 HiPC*.exe），用户手动完成安装。"
+    ]
 }
