@@ -71,7 +71,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 3 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | 官方 release 便携 zip | 0.5.2 | 2026-11-22 | 2026-11-22 |
 | 4 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | 官方 release 便携 zip（仅 x64） | 1.7.7-20261124 | 2026-11-22 | 2026-11-24 |
 | 5 | [Winc](https://winc.si) — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB） | `scoop install winc` | 官方 release 便携 zip（仅 x64） | 0.1.970 | 2026-11-22 | 2026-11-25 |
-| 6 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | 官方 release 便携 zip（自建构建仓库 w3c0929/MyKeymap） | 2.0-beta34 | 2026-10-10 | 2026-11-21 |
+| 6 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | 官方 release 便携 zip（自建构建仓库 w3c0929/MyKeymap） | 2.0-beta35 | 2026-10-10 | 2026-11-28 |
 | 7 | [Quiet.md](https://github.com/s1dashu/quiet-md) — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先 | `scoop install quietmd` | 官方 release Inno 安装包（解包为便携） | 0.2.0 | 2026-11-21 | 2026-11-28 |
 | 8 | [Atrium Desktop](https://github.com/wynter-yaxley/atrium-desktop) — Windows 11 原生玻璃质感桌面：浮动任务栏与桌面小组件，实时折射效果 | `scoop install atrium` | 官方 release 便携 zip（仅 x64） | 3.0.0 | 2026-11-20 | 2026-11-25 |
 | 9 | [MoJian3D](https://github.com/LingCore/MoJian3D-Downloads) — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型 | `scoop install mojian3d` | 官方 release 便携 zip（仅 x64） | 0.1.6 | 2026-11-20 | 2026-11-20 |
@@ -192,7 +192,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 21 | UltraISO Premium — 软碟通光盘映像制作编辑转换工具 | `scoop install ultraiso` | 单 exe 手动安装 | 9.7.0 | 2026-10-10 | 2026-10-10 |
 | 22 | [EdgeBlock](https://www.sordum.org/edge-blocker/) — Edge 浏览器禁用/启用工具 | `scoop install edgeblock` | zip 便携解压即用 | 2.0 | 2026-10-10 | 2026-10-10 |
 | 23 | DingTalk Downloader — 钉钉下载工具 | `scoop install dingtalk-downloader` | 单 exe 手动安装 | 1.0.0.10 | 2026-10-10 | 2026-10-10 |
-| 24 | HiPC — 电脑助手远程控制工具 | `scoop install hipc` | 单 exe 手动安装 | 5.6.6.174a | 2026-10-10 | 2026-10-10 |
+| 24 | HiPC — 电脑助手远程控制工具 | `scoop install hipc` | 多版本自托管 exe（固定 tag + $version 模板，手动安装） | 6.0.9.231 | 2026-10-10 | 2026-11-28 |
 | 25 | QQ — 腾讯即时通讯客户端 | `scoop install qq` | 单 exe 手动安装 | 9.9.31 | 2026-10-10 | 2026-10-10 |
 | 26 | 企业微信 WeCom — 腾讯企业通讯平台 | `scoop install wecom` | 单 exe 手动安装 | 5.0.9.6029 | 2026-10-10 | 2026-10-10 |
 | 27 | waifu2x-caffe — 图片无损放大超分辨率工具 | `scoop install waifu2x-caffe` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |

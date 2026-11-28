@@ -248,6 +248,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 
 - **mykeymap 更新 v2.0-beta34（2026-11-21）**：tag `v2.0-beta34`，资产仍为 `mykeymap.zip`（10.5MB，无版本号），API digest `sha256:1a1b7f1e…`；该版本新增「文字编辑相关」4 个快捷键（Alt+Esc / Alt+Shift+Esc / Win+Home / Ctrl+Shift+Esc）。同日按铁律 22 修正 README 第三方表 3 处跳转链接：mykeymap→`w3c0929/MyKeymap`、quietmd→`s1dashu/quiet-md`、windinput→`huanfeng/WindInput`（全表复审：84 一致 / 0 不一致 / 9 例外）。
 
+- **mykeymap 更新 v2.0-beta35（2026-11-28）**：修复「启动程序/激活窗口」在目标程序不存在时导致**整机键鼠卡死**——原 `ShellRun` 用 `Shell.Application` 的 `ShellExecute`，目标缺失时弹出模态错误并永久阻塞热键线程（钩子缓冲全部输入，报错框也无法点击）；改为 `ShellExecuteExW` + `SEE_MASK_FLAG_NO_UI`，失败立即抛错 → `RunPrograms` catch 显示 ToolTip「找不到程序」并还原焦点。隔离测试（无钩子）：旧实现 15s 挂起，新实现 0ms 返回错误 2；缺路径/相对路径/有效程序/文件夹/失效 WindowsApps 路径 5 个场景均 <300ms 无卡死。资产 `mykeymap.zip` 10,505,803 字节，digest `sha256:fef7a019…91379e`；清单 version/url/hash 同步。
+
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
 - **新增收录 winc（Winc 0.1.857）（2026-11-22）**：用户提供 `bucket/winc.json` 并已自行验证安装。复核发现一处错误：清单把 `winc-arch-repo-v0.1.857.zip` 同时当作 32bit 与 arm64 的 Windows 包，实测该 zip 内容是 **Arch Linux 仓库包**（`install-arch.sh`、`x86_64/winc-0.1.857-1-x86_64.pkg.tar.zst`、`deeix-ai-winc.db` 与 GPG 签名），官方 Windows 构建**只有 x64**（portable/setup/msi 三种，均列在官方 SHA256SUMS 中，而 arch-repo 不在其列）。修正为仅 64bit 的 portable zip（`Winc-0.1.857-windows-x64-portable.zip`，sha256 `8958cc75…` 与官方 SHA256SUMS 一致），`autoupdate.hash` 指向官方 `SHA256SUMS`，notes 注明 arch-repo 的真实身份。
@@ -334,6 +336,8 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 - **README 通用方式说明修正（2026-11-28）**：用户指出"首次运行前同样需要先执行上面的执行策略命令"有误——两条通用命令开头已包含 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force`。改为"命令中已包含执行策略设置…若因组策略限制导致设置失败，请先按上方说明手动执行一次"。
 
 - **README 通用方式标注 Win7 前置条件（2026-11-28）**：标题改为"通用方式（Windows 10 / 11 / 7 通用，无需手动下载脚本），win7需先安装 WMF 5.1"。背景：用户曾提议在 Win7 段加 `irm ... -OutFile zip; & zip` 一条命令下载 WMF——分析否决：Win7 原生 PowerShell 2.0 无 `irm`（PS3+ 才有，正是要装 WMF 的原因）、`& zip` 不能执行（需解压后运行 MSU）、PS2 的 .NET 2.0 不支持 TLS 1.2（下载 GitHub 大概率失败），故保持浏览器下载方式并标注前置条件。
+
+- **hipc 迁移为多版本自托管（2026-11-28）**：原清单每版本一个 tag（`v5.6.6.174a-hipc`，资产 `hipc-5.6.6.174a.exe`），迁移为固定 tag **`vHiPC`** 多版本管理（参考 hcsstudio）：上传 `HiPC_6.0.9.231.exe`（131,091,752 字节，sha256 `d90ea5da…`，PE 信息 CompanyName `Hipc.cn` / FileVersion 6.0.9.231）与迁移旧版 `HiPC_5.6.6.174a.exe`（3,033,944 字节，sha256 `e7dea8db…` 与旧清单一致，下载自旧 release 后重命名）→ 删除旧 release/tag（`gh release delete v5.6.6.174a-hipc --cleanup-tag`）。清单：version 6.0.9.231、url 指向 `vHiPC/HiPC_6.0.9.231.exe`、autoupdate `vHiPC/HiPC_$version.exe`（`scoop install myscoop/hipc@<版本>` 可用）、`post_install` 改为通配 `HiPC*.exe`（升版后文件名变化仍能启动安装器）。README 本地维护行同步（类型"多版本自托管 exe（固定 tag + $version 模板，手动安装）"，版本 6.0.9.231，更新 2026-11-28）。核对：release 数量 86 == 本地维护 86，`--check` 一致。未实测安装（131MB 安装器会启动 GUI 安装流程；release digest、本地文件、清单 hash 三方一致）。
 
 ## Scoop 工具箱脚本（智能模式Scoop(3).ps1）
 
