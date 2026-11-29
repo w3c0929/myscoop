@@ -1,5 +1,5 @@
 {
-    "version": "4.0.44",
+    "version": "4.0.45",
     "description": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode, OpenClaw, Grok Build & Hermes Agent. Only official website: ccswitch.io",
     "homepage": "https://ccswitch.io",
     "license": "MIT",
@@ -8,16 +8,16 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.44/CC-Switch-v4.0.44-Windows-Portable.zip",
-            "hash": "sha256:ebd4b6430424aacb520f6675b4d20277e6b1104cf075b0b2914f577ef28cab40"
+            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Windows-Portable.zip",
+            "hash": "sha256:67e042421b02f8ec379bce1e50ed7dbe543150c76e2501bfcf0a297a7f5feb24"
         },
         "64bit": {
-            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.44/CC-Switch-v4.0.44-Windows-Portable.zip",
-            "hash": "sha256:ebd4b6430424aacb520f6675b4d20277e6b1104cf075b0b2914f577ef28cab40"
+            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Windows-Portable.zip",
+            "hash": "sha256:67e042421b02f8ec379bce1e50ed7dbe543150c76e2501bfcf0a297a7f5feb24"
         },
         "arm64": {
-            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.44/CC-Switch-v4.0.44-Windows-arm64-Portable.zip",
-            "hash": "sha256:2a57f5c1fcfaedbddec6cea0cf680c3a07c0227ce898b590905af81ec4ab864e"
+            "url": "https://github.com/farion1231/cc-switch/releases/download/v4.0.45/CC-Switch-v4.0.45-Windows-arm64-Portable.zip",
+            "hash": "sha256:10b08f80d25b28778f2d3700e615b491b9c6348ecbcc58cc9f28d83a90290ca8"
         }
     },
     "autoupdate": {

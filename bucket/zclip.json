@@ -1,16 +1,16 @@
 {
-    "version": "2.9.0",
+    "version": "2.10.0",
     "description": "本地、离线、无订阅的 Windows 视频剪辑器｜A local-first, offline Windows video editor",
     "homepage": "https://github.com/zJay26/zClip",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/zJay26/zClip"
     },
-    "url": "https://github.com/zJay26/zClip/releases/download/v2.9.0/zClip.Setup.2.9.0.exe",
+    "url": "https://github.com/zJay26/zClip/releases/download/v2.10.0/zClip.Setup.2.10.0.exe",
     "autoupdate": {
         "url": "https://github.com/zJay26/zClip/releases/download/v$version/zClip.Setup.$version.exe"
     },
-    "hash": "sha256:72fb22adf4ab9e908fa3b12c9e80522604da7875c621f27748b4adb2c3428115",
+    "hash": "sha256:a693c01d8e44ebe713a64488b7e2daafcbd20f5d6c505f5d4bda58a972906900",
     "bin": "zClip.exe",
     "shortcuts": [
         [
