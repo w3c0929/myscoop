@@ -1,16 +1,16 @@
 {
-    "version": "1.7.78",
+    "version": "1.7.79",
     "description": "知语输入法 - from github",
     "homepage": "https://github.com/w3c0929/zhiyi_ime",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/w3c0929/zhiyi_ime"
     },
-    "url": "https://github.com/w3c0929/zhiyi_ime/releases/download/v1.7.78/zhiyu-v1.7.78-setup.exe",
+    "url": "https://github.com/w3c0929/zhiyi_ime/releases/download/v1.7.79/zhiyu-v1.7.79-setup.exe",
     "autoupdate": {
         "url": "https://github.com/w3c0929/zhiyi_ime/releases/download/v$version/zhiyu-v$version-setup.exe"
     },
-    "hash": "sha256:122b0d2d12bf2ce4cf5a94447bfcf0460e743c7cabbcba531b82d8f2c9ca0c43",
+    "hash": "sha256:04f1bd3bd5733260ce7e55e4bb84148d92574057fa9e772c7342e0cf6ffca8cd",
     "installer": {
         "script": [
             "New-Item -ItemType Directory -Force $persist_dir | Out-Null",
