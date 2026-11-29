@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-11-25）
+## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 184 款
+- **收录软件总数**: 185 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 98 款
+- **第三方官方（引用原项目 Release）**: 99 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -340,6 +340,8 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 - **hipc 迁移为多版本自托管（2026-11-28）**：原清单每版本一个 tag（`v5.6.6.174a-hipc`，资产 `hipc-5.6.6.174a.exe`），迁移为固定 tag **`vHiPC`** 多版本管理（参考 hcsstudio）：上传 `HiPC_6.0.9.231.exe`（131,091,752 字节，sha256 `d90ea5da…`，PE 信息 CompanyName `Hipc.cn` / FileVersion 6.0.9.231）与迁移旧版 `HiPC_5.6.6.174a.exe`（3,033,944 字节，sha256 `e7dea8db…` 与旧清单一致，下载自旧 release 后重命名）→ 删除旧 release/tag（`gh release delete v5.6.6.174a-hipc --cleanup-tag`）。清单：version 6.0.9.231、url 指向 `vHiPC/HiPC_6.0.9.231.exe`、autoupdate `vHiPC/HiPC_$version.exe`（`scoop install myscoop/hipc@<版本>` 可用）、`post_install` 改为通配 `HiPC*.exe`（升版后文件名变化仍能启动安装器）。README 本地维护行同步（类型"多版本自托管 exe（固定 tag + $version 模板，手动安装）"，版本 6.0.9.231，更新 2026-11-28）。核对：release 数量 86 == 本地维护 86，`--check` 一致。未实测安装（131MB 安装器会启动 GUI 安装流程；release digest、本地文件、清单 hash 三方一致）。
 
 - **修复 minidock 2.9.0 上游改打包方式（2026-11-29）**：CI 告警 `[警告] minidock.json: 无法匹配`。上游 2.9.0 把主资产从 `MiniDock-2.9.0.exe` 改为 **`MiniDock-2.9.0-portable.zip`**（zip 扁平结构：`MiniDock-2.9.0.exe` 313KB + 新增 `minidock_tap.dll` 157KB），模板 `MiniDock-$version.exe` 匹配失败（前缀 `MiniDock` 仅 8 字符 <12、后缀 `.exe` vs `.zip` 家族不同，两道护栏均拒绝）。修复：url 指向 portable.zip（digest `sha256:dec93f22…`）、模板改 `MiniDock-$version-portable.zip`、保留 `pre_install` 通配重命名（`MiniDock*.exe` → 固定 `MiniDock.exe`，dll 留在 $dir 根）。实测 `scoop update minidock`（2.8.8→2.9.0）：解压出 exe+dll → 重命名 `MiniDock.exe` ✓、shim/快捷方式正常。notes/README 同步（版本 2.9.0、类型"zip 官方 release（portable.zip，安装时重命名为固定 bin）"、更新 2026-11-29）。**为什么经常变动**：上游资产命名无稳定约定（2.8.2 固定资产名 `MiniDock.exe` → 2.8.8 带版本 exe → 2.9.0 portable.zip），每次改名 CI 的"无法匹配"护栏会告警并跳过（不写坏清单），需人工适配模板——已记入 notes。
+
+- **is_windows_asset 排除 .pkg + 收录 elyoffice（2026-11-29）**：用户 `--add https://github.com/ELY-Open-Source/ElyOffice.git --name elyoffice --dl` 生成的清单把 **macOS 的 `.pkg`**（`ElyOffice-0.1.18-x86_64.pkg` / `-arm64.pkg`，名字无 mac 标识）当成 Windows 资产（得分 0 / -5）并**压过真正的 `ElyOffice-0.1.18-windows-x86_64-setup.exe`（-10 分）**，清单 64bit/arm64 都指向 pkg。修复：`is_windows_asset` 增加 `.pkg`/`.mpkg` 排除（endswith 判断，避免 `.pkg` 子串误伤）。重新生成后正确选中 `ElyOffice-0.1.18-windows-x86_64-setup.exe`（270.5MB，digest `sha256:ca923097…`，NSIS → 7z 解包 pre_install）；套件解包出 17 个 exe（Doc/Mail/Mark/PDF/Show/Table/Tree 七应用 + 各 `*-start` + `ely-login` + 两个 worker）→ bin 暴露 7 个 `ely-*-start.exe` + `ely-login.exe`，shortcuts 给七个应用（名称区分），worker 不暴露。实测 `scoop install elyoffice` 成功（hash OK → pre_install 解包 → shims/快捷方式）。README 第三方官方表置顶 + 全表重编号（98→99），计数 184→185。回归测试 `tools/test_guards.py` 增加 `.pkg`/`.mpkg` 用例。
 
 ## Scoop 工具箱脚本（智能模式Scoop(3).ps1）
 

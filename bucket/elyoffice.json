@@ -1,0 +1,63 @@
+{
+    "version": "0.1.18",
+    "description": "Ely Office: offline-first desktop apps in Rust and GPUI",
+    "homepage": "https://office.elygpui.com",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/ELY-Open-Source/ElyOffice"
+    },
+    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.18/ElyOffice-0.1.18-windows-x86_64-setup.exe",
+    "autoupdate": {
+        "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe"
+    },
+    "hash": "sha256:ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967",
+    "bin": [
+        "ely-login.exe",
+        "ely-doc-start.exe",
+        "ely-mail-start.exe",
+        "ely-mark-start.exe",
+        "ely-pdf-start.exe",
+        "ely-show-start.exe",
+        "ely-table-start.exe",
+        "ely-tree-start.exe"
+    ],
+    "shortcuts": [
+        [
+            "ely-doc-start.exe",
+            "Ely Office - Doc"
+        ],
+        [
+            "ely-mail-start.exe",
+            "Ely Office - Mail"
+        ],
+        [
+            "ely-mark-start.exe",
+            "Ely Office - Mark"
+        ],
+        [
+            "ely-pdf-start.exe",
+            "Ely Office - PDF"
+        ],
+        [
+            "ely-show-start.exe",
+            "Ely Office - Show"
+        ],
+        [
+            "ely-table-start.exe",
+            "Ely Office - Table"
+        ],
+        [
+            "ely-tree-start.exe",
+            "Ely Office - Tree"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ],
+    "notes": [
+        "Ely Office 是 Rust + GPUI 的离线办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用），官方只有 NSIS 安装包，pre_install 用 7z 解包为便携。",
+        "bin/shortcuts 暴露各应用启动器（ely-*-start.exe）与登录入口 ely-login.exe；ely-lok-worker / ely-pdf-worker 为后台组件，不暴露。"
+    ]
+}

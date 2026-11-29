@@ -667,6 +667,12 @@ def is_windows_asset(name):
     # 明确排除非 Windows 格式
     if any(m in lower for m in [".dmg", ".appimage", ".rpm", ".deb", ".apk", ".bundle"]):
         return False
+    # macOS 安装包 .pkg/.mpkg（用 endswith，避免 ".pkg" 子串误伤）：
+    # 教训：ElyOffice 的 ElyOffice-0.1.18-x86_64.pkg / -arm64.pkg 名字里没有 mac 标识，
+    # 被当成 Windows 资产（0/-5 分）压过真正的 -windows-x86_64-setup.exe（-10 分），
+    # 生成的清单把 macOS 包写进 64bit/arm64。
+    if lower.endswith((".pkg", ".mpkg")):
+        return False
     # 排除源码包/校验与元数据文件
     # .minisig 要单独列出：它以 ".minisig" 结尾，不匹配下面的 ".sig"
     # （教训：quiet-md 的 *-setup.exe.minisig 含 x64 拿到 +2 分，把真正的 setup.exe（-8 分）挤掉）
