@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 187 款
+- **收录软件总数**: 188 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 101 款
+- **第三方官方（引用原项目 Release）**: 102 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -354,6 +354,8 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 - **新增收录 yisheng（译声实时翻译 0.11.0）（2026-11-29）**：第三方官方 `kayson-39/yisheng-releases`（MIT，release-only 仓库），免费开源的 Windows 多语种实时语音识别与字幕翻译工具（系统声音采集、本地离线识别，无需 API 密钥）。用户提供 `bucket/yisheng.json` 并已自行验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.11.0`（2026-11-26）为 latest 正式版（prerelease=false，checkver 不会被改坏）；资产 `yisheng-setup-0.11.0.exe`（1,518,828,005 字节 ≈ 1.41GB，含内置离线 ASR/翻译模型与运行环境）的 GitHub digest `sha256:52776ffd0bd8687ac1c9795d4cda60681433008c637d44a9d85698f68b1413b6` 与清单 hash **逐字一致**；`autoupdate` 模板 `v$version/yisheng-setup-$version.exe` 与资产命名一致；字段齐全（`innosetup: true`、bin/shortcuts `译声实时翻译.exe`，上游 README 标注仅 Windows x64；description 中文符合规则 7"第三方官方保持上游原样"）。未下载/未安装。README 第三方官方表置顶 + 全表重编号（100→101），计数 186→187。
 
 - **zhiyuime 升级至 1.7.79（2026-11-29）**：用户自行升级 `bucket/zhiyuime.json`（1.7.78 → 1.7.79，url 与 hash 同步为 `v1.7.79/zhiyu-v1.7.79-setup.exe` / `sha256:04f1bd3b…`）。静态核对：release `v1.7.79`（2026-11-29）资产 `zhiyu-v1.7.79-setup.exe`（120,544,799 字节）GitHub digest 与清单 hash 一致；autoupdate 模板 `v$version/zhiyu-v$version-setup.exe` 正确；checkver 取 latest 正常。README 第三方表版本列同步为 1.7.79（更新列 2026-11-29）；`--check` 一致。未安装实测。
+
+- **新增收录 ncduwin（NcduWin 2.0.2）（2026-11-30）**：第三方官方 `xiaodingfeng/ncdu-win-qt`（MIT），Windows 平台磁盘使用分析工具（Rust + Tauri 2：NTFS MFT 高速扫描、树图视图、全盘搜索、垃圾/大文件/重复文件清理、目录迁移、AI 辅助分析；官方提供安装版与便携版）。用户提供 `bucket/ncduwin.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `2.0.2`（2026-11-27）为 latest 正式版；资产 `NcduWin_2.0.2_x64-portable.zip`（3,916,119 字节）GitHub digest `sha256:83f9f828…` 与清单 hash **逐字一致**；`autoupdate` 模板 `$version/NcduWin_$version_x64-portable.zip` 与资产命名一致（tag 无 v 前缀，checkver 取 `2.0.2` 正常）；字段齐全（portable zip、bin/shortcuts `NcduWin.exe`，仅 x64；description 中文符合规则 7 第三方官方保持上游原样）。未下载/未安装。README 第三方官方表置顶 + 全表重编号（101→102），计数 187→188。
 
 ## Scoop 工具箱脚本（智能模式Scoop(3).ps1）
 
