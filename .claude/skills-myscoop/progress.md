@@ -533,7 +533,9 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* a7bceb5 (HEAD -> main, origin/main, origin/HEAD) is_windows_asset 全量加固：补齐非 Windows 格式/平台标识排除
+* 2880481 (HEAD -> main, origin/main, origin/HEAD) 修复 elyoffice 无法启动（LOK 引擎需 ELY_LOK_DIR）
+* 5428626 progress.md 更新提交历史
+* a7bceb5 is_windows_asset 全量加固：补齐非 Windows 格式/平台标识排除
 * d0165a8 progress.md 更新提交历史
 * 37bee27 修复 .pkg 过滤 + 收录 elyoffice（NSIS 解包，七应用套件）
 * 1c28f1b progress.md 更新提交历史
