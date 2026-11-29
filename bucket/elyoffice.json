@@ -11,50 +11,67 @@
         "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe"
     },
     "hash": "sha256:ca923097ce4aa12a40d8a31cdffbc2f072bd75c1adf3ff1e0ec7cefb86460967",
+    "env_set": {
+        "ELY_LOK_DIR": "$dir\\program"
+    },
     "bin": [
-        "ely-doc.cmd",
-        "ely-mail.cmd",
-        "ely-mark.cmd",
-        "ely-pdf.cmd",
-        "ely-show.cmd",
-        "ely-table.cmd",
-        "ely-tree.cmd"
+        "ely-doc.exe",
+        "ely-mail.exe",
+        "ely-mark.exe",
+        "ely-pdf.exe",
+        "ely-show.exe",
+        "ely-table.exe",
+        "ely-tree.exe"
     ],
     "shortcuts": [
         [
-            "ely-doc.cmd",
-            "Ely Office - Doc"
+            "ely-doc.vbs",
+            "Ely Office - Doc",
+            "",
+            "ely-doc.ico"
         ],
         [
-            "ely-mail.cmd",
-            "Ely Office - Mail"
+            "ely-mail.vbs",
+            "Ely Office - Mail",
+            "",
+            "ely-mail.ico"
         ],
         [
-            "ely-mark.cmd",
-            "Ely Office - Mark"
+            "ely-mark.vbs",
+            "Ely Office - Mark",
+            "",
+            "ely-mark.ico"
         ],
         [
-            "ely-pdf.cmd",
-            "Ely Office - PDF"
+            "ely-pdf.vbs",
+            "Ely Office - PDF",
+            "",
+            "ely-pdf.ico"
         ],
         [
-            "ely-show.cmd",
-            "Ely Office - Show"
+            "ely-show.vbs",
+            "Ely Office - Show",
+            "",
+            "ely-show.ico"
         ],
         [
-            "ely-table.cmd",
-            "Ely Office - Table"
+            "ely-table.vbs",
+            "Ely Office - Table",
+            "",
+            "ely-table.ico"
         ],
         [
-            "ely-tree.cmd",
-            "Ely Office - Tree"
+            "ely-tree.vbs",
+            "Ely Office - Tree",
+            "",
+            "ely-tree.ico"
         ]
     ],
     "pre_install": [
         "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
         "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
         "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }",
-        "foreach ($a in 'doc','mail','mark','pdf','show','table','tree') { $cmd = \"@echo off`r`nset `\"ELY_LOK_DIR=%~dp0program`\"`r`nstart `\"`\" `\"%~dp0ely-$a.exe`\"\"; Set-Content -Path \"$dir\\ely-$a.cmd\" -Value $cmd -Encoding ASCII }"
+        "foreach ($a in 'doc','mail','mark','pdf','show','table','tree') { Set-Content -Path \"$dir\\ely-$a.vbs\" -Encoding ASCII -Value \"Set fso = CreateObject(\"\"Scripting.FileSystemObject\"\")`r`nSet sh = CreateObject(\"\"WScript.Shell\"\")`r`ndir = fso.GetParentFolderName(WScript.ScriptFullName)`r`nsh.Environment(\"\"Process\"\")(\"\"ELY_LOK_DIR\"\") = dir & \"\"\\program\"\"`r`nsh.Run \"\"\"\"\"\"\"\" & dir & \"\"\\ely-$a.exe\"\"\"\"\"\", 1, False\" }"
     ],
     "post_install": [
         "[Environment]::SetEnvironmentVariable('ELY_LOK_DIR', \"$dir\\program\", 'User')",
@@ -66,7 +83,7 @@
     ],
     "notes": [
         "Ely Office 是 Rust + GPUI 的离线办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用），官方只有 NSIS 安装包，pre_install 用 7z 解包为便携。",
-        "文档引擎为 LibreOfficeKit（随包 program 目录）：应用需要环境变量 ELY_LOK_DIR 指向 <安装目录>\\program。清单的 pre_install 为每个应用生成 ely-<应用>.cmd 启动包装（内部设置 ELY_LOK_DIR 并启动主程序），bin/shortcuts 均指向该 cmd。",
+        "文档引擎为 LibreOfficeKit（随包 program 目录），应用需要环境变量 ELY_LOK_DIR 指向 <安装目录>\\program。pre_install 为每个应用生成 ely-<应用>.vbs 启动器（每次启动自行设置 ELY_LOK_DIR，wscript 静默无黑窗），shortcuts 指向 vbs 并带应用 ico 图标；命令行用 ely-doc 等（shim + env_set）。",
         "post_install 额外写入用户级 ELY_LOK_DIR 并广播环境变更（直接运行 ely-<应用>.exe 时也能找到引擎）；post_uninstall 清理。ely-*-start.exe 是启动包装器（需 ely-<应用> <显示名> 参数），ely-login.exe 为登录/后台组件，均不暴露。"
     ]
 }

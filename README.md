@@ -66,7 +66,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
-| 1 | [Ely Office](https://github.com/ELY-Open-Source/ElyOffice) — 离线优先的 Rust + GPUI 办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用） | `scoop install elyoffice` | NSIS 解包（七应用套件，cmd 包装设置 ELY_LOK_DIR，仅 x64） | 0.1.18 | 2026-11-29 | 2026-11-29 |
+| 1 | [Ely Office](https://github.com/ELY-Open-Source/ElyOffice) — 离线优先的 Rust + GPUI 办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用） | `scoop install elyoffice` | NSIS 解包（七应用套件，vbs 启动器自带 ELY_LOK_DIR + ico 图标，仅 x64） | 0.1.18 | 2026-11-29 | 2026-11-29 |
 | 2 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe 官方 release（仅 x64） | 0.10.3 | 2026-11-25 | 2026-11-29 |
 | 3 | [Nectarlink](https://github.com/thtbee/nectarlink) — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号） | `scoop install nectarlink` | 官方 release NSIS 安装包（解包，nightly 通道） | 0.1.6-nightly.14 | 2026-11-23 | 2026-11-29 |
 | 4 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | 官方 release 便携 zip | 0.5.2 | 2026-11-22 | 2026-11-22 |
