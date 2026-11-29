@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 185 款
+- **收录软件总数**: 186 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 99 款
+- **第三方官方（引用原项目 Release）**: 100 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -348,6 +348,8 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 - **修复 elyoffice 无法启动（LOK 引擎需 ELY_LOK_DIR）（2026-11-29）**：用户启动报 `ely-start usage: ely-start <slug> <name>` / `the document engine did not start: no LOK build (set ELY_LOK_DIR)` / `lok worker ... version.ini ... os error 2 ... ely-kernel-id`。根因：① `ely-*-start.exe` 是启动包装器（7 份 sha256 相同的 Rust 二进制，需要 `ely-<应用> <显示名>` 参数，不带参数即 usage 报错）；② 主程序 `ely-<应用>.exe` 可独立启动但需要环境变量 **`ELY_LOK_DIR=<安装目录>\program`**——LibreOfficeKit 文档引擎随包在 `program/`（含 `version.ini`、`ely-kernel-id`），不设变量时应用在**安装根**找这两个文件 → `系统找不到指定的文件 (os error 2)`。实测：设 `ELY_LOK_DIR=program` 后应用完整启动（`lok: worker process started` → `lok: connected to worker` → `first tile drawn`、恢复索引正常）。修复：清单 `pre_install` 为 7 个应用生成 `ely-<应用>.cmd`（`set "ELY_LOK_DIR=%~dp0program"` + `start "" "%~dp0ely-<应用>.exe"`），`bin`/`shortcuts` 指向 cmd；`post_install` 额外写入用户级 `ELY_LOK_DIR` 并广播 WM_SETTINGCHANGE（直接运行 exe 也能找到引擎），`post_uninstall` 清理。实测重装：shim `ely-doc.cmd` 启动 → LOK worker 连接 + 画面渲染、无错误；快捷方式（.lnk→cmd）启动正常；用户环境变量 `ELY_LOK_DIR` 已写入。README 类型列更新（"NSIS 解包（七应用套件，cmd 包装设置 ELY_LOK_DIR，仅 x64）"）。
 
 - **elyoffice 启动方式改进：VBS 启动器 + 应用图标（2026-11-29）**：用户反馈 cmd 包装体验差（闪黑窗、快捷方式无图标）。改为：`pre_install` 为 7 应用生成 `ely-<应用>.vbs`（wscript 静默启动：`dir = fso.GetParentFolderName(WScript.ScriptFullName)` → `sh.Environment("Process")("ELY_LOK_DIR") = dir & "\program"` → `sh.Run """" & dir & "\ely-<应用>.exe""", 1, False`）；生成语句用 PowerShell 双引号字符串 + `` `r`n ``（避免数组/拼接歧义，实测生成 5 行正确内容）。`shortcuts` 指向 vbs 并带第 4 元素 `ely-<应用>.ico`（应用图标）；`bin` 保留 exe shim + `env_set`（命令行 `ely-doc` 等）；`post_install` 用户变量 + 广播保留（直接运行 exe 兜底）。实测：清除用户级 ELY_LOK_DIR 后从快捷方式（.lnk→vbs）启动 → LOK worker 连接、`first tile drawn`、无错误；.lnk 目标 = `ely-doc.vbs`、图标 = `ely-doc.ico,0` ✓；全程无黑窗。注意：用户看到的弹窗报错来自测试/旧安装（无 ELY_LOK_DIR 直接运行 exe 必然报错）。
+
+- **新增收录 zclip（zClip 2.9.0）（2026-11-29）**：第三方官方 `zJay26/zClip`（MIT），本地优先、离线、无订阅的 Windows 视频剪辑器。用户提供 `bucket/zclip.json` 并已自行验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.9.0`（2026-11-27）资产 `zClip.Setup.2.9.0.exe`（158,402,427 字节）的 GitHub digest `sha256:72fb22adf4ab9e90…` 与清单 hash **逐字一致**；`checkver` 用 `github` 默认取 latest（v2.9.0 → 2.9.0）不会被改坏；`autoupdate` 模板 `zClip.Setup.$version.exe` 正确；字段齐全（NSIS 解包 pre_install 模板、bin/shortcuts `zClip.exe`）。未下载/未安装。README 第三方官方表置顶 + 全表重编号（99→100），计数 185→186。
 
 ## Scoop 工具箱脚本（智能模式Scoop(3).ps1）
 

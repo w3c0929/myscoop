@@ -1,0 +1,26 @@
+{
+    "version": "2.9.0",
+    "description": "本地、离线、无订阅的 Windows 视频剪辑器｜A local-first, offline Windows video editor",
+    "homepage": "https://github.com/zJay26/zClip",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/zJay26/zClip"
+    },
+    "url": "https://github.com/zJay26/zClip/releases/download/v2.9.0/zClip.Setup.2.9.0.exe",
+    "autoupdate": {
+        "url": "https://github.com/zJay26/zClip/releases/download/v$version/zClip.Setup.$version.exe"
+    },
+    "hash": "sha256:72fb22adf4ab9e908fa3b12c9e80522604da7875c621f27748b4adb2c3428115",
+    "bin": "zClip.exe",
+    "shortcuts": [
+        [
+            "zClip.exe",
+            "zclip"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ]
+}
