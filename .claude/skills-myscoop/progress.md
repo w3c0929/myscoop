@@ -543,8 +543,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 5ef4d24 (HEAD -> main) switchhosts
-* a9918a6 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 56a466b (HEAD -> main) 新增收录 ncduwin 2.0.2（第三方官方，portable zip）
+* e171ade (origin/main, origin/HEAD) progress.md 更新提交历史
+* 5ef4d24 switchhosts
+* a9918a6 progress.md 更新提交历史
 * 1c35459 同步 README 第三方版本与日期列
 * bd2892d 自动更新第三方软件
 * f3dc133 progress.md 更新提交历史
