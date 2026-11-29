@@ -667,11 +667,29 @@ def is_windows_asset(name):
     # 明确排除非 Windows 格式
     if any(m in lower for m in [".dmg", ".appimage", ".rpm", ".deb", ".apk", ".bundle"]):
         return False
-    # macOS 安装包 .pkg/.mpkg（用 endswith，避免 ".pkg" 子串误伤）：
-    # 教训：ElyOffice 的 ElyOffice-0.1.18-x86_64.pkg / -arm64.pkg 名字里没有 mac 标识，
-    # 被当成 Windows 资产（0/-5 分）压过真正的 -windows-x86_64-setup.exe（-10 分），
-    # 生成的清单把 macOS 包写进 64bit/arm64。
-    if lower.endswith((".pkg", ".mpkg")):
+    # 非 Windows 平台安装包 / 磁盘镜像 / 扩展 / 元数据（用 endswith，避免 ".pkg" 这类子串误伤）：
+    # - macOS：pkg/mpkg（教训：ElyOffice 的 .pkg 无 mac 标识，0/-5 分压过 windows setup.exe 的 -10 分）、
+    #   xip（macOS 安装包）、app（应用包）、dsym/icns/plist/entitlements/mobileprovision（符号与签名配置）
+    # - Linux：run（安装器）、ipk/opk/xbps/eopkg/pet（发行版包；deb/rpm/AppImage/snap/flatpak 已在上方）
+    # - 其他平台：aab/xapk/apks（Android）、hap（HarmonyOS）、vsix（VS Code 扩展）、jar/wasm（非原生应用）
+    # - 磁盘镜像/种子：iso/img/vhd/vhdx/vmdk/qcow2/torrent
+    # - 哈希/签名/证书：md5/sha1/sha224/sha384/sha512/p7s/p7b/cer/der/p12/pfx/jks/keystore
+    # - 文档/配置/补丁/日志/构建产物：ini/cfg/conf/toml/xml/nuspec/patch/diff/log/spec/lib/obj/so/dylib/exp/ilk/sym
+    # - Windows 安装器附属：msm（合并模块）/wixpdb（WiX 调试库）
+    if lower.endswith((
+        ".pkg", ".mpkg", ".xip", ".app", ".app.zip", ".dsym", ".dsym.zip",
+        ".icns", ".plist",
+        ".entitlements", ".mobileprovision", ".provisionprofile", ".ds_store",
+        ".run", ".ipk", ".opk", ".xbps", ".eopkg", ".pet",
+        ".aab", ".xapk", ".apks", ".hap", ".vsix", ".jar", ".wasm",
+        ".iso", ".img", ".vhd", ".vhdx", ".vmdk", ".qcow2", ".torrent",
+        ".md5", ".sha1", ".sha224", ".sha384", ".sha512",
+        ".p7s", ".p7b", ".cer", ".der", ".p12", ".pfx", ".jks", ".keystore",
+        ".ini", ".cfg", ".conf", ".toml", ".xml", ".nuspec",
+        ".patch", ".diff", ".log", ".spec",
+        ".lib", ".obj", ".so", ".dylib", ".exp", ".ilk", ".sym",
+        ".lz", ".lzma", ".msm", ".wixpdb",
+    )):
         return False
     # 排除源码包/校验与元数据文件
     # .minisig 要单独列出：它以 ".minisig" 结尾，不匹配下面的 ".sig"
@@ -723,6 +741,9 @@ def is_windows_asset(name):
     if any(d in lower for d in ["linux", "ubuntu", "debian", "fedora", "centos",
                                 "freebsd", "openbsd", "netbsd", "archlinux",
                                 "manjaro", "gentoo", "rhel", "suse", "alpine"]):
+        return False
+    # Linux 专属标识（libc 变体/树莓派）与 HarmonyOS：作为独立段出现时视为非 Windows
+    if re.search(r"(?i)(?:^|[-_.])(?:musl|glibc|raspberrypi?|rpi|harmonyos?)(?:[-_.]|$)", lower):
         return False
     if "android" in lower or "ios" in lower:
         return False
