@@ -1,0 +1,22 @@
+{
+    "version": "0.11.0",
+    "description": "译声实时翻译 — 免费开源的 Windows 多语种实时语音识别与字幕翻译工具（单文件安装器发布与下载）",
+    "homepage": "https://github.com/kayson-39/yisheng-releases",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/kayson-39/yisheng-releases"
+    },
+    "url": "https://github.com/kayson-39/yisheng-releases/releases/download/v0.11.0/yisheng-setup-0.11.0.exe",
+    "autoupdate": {
+        "url": "https://github.com/kayson-39/yisheng-releases/releases/download/v$version/yisheng-setup-$version.exe"
+    },
+    "hash": "sha256:52776ffd0bd8687ac1c9795d4cda60681433008c637d44a9d85698f68b1413b6",
+    "innosetup": true,
+    "bin": "译声实时翻译.exe",
+    "shortcuts": [
+        [
+            "译声实时翻译.exe",
+            "yisheng"
+        ]
+    ]
+}

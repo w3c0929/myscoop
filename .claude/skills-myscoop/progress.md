@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 186 款
+- **收录软件总数**: 187 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 100 款
+- **第三方官方（引用原项目 Release）**: 101 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -350,6 +350,8 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 - **elyoffice 启动方式改进：VBS 启动器 + 应用图标（2026-11-29）**：用户反馈 cmd 包装体验差（闪黑窗、快捷方式无图标）。改为：`pre_install` 为 7 应用生成 `ely-<应用>.vbs`（wscript 静默启动：`dir = fso.GetParentFolderName(WScript.ScriptFullName)` → `sh.Environment("Process")("ELY_LOK_DIR") = dir & "\program"` → `sh.Run """" & dir & "\ely-<应用>.exe""", 1, False`）；生成语句用 PowerShell 双引号字符串 + `` `r`n ``（避免数组/拼接歧义，实测生成 5 行正确内容）。`shortcuts` 指向 vbs 并带第 4 元素 `ely-<应用>.ico`（应用图标）；`bin` 保留 exe shim + `env_set`（命令行 `ely-doc` 等）；`post_install` 用户变量 + 广播保留（直接运行 exe 兜底）。实测：清除用户级 ELY_LOK_DIR 后从快捷方式（.lnk→vbs）启动 → LOK worker 连接、`first tile drawn`、无错误；.lnk 目标 = `ely-doc.vbs`、图标 = `ely-doc.ico,0` ✓；全程无黑窗。注意：用户看到的弹窗报错来自测试/旧安装（无 ELY_LOK_DIR 直接运行 exe 必然报错）。
 
 - **新增收录 zclip（zClip 2.9.0）（2026-11-29）**：第三方官方 `zJay26/zClip`（MIT），本地优先、离线、无订阅的 Windows 视频剪辑器。用户提供 `bucket/zclip.json` 并已自行验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.9.0`（2026-11-27）资产 `zClip.Setup.2.9.0.exe`（158,402,427 字节）的 GitHub digest `sha256:72fb22adf4ab9e90…` 与清单 hash **逐字一致**；`checkver` 用 `github` 默认取 latest（v2.9.0 → 2.9.0）不会被改坏；`autoupdate` 模板 `zClip.Setup.$version.exe` 正确；字段齐全（NSIS 解包 pre_install 模板、bin/shortcuts `zClip.exe`）。未下载/未安装。README 第三方官方表置顶 + 全表重编号（99→100），计数 185→186。
+
+- **新增收录 yisheng（译声实时翻译 0.11.0）（2026-11-29）**：第三方官方 `kayson-39/yisheng-releases`（MIT，release-only 仓库），免费开源的 Windows 多语种实时语音识别与字幕翻译工具（系统声音采集、本地离线识别，无需 API 密钥）。用户提供 `bucket/yisheng.json` 并已自行验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.11.0`（2026-11-26）为 latest 正式版（prerelease=false，checkver 不会被改坏）；资产 `yisheng-setup-0.11.0.exe`（1,518,828,005 字节 ≈ 1.41GB，含内置离线 ASR/翻译模型与运行环境）的 GitHub digest `sha256:52776ffd0bd8687ac1c9795d4cda60681433008c637d44a9d85698f68b1413b6` 与清单 hash **逐字一致**；`autoupdate` 模板 `v$version/yisheng-setup-$version.exe` 与资产命名一致；字段齐全（`innosetup: true`、bin/shortcuts `译声实时翻译.exe`，上游 README 标注仅 Windows x64；description 中文符合规则 7"第三方官方保持上游原样"）。未下载/未安装。README 第三方官方表置顶 + 全表重编号（100→101），计数 186→187。
 
 ## Scoop 工具箱脚本（智能模式Scoop(3).ps1）
 
