@@ -537,7 +537,9 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 1c48653 (HEAD -> main, origin/main, origin/HEAD) elyoffice 启动改进：VBS 启动器 + 应用图标（替代 cmd 包装）
+* 102e115 (HEAD -> main, origin/main, origin/HEAD) 新增收录 zclip 2.9.0（第三方官方，NSIS 解包）
+* 2267282 progress.md 更新提交历史
+* 1c48653 elyoffice 启动改进：VBS 启动器 + 应用图标（替代 cmd 包装）
 * 5379b15 progress.md 更新提交历史
 * 2880481 修复 elyoffice 无法启动（LOK 引擎需 ELY_LOK_DIR）
 * 5428626 progress.md 更新提交历史
