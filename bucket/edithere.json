@@ -1,5 +1,5 @@
 {
-    "version": "0.14.8",
+    "version": "0.14.9",
     "description": "EditHere — 截图、写下意见、直接调整布局，把修改意图一次交给 AI。",
     "homepage": "https://github.com/Inginnng/EditHere",
     "license": "NOASSERTION",
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Inginnng/EditHere/releases/download/v0.14.8/EditHere-win-x64.zip",
-            "hash": "sha256:cc6f572f94409abee186e724788c4a43859425cf01476553b4fdc472cb74706b"
+            "url": "https://github.com/Inginnng/EditHere/releases/download/v0.14.9/EditHere-win-x64.zip",
+            "hash": "sha256:1efa9668af1b63e6dbc5db377a14a1ff529faeee54ad86c7ba4f5237685f9c43"
         }
     },
     "autoupdate": {
