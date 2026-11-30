@@ -8,7 +8,7 @@
 
 > **首次运行脚本前（必做）**：打开 PowerShell 执行一次 `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser`（允许本地脚本，远程脚本仍需签名）。
 
-**通用方式（Windows 10 / 11 / 7 通用，无需手动下载脚本），win7需先安装 WMF 5.1**
+### 1.1 通用方式（Windows 10 / 11 / 7 通用，无需手动下载脚本），win7需先安装 WMF 5.1
 
 在 PowerShell 中执行以下命令之一（命令中已包含执行策略设置，并会自动下载脚本到临时目录后运行；若因组策略限制导致设置失败，请先按上方说明手动执行一次）：
 
@@ -24,7 +24,7 @@
   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; irm https://raw.githubusercontent.com/w3c0929/myscoop/main/restore-scoop-backup.ps1 -OutFile "$env:TEMP\restore-scoop-backup.ps1"; & "$env:TEMP\restore-scoop-backup.ps1"
   ```
 
-**Windows 10 / 11**
+### 1.2 Windows 10 / 11
 
 1. 下载 [`restore-scoop-backup.ps1`](https://github.com/w3c0929/myscoop/raw/main/restore-scoop-backup.ps1)（右键 → 另存为）
 2. 右键脚本 → **使用 PowerShell 运行**
@@ -37,7 +37,7 @@
 
 > 需要连同本机软件一起恢复时，用 `智能模式Scoop(3).ps1` 导出的 `restore-scoop-full.ps1`：内容与上面完全相同，末尾追加本机已安装软件的 `scoop install` 清单。
 
-**Windows 7**
+### 1.3 Windows 7
 
 Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
