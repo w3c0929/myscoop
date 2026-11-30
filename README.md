@@ -2,7 +2,7 @@
 
 个人 Scoop Bucket 仓库，收集 GitHub 上的 Windows 软件，支持一键安装和自动更新。
 
-## 快速安装（推荐）
+## 一、快速安装（推荐）
 
 不想逐条执行下面的命令时，用一键恢复脚本：
 
@@ -46,7 +46,9 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 3. 再按上面 Windows 10/11 的第 1–4 步操作
 
 
-> **Fork 后如何配置企业微信通知**
+> **Fork 后如何配置企业微信通知，如何每四个小时自动触发更新**
+>
+> **企业微信通知**
 >
 > 自动更新工作流会把各清单的 `[警告]` / `[错误]` / `[跳过]` 等异常推送到企业微信机器人。通知地址通过仓库 Secret 读取，**不会写进仓库或日志**：
 >
@@ -57,12 +59,33 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 > 4. 未配置该 Secret 时，工作流会自动跳过推送，不影响更新与提交。
 >
 > ⚠️ 请勿把 Webhook key 写进任何文件或提交记录；GitHub 会自动在 Actions 日志中脱敏 Secret。
+>
+> **每 4 小时自动触发更新**
+>
+> 本仓库当前是「外部 cron 主触发 + GitHub 自带 cron 兜底」：外部服务器每 4 小时调用 `workflow_dispatch`；工作流里仍保留 GitHub 每天 1 次的 `schedule`，只在外部触发失效时补跑。两者同时存在，不是二选一。
+>
+> **推荐做法：外部 cron 主触发 + GitHub cron 兜底**
+>
+> 1. 创建 GitHub PAT：细粒度 token 勾选目标仓库的 **Actions: Read and write**（或经典 token 勾选 `repo`）。
+> 2. 把仓库里的 `scripts/myscoop-trigger.sh` 复制到服务器 `/usr/local/bin/`，并 `chmod +x`。
+> 3. 修改脚本顶部的 `REPO`（改成你的 `用户名/仓库名`）；其余变量按需修改。
+> 4. 把 PAT 写入 `TOKEN_FILE`（默认 `/root/.config/myscoop/token`），并 `chmod 600`。
+> 5. 添加 crontab：`20 */4 * * * /usr/local/bin/myscoop-trigger.sh >/dev/null 2>&1`。
+> 6. 手动运行一次，确认 `/var/log/myscoop-trigger.log` 出现 `OK 已触发`。
+> 7. GitHub 侧的 `schedule.cron` 保持每天 1 次（`20 13 * * *`）即可，作为兜底。
+>
+> **没有服务器时：改用 GitHub 自带定时**
+>
+> - 把 `.github/workflows/auto-update.yml` 的 `schedule.cron` 改成 `20 */4 * * *`（UTC）。
+> - 这样只剩 GitHub 一条触发链，延迟常达 5–10 小时。
+>
+> 说明：外部触发使用 PAT，token 只保存在服务器，**不要提交到仓库**。cron 使用服务器本地时区，Actions 页面显示 UTC。
 
-## 收录软件
+## 二、收录软件
 
 > 共收录 **188** 款 Windows 软件，其中 **102** 款引用第三方官方 Release，**86** 款为本地维护（自托管 Release）。
 
-### 第三方官方（引用原项目 Release）
+### 2.1 第三方官方（引用原项目 Release）
 
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
@@ -169,7 +192,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 101 | [PixPin](https://pixpin.cn/) — 截图标注工具（官方直链，Inno Setup） | `scoop install pixpin` | Inno Setup 官方直链 | 3.6.7.0 | 2026-10-10 | 2026-11-29 |
 | 102 | [WindowsClear](https://github.com/tanaer/WindowsClear) — C 盘清理工具 | `scoop install windowsclear` | 单 exe 直链 | 0.1.3 | 2026-10-10 | 2026-10-10 |
 
-### 本地维护（自托管 Release）
+### 2.2 本地维护（自托管 Release）
 
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
@@ -262,9 +285,9 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
 ---
 
-## 安装与使用
+## 三、安装与使用
 
-### 1. 添加 Bucket
+### 3.1 添加 Bucket
 
 ```powershell
 scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
@@ -280,7 +303,7 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 >
 > 设置后**需重开终端**才生效；验证：`scoop-search <关键词>` 能正常列出结果。
 
-### 2. 安装软件
+### 3.2 安装软件
 
 ```powershell
 # 查看可用软件列表
@@ -300,7 +323,7 @@ scoop install myscoop/cmm-plus
 > ```
 > 同一软件的各版本共存时，用 `scoop reset myscoop/sublime-text@4200` / `@4207` 切换当前版本。
 
-### 3. 更新软件
+### 3.3 更新软件
 
 ```powershell
 # 更新单个软件
@@ -310,7 +333,7 @@ scoop update cmm-plus
 scoop update *
 ```
 
-### 4. 卸载
+### 3.4 卸载
 
 ```powershell
 scoop uninstall cmm-plus
@@ -318,7 +341,7 @@ scoop uninstall cmm-plus
 
 ---
 
-## 智能模式：Scoop 工具箱文件名预选
+## 四、智能模式：Scoop 工具箱文件名预选
 
 `智能模式Scoop(3).ps1` 支持**文件名预选**：复制脚本并改名为末尾带 `(1)`-`(4)` 的形式，双击即自动执行对应菜单并退出。
 
@@ -336,7 +359,7 @@ scoop uninstall cmm-plus
 
 ---
 
-## Git 安全目录设置（安装 Git 后必做）
+## 五、Git 安全目录设置（安装 Git 后必做）
 
 > **⚠️ 必做**：安装完 Git 后，**提前把 buckets 全局加入 Git 安全目录**，永久杜绝"可疑所有权"（dubious ownership）报错：
 
@@ -346,7 +369,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 ---
 
-## Scoop 辅助文件（本机部署）
+## 六、Scoop 辅助文件（本机部署）
 
 仓库根目录提供部署到本机 Scoop 的辅助文件，用于调整 bucket 下载优先级与 GitHub 下载加速：
 
@@ -360,7 +383,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 补丁按 Scoop 版本自动分发（根 = 最新基线，`patches\<版本>\` = 冻结补丁）；升级维护流程与镜像测速细节见 `.claude/skills-myscoop/progress.md`「Scoop 库补丁与版本分发」。
 
-### sync-chrome-to-ego.bat（Chrome → ego lite 一键同步）
+### 6.1 sync-chrome-to-ego.bat（Chrome → ego lite 一键同步）
 
 双击运行，按顺序完成：**① 数据同步**（书签 / Cookie / 历史 / 密码 / 表单）→ **② 扩展同步**（复制 + 重建链接）→ **③ 启动 ego 并加载全部扩展**。
 
@@ -378,7 +401,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 - **不能靠复制 `Secure Preferences` 迁移扩展**（HMAC 完整性校验会丢弃，实测 31→3 且扩展文件被删）；扩展页「加载未打包」写 `location=4` 才真正持久，但对话框一次只能选一个目录、无法批量
 - 扩展 ID 保留商店 ID；`ego://extensions` 会常驻"开发者模式扩展"提示
 
-### symlink.bat 一键链接部署（用法）
+### 6.2 symlink.bat 一键链接部署（用法）
 
 `symlink.bat` 位于仓库根目录，一键完成两个部署文件的软链接 + `config.json` 镜像拷贝 + 仓库 `*.bat` 全局链接。
 
@@ -402,7 +425,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 > 注：`symlink.bat` 为 **UTF-8 无 BOM** 编码（与仓库其他 `.bat` 一致），开头自带 `chcp 65001` 切换到 UTF-8 代码页，中文在中文控制台与 UTF-8 控制台（Windows Terminal 默认）下均正常显示。
 ---
 
-## 右键菜单工具（可选）
+## 七、右键菜单工具（可选）
 
 仓库根目录附带两个右键菜单小工具，与本仓库 Scoop 功能无关，按需取用：
 
@@ -412,7 +435,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 | `win11右键菜单转win10菜单.bat` | **Win11 右键菜单切换工具**：1 = 转 Win10 经典右键菜单；2 = 恢复 Win11 默认菜单；0 = 退出 | 双击运行，按提示输入数字，自动重启资源管理器生效 |
 ---
 
-## 获取所有权（可选）
+## 八、获取所有权（可选）
 
 `获取所有权.ps1` 是 Windows 全盘权限体检修复工具（源自《智能模式Scoop.ps1》的 `.ssh` 权限体检功能改造），处理旧机器/旧账号迁移数据盘遗留的权限垃圾：
 
@@ -432,7 +455,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 ---
 
-## 附录：Manifest 字段速查
+## 九、附录：Manifest 字段速查
 
 | 字段            | 必须 | 说明                                                               |
 | --------------- | ---- | ------------------------------------------------------------------ |
@@ -456,12 +479,14 @@ git config --global --add safe.directory D:/scoop/buckets/*
 | `notes`         | 否   | 安装后给用户的提示信息                                             |
 ---
 
-## 目录结构约定
+## 十、目录结构约定
 
 ```
 myscoop/
 ├── .github/workflows/
 │   └── auto-update.yml             ← 外部服务器每 4 小时触发；GitHub cron 每天 1 次兜底
+├── scripts/
+│   └── myscoop-trigger.sh          ← 服务器 cron 触发 workflow_dispatch（Fork 复用模板）
 ├── bucket/                         ← 所有 manifest JSON（清单见上方收录表）
 ├── .claude/skills-myscoop/
 │   ├── SKILL.md                    ← AI 收录技能与全部制作规则
@@ -482,7 +507,7 @@ myscoop/
 
 ---
 
-## 制作 Manifest
+## 十一、制作 Manifest
 
 完整流程、资产选择规则（`score_asset` 打分、架构分组兜底）与全部教训见 **`.claude/skills-myscoop/SKILL.md`**（规则 17/20）。最小手动步骤：
 
@@ -497,7 +522,7 @@ git add bucket/ README.md .claude/skills-myscoop/progress.md && git commit -m "a
 
 ---
 
-## 自动更新机制
+## 十二、自动更新机制
 
 CI 由外部定时器每 4 小时触发（GitHub 自家 cron 每天 1 次兜底），运行 `myscoop-update.py --all`：通过 GitHub Release API 的 `digest` 字段**免下载**获取新版本与 hash，自动同步 README 版本/日期列并提交推送。
 
@@ -515,9 +540,9 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 
 ---
 
-## 常见问题与技巧
+## 十三、常见问题与技巧
 
-### Q: zip 解压后有顶层目录怎么办？
+### 13.1 Q: zip 解压后有顶层目录怎么办？
 
 如果 zip 内部是 `app-v1.0/app.exe` 这种结构，需要加 `extract_dir`：
 
@@ -527,11 +552,11 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 "extract_dir": "app-v1.0"
 ```
 
-### Q: 安装版 .exe 没有便携版怎么办？
+### 13.2 Q: 安装版 .exe 没有便携版怎么办？
 
 依次尝试：7-Zip 直接解压（部分 setup 是自解压包）→ `innounp` 解 Inno Setup → 最后才考虑静默安装。判断与探测细节见 SKILL 情况 D。
 
-### Q: zip 内文件名含中文，解压后乱码/找不到文件？
+### 13.3 Q: zip 内文件名含中文，解压后乱码/找不到文件？
 
 用 `installer.script` 通配匹配后重命名为 ASCII（在解压后、建 shim 前执行）：
 
@@ -542,7 +567,7 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 
 示例：gzh-formatter。
 
-### Q: 需要额外依赖怎么办？
+### 13.4 Q: 需要额外依赖怎么办？
 
 ```json
 "depends": [
@@ -552,7 +577,7 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 ]
 ```
 
-### Q: 需要向 PATH 暴露多个可执行文件？
+### 13.5 Q: 需要向 PATH 暴露多个可执行文件？
 
 ```json
 "bin": [
@@ -564,7 +589,7 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 
 > `["helper.exe", "mytool-helper"]` 表示将 `helper.exe` 以别名 `mytool-helper` 加入 PATH。
 
-### Q: 安装后需要额外操作（注册服务/写注册表）？
+### 13.6 Q: 安装后需要额外操作（注册服务/写注册表）？
 
 ```json
 "post_install": [
@@ -576,11 +601,11 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 ]
 ```
 
-### Q: 注册型软件（输入法/驱动/右键菜单类）装完没生效？
+### 13.7 Q: 注册型软件（输入法/驱动/右键菜单类）装完没生效？
 
 输入法（TSF）需要两层登记：系统级注册 + 当前用户登记。第三方安装器常只做前者，装完语言栏里看不到。正确做法是用 `InstallLayoutOrTip` **增量**登记（**绝不要用 `Set-WinUserLanguageList`**，它是全量覆盖，会清空用户其他输入法），并重启 `ctfmon`。完整方案（含卸载清理、DLL 文件锁与 rename 兜底）见 SKILL 规则 23。
 
-### Q: self-contained 还是 framework-dependent？
+### 13.8 Q: self-contained 还是 framework-dependent？
 
 |                | self-contained        | framework-dependent     |
 | -------------- | --------------------- | ----------------------- |
@@ -588,7 +613,7 @@ git add bucket/ README.md && git commit -m "批量更新第三方软件" && git 
 | 用户依赖       | 无需安装运行时        | 需预装对应运行时        |
 | 推荐场景       | **推荐**，开箱即用    | 用户确认有运行时时使用   |
 
-### Q: 软件只在 Choco 上有，如何迁移到 Scoop？
+### 13.9 Q: 软件只在 Choco 上有，如何迁移到 Scoop？
 
 ```powershell
 # 1. 查看包的源码仓库

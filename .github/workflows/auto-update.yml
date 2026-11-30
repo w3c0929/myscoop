@@ -114,10 +114,10 @@ jobs:
           new_lines = list(lines)
           in_third = False
           for i, line in enumerate(lines):
-              if line.startswith('### 第三方官方'):
+              if re.match(r'^### (?:\d+(?:\.\d+)*\s+)?第三方官方', line):
                   in_third = True
                   continue
-              if line.startswith('### 本地维护'):
+              if re.match(r'^### (?:\d+(?:\.\d+)*\s+)?本地维护', line):
                   in_third = False
                   continue
               if not re.match(r'^\|\s*\d+\s*\|', line):

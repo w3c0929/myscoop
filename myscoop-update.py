@@ -3958,7 +3958,15 @@ def _parse_readme_table(text, heading):
     只认"表头 → 分隔行 → 数据行"的标准结构：表头之前或表头与分隔行之间出现的表格行会被记入 problems
     （防止把新行插到表头之前这种"行数对得上但表已破"的情况漏过）。"""
     problems = []
-    m = re.search(r"^" + re.escape(heading) + r"\s*$", text, re.M)
+    # 允许标题带层级序号（如 "### 2.1 第三方官方…"），匹配时忽略序号前缀
+    parts = heading.split(" ", 1)
+    if len(parts) == 2:
+        hashes, title = parts
+        prefix = r"(?:(?:[一二三四五六七八九十]+、)|(?:\d+(?:\.\d+)*\s+))?"
+        pat = r"^" + re.escape(hashes) + r"\s+" + prefix + re.escape(title) + r"\s*$"
+    else:
+        pat = r"^" + re.escape(heading) + r"\s*$"
+    m = re.search(pat, text, re.M)
     if not m:
         return [], [f"未找到章节「{heading}」"]
     rest = text[m.end():]
@@ -4102,10 +4110,10 @@ def sync_readme_after_update(updated_files):
     in_third = False
     changed = 0
     for i, line in enumerate(lines):
-        if line.startswith("### 第三方官方"):
+        if re.match(r"^### (?:\d+(?:\.\d+)*\s+)?第三方官方", line):
             in_third = True
             continue
-        if line.startswith("### 本地维护"):
+        if re.match(r"^### (?:\d+(?:\.\d+)*\s+)?本地维护", line):
             in_third = False
             continue
         if not re.match(r"^\|\s*\d+\s*\|", line):
