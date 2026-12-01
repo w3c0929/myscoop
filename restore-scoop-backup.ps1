@@ -988,6 +988,38 @@ try {
     }
   }
 
+  # ============================================================
+  # 确保 Scoop 本体为 git 安装（关键）：
+  # 官方安装器在 Git 可用前会用 master.zip 安装，得到无 .git 的 Scoop。
+  # 这种安装首次 scoop install 会触发本体自更新，更新时整个 current 目录
+  # 被替换成 git 版 → lib\manifest.ps1 / lib\download.ps1 补丁全部失效。
+  # 这里在打补丁前先清理更新残留并转换为 git 版。
+  # ============================================================
+  $env:SCOOP = $scoopPath
+  $scoopCurrent = Join-Path $scoopPath 'apps\scoop\current'
+  $scoopParent = Split-Path $scoopCurrent -Parent
+  foreach ($stale in @('new', '.new', 'old')) {
+    $stalePath = Join-Path $scoopParent $stale
+    if (Test-Path $stalePath) {
+      Remove-Item -LiteralPath $stalePath -Recurse -Force -ErrorAction SilentlyContinue
+      Write-Host "  已清理 Scoop 更新残留：$stalePath" -ForegroundColor Gray
+    }
+  }
+  if ((Test-Path $scoopCurrent) -and -not (Test-Path (Join-Path $scoopCurrent '.git'))) {
+    Write-Host "`n[转换] Scoop 为非 git 安装（master.zip），正在转换为 git 版..." -ForegroundColor Yellow
+    try {
+      $convOut = scoop update 2>&1
+      $convOut | ForEach-Object { Write-Host "  $_" -ForegroundColor DarkGray }
+    } catch {
+      Write-Host "  [警告] 转换命令异常：$($_.Exception.Message)" -ForegroundColor Yellow
+    }
+    if (Test-Path (Join-Path $scoopCurrent '.git')) {
+      Write-Host "  Scoop 已转换为 git 安装" -ForegroundColor Green
+    } else {
+      Write-Host "  [警告] Scoop 转换失败；补丁仍会应用，但后续本体自更新可能再次覆盖补丁。" -ForegroundColor Yellow
+      Write-Host "          可手动执行 scoop update 后重跑本脚本或 symlink.bat。" -ForegroundColor Yellow
+    }
+  }
   # 自动应用 myscoop 镜像补丁：bucket 恢复完成后运行 symlink.bat
   # （manifest.ps1/download.ps1 链接或拷贝），让后续 scoop install 的 GitHub 资产下载
   # 自动走加速镜像。symlink.bat 在非管理员下自动降级拷贝模式；--no-pause 跳过其结尾按键。
@@ -1011,11 +1043,25 @@ try {
         Write-Host "  [提示] symlink.bat 返回码 $symlinkExit（可能部分链接/拷贝失败）" -ForegroundColor Yellow
       }
       $dlPatch = Join-Path $scoopPath 'apps\scoop\current\lib\download.ps1'
-      if ((Test-Path $dlPatch) -and ((Get-Content -LiteralPath $dlPatch -Raw -ErrorAction SilentlyContinue) -match 'myscoop 补丁|GitHub 镜像加速补丁')) {
-        Write-Host "  补丁已生效：后续 scoop install 的 GitHub 下载将自动走镜像" -ForegroundColor Green
+      $mfPatch = Join-Path $scoopPath 'apps\scoop\current\lib\manifest.ps1'
+      $gitOk = Test-Path (Join-Path $scoopPath 'apps\scoop\current\.git')
+      $dlOk = (Test-Path $dlPatch) -and ((Get-Content -LiteralPath $dlPatch -Raw -ErrorAction SilentlyContinue) -match 'myscoop 补丁|GitHub 镜像加速补丁')
+      $mfOk = (Test-Path $mfPatch) -and ((Get-Content -LiteralPath $mfPatch -Raw -ErrorAction SilentlyContinue) -match 'bucketlist 补丁开始')
+      $blOk = $false
+      try { $bl = scoop config bucketlist 2>$null; $blOk = [bool]$bl } catch { }
+      if ($gitOk -and $dlOk -and $mfOk -and $blOk) {
+        Write-Host "  补丁已生效：镜像下载 + bucketlist 桶优先级（Scoop 为 git 安装）" -ForegroundColor Green
       } else {
-        Write-Host "  [提示] 补丁验证未通过，可手动右键以管理员运行 symlink.bat" -ForegroundColor Yellow
+        $missing = @()
+        if (-not $gitOk) { $missing += 'Scoop 非 git 安装' }
+        if (-not $dlOk) { $missing += 'download.ps1 镜像补丁' }
+        if (-not $mfOk) { $missing += 'manifest.ps1 桶优先级补丁' }
+        if (-not $blOk) { $missing += 'config bucketlist' }
+        Write-Host "  [警告] 补丁未完全生效：$($missing -join '、')" -ForegroundColor Yellow
+        Write-Host "          请以管理员重跑 symlink.bat；确认 Scoop 根目录为 $scoopPath" -ForegroundColor Yellow
       }
+      # 写入 LAST_UPDATE：避免首次 scoop install 因 3 小时未更新立即触发本体自更新
+      try { scoop config LAST_UPDATE ((Get-Date).ToString('o')) 2>&1 | Out-Null } catch { }
     } catch {
       Write-Host "  [提示] 应用补丁失败：$($_.Exception.Message)；可手动运行 symlink.bat" -ForegroundColor Yellow
     }

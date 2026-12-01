@@ -17,10 +17,25 @@ if %errorlevel% equ 0 (
 ::   config.json：%USERPROFILE%\.config\scoop\config.json
 :: ==============================================
 set "SCOOP_ROOT=%SCOOP%"
+if defined SCOOP_ROOT if "%SCOOP_ROOT:~-1%"=="\" set "SCOOP_ROOT=%SCOOP_ROOT:~0,-1%"
+:: 仓库位于 <Scoop根>\buckets\myscoop 时，从脚本位置反推 Scoop 根目录
+if not defined SCOOP_ROOT for %%d in ("%~dp0..\..") do if exist "%%~fd\apps\scoop\current" set "SCOOP_ROOT=%%~fd"
 if not defined SCOOP_ROOT if exist "%USERPROFILE%\scoop\apps\scoop\current" set "SCOOP_ROOT=%USERPROFILE%\scoop"
 if not defined SCOOP_ROOT if exist "%ProgramData%\scoop\apps\scoop\current" set "SCOOP_ROOT=%ProgramData%\scoop"
+if not defined SCOOP_ROOT if exist "D:\scoop\apps\scoop\current" set "SCOOP_ROOT=D:\scoop"
 if not defined SCOOP_ROOT set "SCOOP_ROOT=%USERPROFILE%\scoop"
 if "%SCOOP_ROOT:~-1%"=="\" set "SCOOP_ROOT=%SCOOP_ROOT:~0,-1%"
+
+:: Scoop 根目录校验：找不到时明确报错，避免补丁打到错误位置后被静默跳过
+if not exist "%SCOOP_ROOT%\apps\scoop\current" (
+    echo [错误] 未找到有效的 Scoop 根目录: %SCOOP_ROOT%
+    echo        请设置 SCOOP 环境变量，或从 ^<Scoop根^>\buckets\myscoop 目录运行本脚本。
+    if /i not "%~1"=="--no-pause" pause
+    exit /b 1
+)
+
+:: 清理 Scoop 更新失败残留（非 git 安装首次自更新会整目录替换，残留 new/.new/old）
+for %%d in (new .new old) do if exist "%SCOOP_ROOT%\apps\scoop\%%d" rd /s /q "%SCOOP_ROOT%\apps\scoop\%%d" >/dev/null 2>nul
 
 set "REPO=%~dp0"
 if "%REPO:~-1%"=="\" set "REPO=%REPO:~0,-1%"
@@ -78,22 +93,29 @@ for %%i in (
         echo 处理文件：!SRC_FILE!
         if not exist "!SRC_FILE!" (
             echo  跳过：源文件不存在 !SRC_FILE!
-        ) else (
+        ) else if "%MODE%"=="link" (
             if exist "!DEST_FILE!" (
                 echo  删除旧文件 !DEST_FILE!
                 del /f /q "!DEST_FILE!"
             )
-            if "%MODE%"=="link" (
-                mklink "!DEST_FILE!" "!SRC_FILE!"
-            ) else (
-                copy /Y "!SRC_FILE!" "!DEST_FILE!" >nul
-            )
+            mklink "!DEST_FILE!" "!SRC_FILE!"
             if errorlevel 1 (
-                echo  [失败] !DEST_FILE! 创建失败
-                if "%MODE%"=="copy" echo        可能无写入权限（全局安装的 Scoop 需以管理员运行本脚本）
+                set "PATCH_FAIL=1"
+                echo  [失败] !DEST_FILE! 创建软链接失败（需管理员权限）
             ) else (
-                if "%MODE%"=="link" (
-                    echo  [成功] 文件软链接生成完成
+                echo  [成功] 文件软链接生成完成
+            )
+        ) else (
+            copy /Y "!SRC_FILE!" "!DEST_FILE!.new" >nul
+            if errorlevel 1 (
+                set "PATCH_FAIL=1"
+                echo  [失败] !DEST_FILE! 复制失败（可能无写入权限，需以管理员运行本脚本）
+            ) else (
+                move /Y "!DEST_FILE!.new" "!DEST_FILE!" >nul
+                if errorlevel 1 (
+                    set "PATCH_FAIL=1"
+                    del /f /q "!DEST_FILE!.new" >/dev/null 2>nul
+                    echo  [失败] !DEST_FILE! 替换失败（文件可能被占用）
                 ) else (
                     echo  [成功] 文件拷贝完成（拷贝模式）
                 )
@@ -125,6 +147,7 @@ for %%i in (
         if not exist "!SRC_FILE!" (
             echo  跳过：源文件不存在 !SRC_FILE!
         ) else (
+            if not exist "%USERPROFILE%\.config\scoop" mkdir "%USERPROFILE%\.config\scoop" >/dev/null 2>nul
             if exist "!DEST_FILE!" (
                 echo  删除旧文件 !DEST_FILE!
                 del /f /q "!DEST_FILE!"
@@ -167,6 +190,15 @@ for %%F in ("%SOURCE_DIR%\*.bat") do (
     )
 )
 
+if defined PATCH_FAIL (
+    echo.
+    echo ==============================================
+    echo [错误] 补丁文件未全部应用，请以管理员身份重新运行本脚本。
+    echo ==============================================
+    if /i not "%~1"=="--no-pause" pause
+    if defined OLDCP chcp %OLDCP% >nul
+    endlocal & exit /b 1
+)
 echo.
 echo ==============================================
 echo 所有任务完成
