@@ -561,9 +561,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 760563c (HEAD -> main) 同步 README 第三方版本与日期列
+* 1c2ee9a (HEAD -> main) 移除 添加gitbash右键菜单.reg，README 补充 Git 自带注册表脚本说明
+* c02e551 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 760563c 同步 README 第三方版本与日期列
 * 1bfbab5 自动更新第三方软件
-* 4ae27de (origin/main) progress.md 更新提交历史
+* 4ae27de progress.md 更新提交历史
 * de678c3 修复 Scoop 非 git 安装首次自更新覆盖补丁；加固 symlink.bat
 * 92b91b5 progress.md 更新提交历史
 * 503987e 新增收录 imeindicator 0.11.0（IME Indicator，第三方官方，单 exe）
