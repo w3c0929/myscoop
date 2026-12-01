@@ -433,12 +433,24 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 ## 七、右键菜单工具（可选）
 
-仓库根目录附带两个右键菜单小工具，与本仓库 Scoop 功能无关，按需取用：
+仓库根目录保留一个右键菜单小工具，与本仓库 Scoop 功能无关，按需取用：
 
 | 文件 | 作用 | 使用方法 |
 |------|------|----------|
-| `添加gitbash右键菜单.reg` | 给文件夹空白处、文件夹图标、文件右键菜单添加 **Git Bash Here** 入口（路径按本机 scoop 版 Git 配置，`D:\scoop\apps\git\current\git-bash.exe`） | 双击运行，确认导入注册表即可；重启资源管理器后生效 |
 | `win11右键菜单转win10菜单.bat` | **Win11 右键菜单切换工具**：1 = 转 Win10 经典右键菜单；2 = 恢复 Win11 默认菜单；0 = 退出 | 双击运行，按提示输入数字，自动重启资源管理器生效 |
+
+**Git Bash 右键菜单（使用 Git 自带脚本）**
+
+不再在仓库里维护注册表文件。Git for Windows 自带四个注册表脚本，位于 `<Scoop根>\apps\git\current`（例如 `D:\scoop\apps\git\current`），按需双击导入/撤销：
+
+| 文件 | 作用 |
+|------|------|
+| `install-context.reg` | 添加右键菜单：文件夹空白处、文件夹、Library 文件夹的 **Open Git Bash here** 与 **Open Git GUI here** |
+| `uninstall-context.reg` | 移除上述两个右键菜单项 |
+| `install-associations.reg` | 文件关联：`.gitattributes` / `.gitignore` / `.gitmodules` 用默认文本编辑器打开；`.sh` 用 Git Bash 运行（含拖放处理） |
+| `uninstall-associations.reg` | 撤销上述文件关联（主要是 `.sh` 的 Git Bash 关联） |
+
+> 脚本中的路径由 Git 安装时生成，即你本机的实际 Scoop Git 路径（如 `D:\scoop\apps\git\current`）；升级 Git 后 `current` 路径不变，无需重跑。
 ---
 
 ## 八、获取所有权（可选）
@@ -506,8 +518,8 @@ myscoop/
 ├── 获取所有权.ps1                  ← Windows 权限体检修复（附使用说明.md）
 ├── myscoop-update.bat              ← 更新脚本的快捷入口（chcp 65001）
 ├── sync-chrome-to-ego.bat/.ps1     ← Chrome 数据/扩展到 ego lite 同步
-├── 右键菜单/字体/ComfyUI 辅助脚本    ← 添加gitbash右键菜单.reg、win11右键菜单转win10菜单.bat、
-│                                     Install-FontSystemWide.ps1、cd-comfyui.bat 等，按需取用
+├── 右键菜单/字体/ComfyUI 辅助脚本    ← win11右键菜单转win10菜单.bat、Install-FontSystemWide.ps1、
+│                                     cd-comfyui.bat 等，按需取用（Git Bash 右键菜单用 Git 自带 reg）
 └── README.md                       ← 此文件
 ```
 
