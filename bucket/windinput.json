@@ -1,14 +1,14 @@
 {
-    "version": "0.134.0",
+    "version": "0.135.0",
     "description": "清风输入法 | 轻量、快速、可定制的开源中文输入法，专为五笔和码表输入方案设计，支持全拼/双拼（Windows / macOS / Linux）",
     "homepage": "https://windinput.com",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/huanfeng/WindInput"
     },
-    "url": "https://github.com/huanfeng/WindInput/releases/download/v0.134.0/WindInput-Portable-0.134.0.zip",
-    "hash": "sha256:3174fe039ba2d470aa3f5e8e1228b3eb359bd863b40cb8b0c7c5974124e2950e",
-    "extract_dir": "WindInput-0.134.0",
+    "url": "https://github.com/huanfeng/WindInput/releases/download/v0.135.0/WindInput-Portable-0.135.0.zip",
+    "hash": "sha256:32e1492a73b60d6c7fb06f9935f0b0c1bf93d986fac0cb47181d418d9d54e474",
+    "extract_dir": "WindInput-0.135.0",
     "bin": "wind_setting.exe",
     "shortcuts": [
         [
