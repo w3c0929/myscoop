@@ -555,9 +555,13 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* eea5c6a (HEAD -> main) 同步 README 第三方版本与日期列
+* f46161c (HEAD -> main) 新增收录 komistore 1.9.4（Komi Store，第三方官方，portable zip）
+* 6b89925 (origin/main, origin/HEAD) README: winshun 0.60.1
+* e078352 winshun: 0.60.1
+* ccac7ff progress.md 更新提交历史
+* eea5c6a 同步 README 第三方版本与日期列
 * 5e586c1 自动更新第三方软件
-* cbf88c4 (origin/main) progress.md 更新提交历史
+* cbf88c4 progress.md 更新提交历史
 * ee77d1a 同步 README 第三方版本与日期列
 * e09d7ab 自动更新第三方软件
 * b54228f progress.md 更新提交历史
