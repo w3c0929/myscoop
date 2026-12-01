@@ -1,13 +1,13 @@
 {
-    "version": "0.16.55",
+    "version": "0.16.56",
     "description": "7.4 billion tokens per month. 34 free LLM providers. 635 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted keys. Personal experimentation only.",
     "homepage": "https://freellmapi.co",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/tashfeenahmed/freellmapi"
     },
-    "url": "https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.55/FreeLLMAPI-0.16.55-win.zip",
-    "hash": "sha256:059967a6bbb01dd8ac15b07568f725dfbacb4188ad9974a03d24977c056fa6e6",
+    "url": "https://github.com/tashfeenahmed/freellmapi/releases/download/v0.16.56/FreeLLMAPI-0.16.56-win.zip",
+    "hash": "sha256:c449b631a1ea9b7f2266492b42f4724c1f05a3e83ba684c743242d283f00e6d0",
     "autoupdate": {
         "url": "https://github.com/tashfeenahmed/freellmapi/releases/download/v$version/FreeLLMAPI-$version-win.zip"
     },
