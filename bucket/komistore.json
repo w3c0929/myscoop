@@ -1,0 +1,22 @@
+{
+    "version": "1.9.4",
+    "description": "🩵 A free, open-source app store for developers' releases on GitHub, Codeberg & Forgejo — browse, discover, and install apps with one click. Formerly GitHub Store.",
+    "homepage": "https://www.komistore.app",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/komi-store/komi-store"
+    },
+    "url": "https://github.com/komi-store/komi-store/releases/download/v1.9.4/Komi-Store-1.9.4-windows-portable.zip",
+    "hash": "sha256:ba3249600cd2f4d9fe42225d849386a317b4fe841086fb370983a957d5eee774",
+    "autoupdate": {
+        "url": "https://github.com/komi-store/komi-store/releases/download/v$version/Komi-Store-$version-windows-portable.zip"
+    },
+    "extract_dir": "Komi-Store",
+    "bin": "Komi-Store.exe",
+    "shortcuts": [
+        [
+            "Komi-Store.exe",
+            "komistore"
+        ]
+    ]
+}

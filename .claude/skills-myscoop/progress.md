@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 188 款
+- **收录软件总数**: 189 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 102 款
+- **第三方官方（引用原项目 Release）**: 103 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -259,6 +259,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **README 快速安装子块补层级序号（2026-11-30）**：用户指出「一、快速安装」下的三个粗体子块没有序号；改为 `### 1.1 通用方式…`、`### 1.2 Windows 10 / 11`、`### 1.3 Windows 7`，与 `2.1` / `3.1` 的层级编号保持一致。`--check` 一致。
 
 - **egolite 升级 0.6.4.22 → 0.6.4.23（2026-12-01）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属**预期**——checkver 脚本读到上游 FileVersion `0.6.4.23`，自托管资产尚未打包。处理：手动触发 `pack-egolite` workflow（run 46581896081，6m6s 成功）→ 上传 `egolite-0.6.4.23.7z`（170,125,092 字节，digest `sha256:076b69a5…a49e69d`，workflow 日志与 release API 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（2026-12-01）同步。`--check` 一致；未本地安装实测（升级走 `scoop update egolite`）。
+
+- **新增收录 komistore（Komi Store 1.9.4）（2026-12-01）**：第三方官方 `komi-store/komi-store`（Apache-2.0），面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store）。用户提供 `bucket/komistore.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v1.9.4`（2026-10-24）为 latest 正式版；Windows 资产 `Komi-Store-1.9.4-windows-portable.zip`（195,780,071 字节）GitHub digest `sha256:ba324960…eee774` 与清单 hash **逐字一致**；Windows 仅 x64（arm64 仅有 macOS 包），清单为便携 zip + `extract_dir: Komi-Store`；`autoupdate` 模板与 checkver 正常；license Apache-2.0 与上游一致。未下载/未安装。README 第三方官方表置顶 + 全表重编号（102→103），计数 188→189。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
