@@ -1,10 +1,10 @@
 {
-    "version": "0.6.4.23",
+    "version": "0.6.4.28",
     "description": "AI Agent 浏览器（Chromium 内核）：可直接导入 Chrome 数据，并让 Claude Code / Codex 等 Agent 在隔离 Space 中执行网页自动化，不干扰当前标签页。",
     "homepage": "https://lite.ego.app/zh-cn",
     "license": "MIT",
-    "url": "https://github.com/w3c0929/myscoop/releases/download/vEgoLite/egolite-0.6.4.23.7z",
-    "hash": "sha256:076b69a5e59b66ad9497d8d154c161852a003dc3b77cad88405510356a49e69d",
+    "url": "https://github.com/w3c0929/myscoop/releases/download/vEgoLite/egolite-0.6.4.28.7z",
+    "hash": "sha256:c1c899ef92f4d1fcfe01af61e1fedce30c1985d3d1c42b5e098ab9683de16825",
     "bin": [
         [
             "ego.exe",
