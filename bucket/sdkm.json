@@ -1,13 +1,13 @@
 {
-    "version": "0.6.3",
+    "version": "0.6.4",
     "description": "🚀An SDK version manager for full-stack engineers",
     "homepage": "https://github.com/borenchan/sdkmate",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/borenchan/sdkmate"
     },
-    "url": "https://github.com/borenchan/sdkmate/releases/download/v0.6.3/sdkm-windows-x86_64.zip",
-    "hash": "sha256:028ccc1bd34544344bd6ed33a0184b0d321f9e67749c5e7e8f990d2512cf5366",
+    "url": "https://github.com/borenchan/sdkmate/releases/download/v0.6.4/sdkm-windows-x86_64.zip",
+    "hash": "sha256:dd590853ed4c2e24dc93848dee78c3bc16fa0a17c18314021ef65130e056fad2",
     "autoupdate": {
         "url": "https://github.com/borenchan/sdkmate/releases/download/v$version/sdkm-windows-x86_64.zip"
     },
