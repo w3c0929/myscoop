@@ -1,13 +1,13 @@
 {
-    "version": "5.1.11",
+    "version": "5.1.12",
     "description": "Switch hosts quickly!",
     "homepage": "https://switchhosts.app",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/w3c0929/SwitchHosts"
     },
-    "url": "https://github.com/w3c0929/SwitchHosts/releases/download/v5.1.11/SwitchHosts-5.1.11-win-x64-portable.zip",
-    "hash": "sha256:6a538eb8d5024160960825b53d10bbde58103adc9ba08b6e151310809bc581df",
+    "url": "https://github.com/w3c0929/SwitchHosts/releases/download/v5.1.12/SwitchHosts-5.1.12-win-x64-portable.zip",
+    "hash": "sha256:17da75375f095a1e97415c0e8c001cf28cc48fc69c4796661509215baf969d1a",
     "autoupdate": {
         "url": "https://github.com/w3c0929/SwitchHosts/releases/download/v$version/SwitchHosts-$version-win-x64-portable.zip"
     },
