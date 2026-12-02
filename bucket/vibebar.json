@@ -1,0 +1,41 @@
+{
+    "version": "0.1.5",
+    "description": "Lightweight zero-OAuth desktop tray monitor for Antigravity, OpenAI Codex, and Claude Code quotas & offline local token usage (Rust + Tauri v2)",
+    "homepage": "https://github.com/NanmiCoder/VibeBar",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/NanmiCoder/VibeBar"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.5/VibeBar_0.1.5_x64-setup.exe",
+            "hash": "sha256:928830d3671bb4f18001febb485b4b4af877fdc1334d9132e947b921ee2afa1b"
+        },
+        "arm64": {
+            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.5/VibeBar_0.1.5_arm64-setup.exe",
+            "hash": "sha256:3418c7d02ab928ff7f7cdd151696b783f15c99033f56eee68f386cf4ab792310"
+        }
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v$version/VibeBar_$version_x64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v$version/VibeBar_$version_arm64-setup.exe"
+            }
+        }
+    },
+    "bin": "vibebar.exe",
+    "shortcuts": [
+        [
+            "vibebar.exe",
+            "vibebar"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ]
+}

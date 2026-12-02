@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 190 款
+- **收录软件总数**: 191 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 104 款
+- **第三方官方（引用原项目 Release）**: 105 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -269,6 +269,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **移除 添加gitbash右键菜单.reg，改用 Git 自带脚本（2026-12-02）**：按用户要求删除仓库内自维护的 Git Bash 右键菜单注册表文件；README 第七节改为说明 Git for Windows 自带的四个脚本（位于 `<Scoop根>\apps\git\current`，如 `D:\scoop\apps\git\current`）：`install-context.reg` / `uninstall-context.reg` 增删「Open Git Bash here / Open Git GUI here」右键菜单；`install-associations.reg` / `uninstall-associations.reg` 增删 `.gitattributes`/`.gitignore`/`.gitmodules` 文本关联与 `.sh` 的 Git Bash 运行关联。目录结构树同步移除该文件。
 
 - **myscoop 桶按 SSH 身份自动选择源（2026-12-02）**：用户指出主人机器上 myscoop 的 remote 一直是 gh-proxy HTTPS。新增 `Test-GitHubSshOwner`（`ssh -T git@github.com` 输出 `Hi w3c0929!` 判定主人）：主人机器的克隆候选链改为 `git@github.com:w3c0929/myscoop.git` 优先、HTTPS 代理回退；已存在 bucket 若 remote 仍是 HTTPS（即使可达）主动 `git remote set-url` 切换为 SSH（SSH 不可达则保留原 remote）。其他用户保持原来的 HTTPS/加速代理方式。已在本机实测（`owner=True`，remote 切换后 `git ls-remote` / `git fetch` 正常）；README 快速安装段同步说明。
+
+- **新增收录 vibebar（VibeBar 0.1.5）（2026-12-02）**：第三方官方 `NanmiCoder/VibeBar`（MIT），轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2）。用户提供 `bucket/vibebar.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.1.5`（2026-12-02）为 latest 正式版；`VibeBar_0.1.5_x64-setup.exe` digest `sha256:928830d3…` 与清单 64bit hash 逐字一致；**发现 arm64 缺 hash**，按官方 `VibeBar_0.1.5_arm64-setup.exe` 的 digest `sha256:3418c7d0…` 补上；autoupdate 模板与 checkver 正常；license MIT 与上游一致；`pre_install` 为 NSIS 解包（7z 外层 + `app-*.7z` 内层）。未下载/未安装。README 第三方表置顶 + 全表重编号（104→105），计数 190→191。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
