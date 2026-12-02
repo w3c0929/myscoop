@@ -32,6 +32,7 @@
 4. 脚本全自动完成（无需其他操作）：
    - 安装 Scoop（如未装）→ 7zip、Git（镜像预下载加速）
    - 恢复 6 个 bucket（nju 镜像 / 加速代理浅克隆；已存在 bucket 的 remote 自动自检换源）
+   - 本机 SSH 已认证为 `w3c0929` 时，myscoop 桶自动使用 SSH 源（`git@github.com:w3c0929/myscoop.git`）；其他用户保持 HTTPS/加速代理
    - 自动应用本桶镜像补丁（运行 `symlink.bat`，**无需再手动部署**）：
      - 先把非 git 安装的 Scoop 转换为 git 版并清理 `new` / `.new` / `old` 残留，避免首次 `scoop install` 触发本体自更新时整目录替换、补丁失效
      - 打补丁后写入 `LAST_UPDATE`，避免短期内再次触发本体自更新

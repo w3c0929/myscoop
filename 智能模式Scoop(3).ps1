@@ -426,6 +426,19 @@ try {
   }
 
   # ============================================================
+  # 判断本机是否为仓库主人（w3c0929）：
+  # 用本机 SSH 密钥执行 ssh -T git@github.com，输出 "Hi w3c0929!" 即为主人。
+  # 主人机器上 myscoop 桶优先 SSH；其他用户保持原来的 HTTPS/加速代理方式。
+  # ============================================================
+  function Test-GitHubSshOwner {
+    if (-not (Get-Command ssh -ErrorAction SilentlyContinue)) { return $false }
+    try {
+      $out = & ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 -T git@github.com 2>&1
+      return ((($out | Out-String) -match 'Hi\s+w3c0929!'))
+    } catch { return $false }
+  }
+
+  # ============================================================
   # 已存在 bucket 的 remote 自检：当前 remote（可能是 nju 镜像/某个加速代理）
   # 不可达时，按候选链（镜像 → 选中代理 → 其余代理 → 官方）逐个探测，
   # 用 git remote set-url 原地切换（保留本地历史，无需重新克隆），
@@ -1083,10 +1096,33 @@ try {
     exit 1
   }
 
-  # --- Bucket: myscoop (custom, SSH→HTTPS auto-fallback) ---
-  # 浅克隆加速：加速代理 HTTPS 优先 → 官方 HTTPS 回退（SSH 密钥场景交给下方完整 add 流程）
-  Clone-BucketToDir 'myscoop' (Get-GitProxyUrls 'https://github.com/w3c0929/myscoop.git') | Out-Null
-  Repair-BucketRemote 'myscoop' (Get-GitProxyUrls 'https://github.com/w3c0929/myscoop.git')
+  # --- Bucket: myscoop (custom, owner SSH → HTTPS auto-fallback) ---
+  # 主人机器（SSH 认证为 w3c0929）：优先 SSH；其他用户：保持 HTTPS/加速代理。
+  $myscoopSshUrl = 'git@github.com:w3c0929/myscoop.git'
+  $myscoopHttpsUrls = @(Get-GitProxyUrls 'https://github.com/w3c0929/myscoop.git')
+  $myscoopOwner = Test-GitHubSshOwner
+  if ($myscoopOwner) {
+    Write-Host "  检测到本机 SSH 认证为 w3c0929（仓库主人），myscoop 桶优先使用 SSH 源" -ForegroundColor Cyan
+  }
+  $myscoopSources = if ($myscoopOwner) { @($myscoopSshUrl) + $myscoopHttpsUrls } else { $myscoopHttpsUrls }
+  Clone-BucketToDir 'myscoop' $myscoopSources | Out-Null
+  Repair-BucketRemote 'myscoop' $myscoopSources
+  # 主人机器：已存在的 bucket 若 remote 仍是 HTTPS（即使可达），主动切换为 SSH
+  if ($myscoopOwner) {
+    $myscoopDir = Join-Path $scoopPath 'buckets\myscoop'
+    if (Test-Path (Join-Path $myscoopDir '.git')) {
+      $myscoopCur = (git -C $myscoopDir remote get-url origin 2>$null)
+      if ($myscoopCur -and $myscoopCur -ne $myscoopSshUrl) {
+        git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $myscoopSshUrl 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+          git -C $myscoopDir remote set-url origin $myscoopSshUrl 2>$null
+          Write-Host "  已将 myscoop remote 切换为 SSH：$myscoopSshUrl" -ForegroundColor Green
+        } else {
+          Write-Host "  [提示] SSH 源不可达，保留原 remote：$myscoopCur" -ForegroundColor Yellow
+        }
+      }
+    }
+  }
 
   $retryCount = 0
   $bucketAddSuccess = $false
