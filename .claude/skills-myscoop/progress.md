@@ -569,8 +569,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 062ab2f (HEAD -> main) 回退 amcfymusic 改名为 amcfy-music，恢复原清单内容
-* 10a4bab (origin/main, origin/HEAD) progress.md 更新提交历史
+* 6b6b423 (HEAD -> main) 同步 README 第三方版本与日期列
+* c41ef35 自动更新第三方软件
+* f4cc5e4 (origin/main) progress.md 更新提交历史
+* 062ab2f 回退 amcfymusic 改名为 amcfy-music，恢复原清单内容
+* 10a4bab progress.md 更新提交历史
 * 10cd873 amcfy-music 重命名为 amcfymusic（清单已是第三方官方方式）
 * bfbbfe2 README: winshun 0.62.1 date
 * 30e8e26 README: winshun 0.62.1
