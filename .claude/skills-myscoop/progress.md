@@ -575,8 +575,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 71fa15c (HEAD -> main) 修复系统 PATH 类型；sdkm 移除自动 init 避免再次损坏
-* 2bb0b77 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 664b7e9 (HEAD -> main) 修复 cmm-plus 1.9.0 资产改名；egolite 升级到 0.6.4.28
+* b0f32b3 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 71fa15c 修复系统 PATH 类型；sdkm 移除自动 init 避免再次损坏
+* 2bb0b77 progress.md 更新提交历史
 * 035ffa2 同步 README 第三方版本与日期列
 * efba0f7 自动更新第三方软件
 * 8b50008 progress.md 更新提交历史
