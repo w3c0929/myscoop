@@ -272,7 +272,9 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 
 - **新增收录 vibebar（VibeBar 0.1.5）（2026-12-02）**：第三方官方 `NanmiCoder/VibeBar`（MIT），轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2）。用户提供 `bucket/vibebar.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.1.5`（2026-12-02）为 latest 正式版；`VibeBar_0.1.5_x64-setup.exe` digest `sha256:928830d3…` 与清单 64bit hash 逐字一致；**发现 arm64 缺 hash**，按官方 `VibeBar_0.1.5_arm64-setup.exe` 的 digest `sha256:3418c7d0…` 补上；autoupdate 模板与 checkver 正常；license MIT 与上游一致；`pre_install` 为 NSIS 解包（7z 外层 + `app-*.7z` 内层）。未下载/未安装。README 第三方表置顶 + 全表重编号（104→105），计数 190→191。
 
-- **amcfy-music 重命名为 amcfymusic（2026-12-02）**：按用户要求把清单 `bucket/amcfy-music.json` 重命名为 `bucket/amcfymusic.json`，Scoop 包名随之变为 `amcfymusic`（README 安装命令同步）。核查清单本身已是当前方式（第三方官方 release：checkver + autoupdate + 固定名 `pre_install`；构建号 `+10044` 由 `refresh_build_in_template` 自动刷新），`--dry-run` 无更新、无报错，无需改写内容。注意已安装旧包名 `amcfy-music` 的用户需卸载后重装为 `amcfymusic`。
+- **amcfy-music 重命名为 amcfymusic（2026-12-02）**：按用户要求把清单 `bucket/amcfy-music.json` 重命名为 `bucket/amcfymusic.json`，Scoop 包名随之变为 `amcfymusic`（README 安装命令同步）。核查清单本身已是当前方式（第三方官方 release：checkver + autoupdate + 固定名 `pre_install`；构建号 `+10044` 由 `refresh_build_in_template` 自动刷新），`--dry-run` 无更新、无报错，无需改写内容。注意已安装旧包名 `amcfy-music` 的用户需卸载后重装为 `amcfymusic`。（该改名已按用户要求回退，见下条）
+
+- **amcfymusic 回退为 amcfy-music（2026-12-02）**：按用户要求把清单名改回 `bucket/amcfy-music.json`，README 安装命令恢复 `scoop install amcfy-music`；清单内容恢复原样（`pre_install` 固定名 + `bin`/快捷方式 `Amcfy Music.exe`），撤销测试中的版本化 exe 写法（`bin` 指向带版本号文件会与 `pre_install` 重命名冲突，导致 shim/快捷方式失效）。`--check` 一致。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
@@ -399,7 +401,7 @@ ectarlink-desktop.exe`；`pre_install` 保留原解包逻辑。另注：程序�
 
 - 直接引用官方 GitHub Release URL
 - 设置 checkver + autoupdate
-- 示例：cmm-plus, mykeymap, litemonitor, amcfymusic, floral, baulk（多架构 zip 官方 release）
+- 示例：cmm-plus, mykeymap, litemonitor, amcfy-music, floral, baulk（多架构 zip 官方 release）
 
 ### 模式 2：单 exe / zip 便携（自托管）
 
