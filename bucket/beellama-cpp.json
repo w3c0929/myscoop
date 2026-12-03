@@ -1,13 +1,13 @@
 {
-    "version": "0.5.0",
+    "version": "0.5.1",
     "description": "KVarN, KV cache precision tail, low-bit quants in llama.cpp for longer context of better precision in the same VRAM",
     "homepage": "https://anbeeld.com/projects/beellama-cpp",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/Anbeeld/beellama.cpp"
     },
-    "url": "https://github.com/Anbeeld/beellama.cpp/releases/download/v0.5.0/beellama-v0.5.0-bin-win-cuda-12.8-x64.zip",
-    "hash": "sha256:ce3bc7156c24d0afc710cbbaf94384432ce288872d4468aba179243890176b81",
+    "url": "https://github.com/Anbeeld/beellama.cpp/releases/download/v0.5.1/beellama-v0.5.1-bin-win-cuda-12.8-x64.zip",
+    "hash": "sha256:db1359624f29352b7284f319dfec6a5947559b4dd95e978c4cab1667114528d7",
     "notes": "NVIDIA CUDA 13.3 版（llama-server/llama-cli）。注：v0.4.6 上游曾短暂把该包替换成缺 exe 的残包（390MB），已恢复为 511MB 完整包，本 hash 为恢复后的最新值。",
     "bin": [
         "llama-server.exe",
