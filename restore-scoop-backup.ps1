@@ -205,6 +205,42 @@ try {
   }
  
   # ============================================================
+  # 代理模式：main/extras/versions 优先 nju 镜像
+  # （当前为官方 github.com 或已知代理源时，nju 可达就切 nju；
+  #   nju 不可达且当前是官方时，再按代理兜底；自定义 remote 不动）
+  # ============================================================
+  function Switch-BucketRemoteToNju {
+    param([string]$Name, [string]$MirrorUrl, [string[]]$ProxyTargets)
+ 
+    $dir = Join-Path $scoopPath "buckets\$Name"
+    if (-not (Test-Path (Join-Path $dir '.git'))) { return }
+    $current = (git -C $dir remote get-url origin 2>$null)
+    if (-not $current -or $current -eq $MirrorUrl) { return }
+    $isOfficial = $current -match '^https://github\.com/'
+    $isKnownProxy = $false
+    foreach ($m in $ghMirrors) { if ($current -like "$m/*") { $isKnownProxy = $true; break } }
+    if (-not $isOfficial -and -not $isKnownProxy) { return }
+    git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $MirrorUrl 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+      git -C $dir remote set-url origin $MirrorUrl 2>$null
+      Write-Host "  代理模式：$Name remote 已切换为 nju 镜像 $MirrorUrl" -ForegroundColor Green
+      return
+    }
+    if ($isOfficial) {
+      foreach ($url in $ProxyTargets) {
+        if (-not $url -or $url -eq $current) { continue }
+        git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $url 2>$null | Out-Null
+        if ($LASTEXITCODE -eq 0) {
+          git -C $dir remote set-url origin $url 2>$null
+          Write-Host "  代理模式：$Name remote 已切换为代理 $url" -ForegroundColor Green
+          return
+        }
+      }
+      Write-Host "  [提示] $Name 的 nju/代理源均不可达，保留官方 remote（scoop update 可能失败）" -ForegroundColor Yellow
+    }
+  }
+ 
+  # ============================================================
   # 已存在 bucket 的 remote 自检：当前 remote（可能是 nju 镜像/某个加速代理）
   # 不可达时，按候选链（镜像 → 选中代理 → 其余代理 → 官方）逐个探测，
   # 用 git remote set-url 原地切换（保留本地历史，无需重新克隆），
@@ -591,7 +627,7 @@ try {
   $mainSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'main' $mainSources | Out-Null
   Repair-BucketRemote 'main' $mainSources
-  if ($useMirrors) { Switch-OfficialRemoteToProxy 'main' @(Get-GitProxyUrls $officialUrl) }
+  if ($useMirrors) { Switch-BucketRemoteToNju 'main' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'main' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0
@@ -673,7 +709,7 @@ try {
   $extrasSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'extras' $extrasSources | Out-Null
   Repair-BucketRemote 'extras' $extrasSources
-  if ($useMirrors) { Switch-OfficialRemoteToProxy 'extras' @(Get-GitProxyUrls $officialUrl) }
+  if ($useMirrors) { Switch-BucketRemoteToNju 'extras' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'extras' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0
@@ -755,7 +791,7 @@ try {
   $versionsSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'versions' $versionsSources | Out-Null
   Repair-BucketRemote 'versions' $versionsSources
-  if ($useMirrors) { Switch-OfficialRemoteToProxy 'versions' @(Get-GitProxyUrls $officialUrl) }
+  if ($useMirrors) { Switch-BucketRemoteToNju 'versions' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'versions' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0

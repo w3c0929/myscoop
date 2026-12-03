@@ -294,6 +294,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 
 - **代理模式主动修正官方 remote（2026-12-03）**：用户在另一台机器实测 `scoop update`：Scoop 本体因补丁未提交正常中止；但 main/extras/versions 的 remote 仍是官方 `github.com`，该网络 DNS 无法解析 → `fatal: unable to access ... Could not resolve host`，bucket 更新中断。修复：`restore-scoop-backup.ps1` 新增 `Switch-OfficialRemoteToProxy`——代理模式下若 bucket remote 仍指向 `https://github.com/`，按“所选代理 → 其余代理 → 官方”顺序探测并切换；official 桶优先 gitee；已是 nju/代理/自定义的 remote 不改写；全部不可达则保留并提示。接入 main/extras/versions/sysinternals/myscoop（非主人；主人保持 SSH）。README 语义同步；智能模式快照同步；两脚本复制 04.安卓。
 
+- **代理模式官方桶优先 nju（2026-12-03）**：按用户选择，main/extras/versions 在代理模式下优先 nju 镜像：新增 `Switch-BucketRemoteToNju`——当前 remote 为官方 github.com 或已知代理源时，nju 可达就切 nju；nju 不可达且当前是官方时按代理兜底；自定义 remote 不动。其它桶保持 official→代理 / gitee。README 同步；智能模式快照同步；两脚本复制 04.安卓。
+
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
 - **新增收录 winc（Winc 0.1.857）（2026-11-22）**：用户提供 `bucket/winc.json` 并已自行验证安装。复核发现一处错误：清单把 `winc-arch-repo-v0.1.857.zip` 同时当作 32bit 与 arm64 的 Windows 包，实测该 zip 内容是 **Arch Linux 仓库包**（`install-arch.sh`、`x86_64/winc-0.1.857-1-x86_64.pkg.tar.zst`、`deeix-ai-winc.db` 与 GPG 签名），官方 Windows 构建**只有 x64**（portable/setup/msi 三种，均列在官方 SHA256SUMS 中，而 arch-repo 不在其列）。修正为仅 64bit 的 portable zip（`Winc-0.1.857-windows-x64-portable.zip`，sha256 `8958cc75…` 与官方 SHA256SUMS 一致），`autoupdate.hash` 指向官方 `SHA256SUMS`，notes 注明 arch-repo 的真实身份。
