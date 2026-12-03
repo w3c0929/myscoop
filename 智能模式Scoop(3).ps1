@@ -384,14 +384,14 @@ try {
   $defaultMirror = if ($savedMirror -eq 'direct') { 'direct' }
                    elseif ($savedMirror -and ($ghMirrors -contains $savedMirror)) { $savedMirror }
                    else { $ghMirrors[0] }
-  $defaultText = if ($defaultMirror -eq 'direct') { '不使用加速代理（直连）' } else { $defaultMirror }
+  $defaultText = if ($defaultMirror -eq 'direct') { '不使用加速代理（仅官方 GitHub 直连）' } else { $defaultMirror }
   Write-Host "`n[代理选择] 下载加速代理（回车保持当前：$defaultText；输入编号切换；输入 0 直连）" -ForegroundColor Cyan
   for ($i = 0; $i -lt $ghMirrors.Count; $i++) {
     $mark = if ($ghMirrors[$i] -eq $defaultMirror) { '  ← 当前' } else { '' }
     Write-Host ("  {0,2}. {1}{2}" -f ($i + 1), $ghMirrors[$i], $mark) -ForegroundColor Gray
   }
   $directMark = if ($defaultMirror -eq 'direct') { '  ← 当前' } else { '' }
-  Write-Host ("   0. 不使用加速代理（直连）{0}" -f $directMark) -ForegroundColor Gray
+  Write-Host ("   0. 不使用加速代理（仅官方 GitHub 直连）{0}" -f $directMark) -ForegroundColor Gray
   $mirrorAns = Read-Host "输入编号（直接回车保持不变）"
   $selectedMirror = $defaultMirror
   if ($mirrorAns -match '^\d+$') {
@@ -410,9 +410,11 @@ try {
   } catch { }
   if ($selectedMirror -eq 'direct') {
     $ghMirrors = @()
-    Write-Host "  已选择: 不使用加速代理（全部直连）" -ForegroundColor Green
+    $useMirrors = $false
+    Write-Host "  已选择: 不使用加速代理（仅官方 GitHub 直连）" -ForegroundColor Green
   } else {
     $ghMirrors = @($selectedMirror) + @($ghMirrors | Where-Object { $_ -ne $selectedMirror })
+    $useMirrors = $true
     Write-Host "  已选择: $selectedMirror（其余代理仍作为失败兜底）" -ForegroundColor Green
   }
 
@@ -438,6 +440,26 @@ try {
     } catch { return $false }
   }
 
+  # ============================================================
+  # 直连模式：把已存在 bucket 的 nju/gitee 镜像 remote 切回官方源
+  # （官方源可达才切换；不可达保留原 remote 并提示）
+  # ============================================================
+  function Switch-BucketRemoteTo {
+    param([string]$Name, [string]$FromPattern, [string]$ToUrl)
+ 
+    $dir = Join-Path $scoopPath "buckets\$Name"
+    if (-not (Test-Path (Join-Path $dir '.git'))) { return }
+    $current = (git -C $dir remote get-url origin 2>$null)
+    if (-not $current -or $current -notmatch $FromPattern) { return }
+    git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $ToUrl 2>$null | Out-Null
+    if ($LASTEXITCODE -eq 0) {
+      git -C $dir remote set-url origin $ToUrl 2>$null
+      Write-Host "  直连模式：$Name remote 已切换为官方源 $ToUrl" -ForegroundColor Green
+    } else {
+      Write-Host "  [提示] 官方源不可达，$Name 保留原 remote：$current" -ForegroundColor Yellow
+    }
+  }
+ 
   # ============================================================
   # 已存在 bucket 的 remote 自检：当前 remote（可能是 nju 镜像/某个加速代理）
   # 不可达时，按候选链（镜像 → 选中代理 → 其余代理 → 官方）逐个探测，
@@ -741,22 +763,27 @@ try {
     Write-Host "已检测到Scoop，跳过安装步骤" -ForegroundColor Green
   }
 
-  Write-Host "设置 Scoop 本体更新源（优先南京大学镜像）..." -ForegroundColor Cyan
   $mirror = "https://mirror.nju.edu.cn/git/scoop.git"
   $official = "https://github.com/ScoopInstaller/Scoop.git"
-  scoop config SCOOP_REPO $mirror 2>&1 | Out-Null
-  Write-Host "已设置为本体源：$mirror" -ForegroundColor Gray
-  # 测试镜像可达性（需要 Git）
+  $repoSource = if ($useMirrors) { $mirror } else { $official }
+  Write-Host "设置 Scoop 本体更新源（$(if ($useMirrors) { '优先南京大学镜像' } else { '官方 GitHub 直连' })）..." -ForegroundColor Cyan
+  scoop config SCOOP_REPO $repoSource 2>&1 | Out-Null
+  Write-Host "已设置为本体源：$repoSource" -ForegroundColor Gray
+  # 测试源可达性（需要 Git）
   if (Get-Command git -ErrorAction SilentlyContinue) {
-    $testResult = git ls-remote $mirror 2>&1
+    $testResult = git ls-remote $repoSource 2>&1
     if ($LASTEXITCODE -ne 0) {
-      Write-Host "镜像源不可达，自动回退到官方源：$official" -ForegroundColor Yellow
-      scoop config SCOOP_REPO $official 2>&1 | Out-Null
+      if ($useMirrors) {
+        Write-Host "镜像源不可达，自动回退到官方源：$official" -ForegroundColor Yellow
+        scoop config SCOOP_REPO $official 2>&1 | Out-Null
+      } else {
+        Write-Host "[警告] 官方源不可达，请检查网络；仍保持官方源配置（直连模式不回退镜像）。" -ForegroundColor Yellow
+      }
     } else {
-      Write-Host "镜像源测试通过，保持当前配置。" -ForegroundColor Green
+      Write-Host "源测试通过，保持当前配置。" -ForegroundColor Green
     }
   } else {
-    Write-Host "未检测到 Git，跳过镜像可达性测试，配置已设置为镜像。" -ForegroundColor Yellow
+    Write-Host "未检测到 Git，跳过源可达性测试，配置已设置。" -ForegroundColor Yellow
   }
 
   # TLS 1.2：若走"已装 Scoop"分支，安装脚本下载段不会执行，这里补设一次（Win7 默认只有 TLS 1.0）
@@ -813,15 +840,18 @@ try {
   # Scoop 内部 git 的 stderr（fatal: not a git repository）在 Stop 偏好下会被放大成异常，
   # 导致 scoop bucket list/add 被误判失败。Continue 下仅打印错误，成败仍由 $LASTEXITCODE 判断。
   $ErrorActionPreference = "Continue"
-  # --- Bucket: main (镜像优先，失败自动回退官方) ---
-  # 浅克隆加速：nju 镜像优先 → 加速代理 GitHub 回退（失败走下方完整 add 流程）
-  Clone-BucketToDir 'main' (@('https://mirror.nju.edu.cn/git/scoop-main.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Main.git')) | Out-Null
-  Repair-BucketRemote 'main' (@('https://mirror.nju.edu.cn/git/scoop-main.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Main.git'))
-
+  # --- Bucket: main (镜像/直连按代理选择) ---
+  # 镜像模式：nju 优先 → GitHub（代理/官方）；直连模式：仅官方 GitHub
+  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-main.git'
+  $officialUrl = 'https://github.com/ScoopInstaller/Main.git'
+  $mainSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
+  Clone-BucketToDir 'main' $mainSources | Out-Null
+  Repair-BucketRemote 'main' $mainSources
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'main' 'mirror\.nju\.edu\.cn' $officialUrl }
+  
   $retryCount = 0
   $bucketAddSuccess = $false
-  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-main.git'
-  $useOfficial = $false
+  $useOfficial = -not $useMirrors
 
   while ($retryCount -lt 3 -and !$bucketAddSuccess) {
     $retryCount++
@@ -891,15 +921,18 @@ try {
     exit 1
   }
 
-  # --- Bucket: extras (镜像优先，失败自动回退官方) ---
-  # 浅克隆加速：nju 镜像优先 → 加速代理 GitHub 回退（失败走下方完整 add 流程）
-  Clone-BucketToDir 'extras' (@('https://mirror.nju.edu.cn/git/scoop-extras.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Extras.git')) | Out-Null
-  Repair-BucketRemote 'extras' (@('https://mirror.nju.edu.cn/git/scoop-extras.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Extras.git'))
-
+  # --- Bucket: extras (镜像/直连按代理选择) ---
+  # 镜像模式：nju 优先 → GitHub（代理/官方）；直连模式：仅官方 GitHub
+  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-extras.git'
+  $officialUrl = 'https://github.com/ScoopInstaller/Extras.git'
+  $extrasSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
+  Clone-BucketToDir 'extras' $extrasSources | Out-Null
+  Repair-BucketRemote 'extras' $extrasSources
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'extras' 'mirror\.nju\.edu\.cn' $officialUrl }
+  
   $retryCount = 0
   $bucketAddSuccess = $false
-  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-extras.git'
-  $useOfficial = $false
+  $useOfficial = -not $useMirrors
 
   while ($retryCount -lt 3 -and !$bucketAddSuccess) {
     $retryCount++
@@ -969,15 +1002,18 @@ try {
     exit 1
   }
 
-  # --- Bucket: versions (镜像优先，失败自动回退官方) ---
-  # 浅克隆加速：nju 镜像优先 → 加速代理 GitHub 回退（失败走下方完整 add 流程）
-  Clone-BucketToDir 'versions' (@('https://mirror.nju.edu.cn/git/scoop-versions.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Versions.git')) | Out-Null
-  Repair-BucketRemote 'versions' (@('https://mirror.nju.edu.cn/git/scoop-versions.git') + (Get-GitProxyUrls 'https://github.com/ScoopInstaller/Versions.git'))
-
+  # --- Bucket: versions (镜像/直连按代理选择) ---
+  # 镜像模式：nju 优先 → GitHub（代理/官方）；直连模式：仅官方 GitHub
+  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-versions.git'
+  $officialUrl = 'https://github.com/ScoopInstaller/Versions.git'
+  $versionsSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
+  Clone-BucketToDir 'versions' $versionsSources | Out-Null
+  Repair-BucketRemote 'versions' $versionsSources
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'versions' 'mirror\.nju\.edu\.cn' $officialUrl }
+  
   $retryCount = 0
   $bucketAddSuccess = $false
-  $mirrorUrl = 'https://mirror.nju.edu.cn/git/scoop-versions.git'
-  $useOfficial = $false
+  $useOfficial = -not $useMirrors
 
   while ($retryCount -lt 3 -and !$bucketAddSuccess) {
     $retryCount++
@@ -1197,16 +1233,17 @@ try {
     exit 1
   }
 
-  # --- Bucket: official (custom, SSH→HTTPS auto-fallback) ---
-  # 浅克隆加速：gitee 源（国内直连）
-  Clone-BucketToDir 'official' @(
-    'https://gitee.com/cmontage/scoopbucket.git'
-  ) | Out-Null
-  Repair-BucketRemote 'official' @('https://gitee.com/cmontage/scoopbucket.git')
-
+  # --- Bucket: official (镜像/直连按代理选择) ---
+  $officialGitee = 'https://gitee.com/cmontage/scoopbucket.git'
+  $officialGithub = 'https://github.com/cmontage/scoopbucket.git'
+  $officialSources = if ($useMirrors) { @($officialGitee, $officialGithub) } else { @($officialGithub) }
+  Clone-BucketToDir 'official' $officialSources | Out-Null
+  Repair-BucketRemote 'official' $officialSources
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'official' 'gitee\.com' $officialGithub }
+  
   $retryCount = 0
   $bucketAddSuccess = $false
-  $source = 'https://gitee.com/cmontage/scoopbucket.git'
+  $source = if ($useMirrors) { $officialGitee } else { $officialGithub }
   $httpsSource = ''
   if ($source -match '^git@([^:]+):(.+)$') {
     $httpsSource = 'https://' + $Matches[1] + '/' + $Matches[2]
@@ -1385,6 +1422,11 @@ try {
   } else {
     Write-Host "`n[提示] 未找到 myscoop\symlink.bat，跳过镜像补丁" -ForegroundColor Yellow
   }
+ 
+  # symlink.bat 会用仓库 config.json 覆盖用户配置（其中 scoop_repo 为 nju）；
+  # 按本次代理选择重新确认 Scoop 本体源（直连模式必须保持官方 GitHub）。
+  $repoSourceFinal = if ($useMirrors) { 'https://mirror.nju.edu.cn/git/scoop.git' } else { 'https://github.com/ScoopInstaller/Scoop.git' }
+  try { scoop config SCOOP_REPO $repoSourceFinal 2>&1 | Out-Null } catch { }
 } catch {
   try { Write-Host "`n脚本发生致命错误：$_" -ForegroundColor Red } catch { }
   try { Write-Host "错误堆栈：$($_.Exception.StackTrace)" -ForegroundColor DarkRed } catch { }

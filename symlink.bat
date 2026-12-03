@@ -35,7 +35,7 @@ if not exist "%SCOOP_ROOT%\apps\scoop\current" (
 )
 
 :: 清理 Scoop 更新失败残留（非 git 安装首次自更新会整目录替换，残留 new/.new/old）
-for %%d in (new .new old) do if exist "%SCOOP_ROOT%\apps\scoop\%%d" rd /s /q "%SCOOP_ROOT%\apps\scoop\%%d" >/dev/null 2>nul
+for %%d in (new .new old) do if exist "%SCOOP_ROOT%\apps\scoop\%%d" rd /s /q "%SCOOP_ROOT%\apps\scoop\%%d" >nul 2>nul
 
 set "REPO=%~dp0"
 if "%REPO:~-1%"=="\" set "REPO=%REPO:~0,-1%"
@@ -114,7 +114,7 @@ for %%i in (
                 move /Y "!DEST_FILE!.new" "!DEST_FILE!" >nul
                 if errorlevel 1 (
                     set "PATCH_FAIL=1"
-                    del /f /q "!DEST_FILE!.new" >/dev/null 2>nul
+                    del /f /q "!DEST_FILE!.new" >nul 2>nul
                     echo  [失败] !DEST_FILE! 替换失败（文件可能被占用）
                 ) else (
                     echo  [成功] 文件拷贝完成（拷贝模式）
@@ -147,7 +147,7 @@ for %%i in (
         if not exist "!SRC_FILE!" (
             echo  跳过：源文件不存在 !SRC_FILE!
         ) else (
-            if not exist "%USERPROFILE%\.config\scoop" mkdir "%USERPROFILE%\.config\scoop" >/dev/null 2>nul
+            if not exist "%USERPROFILE%\.config\scoop" mkdir "%USERPROFILE%\.config\scoop" >nul 2>nul
             if exist "!DEST_FILE!" (
                 echo  删除旧文件 !DEST_FILE!
                 del /f /q "!DEST_FILE!"
@@ -158,6 +158,19 @@ for %%i in (
             ) else (
                 echo  [成功] !DEST_FILE! 镜像拷贝完成
             )
+        )
+    )
+)
+
+:: 直连模式：仓库 config.json 的 scoop_repo 是 nju，按保存的代理选择改回官方 GitHub
+set "MIRROR_CHOICE_FILE=%LOCALAPPDATA%\myscoop\mirror-choice.txt"
+if exist "%MIRROR_CHOICE_FILE%" (
+    for /f "usebackq delims=" %%x in ("%MIRROR_CHOICE_FILE%") do set "MIRROR_CHOICE=%%x"
+    if /i "!MIRROR_CHOICE!"=="direct" (
+        where scoop >nul 2>nul
+        if not errorlevel 1 (
+            scoop config SCOOP_REPO https://github.com/ScoopInstaller/Scoop.git >nul 2>nul
+            echo  检测到直连模式：Scoop 本体源已改为官方 GitHub
         )
     )
 )

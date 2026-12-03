@@ -28,10 +28,10 @@
 
 1. 下载 [`restore-scoop-backup.ps1`](https://github.com/w3c0929/myscoop/raw/main/restore-scoop-backup.ps1)（右键 → 另存为）
 2. 右键脚本 → **使用 PowerShell 运行**
-3. 按提示选择下载加速代理：直接回车用默认（`gh-proxy.org`），输入编号切换，**输入 `0` 不使用代理（直连）**；选择会被记住，以后运行回车即可
+3. 按提示选择下载加速代理：直接回车用默认（`gh-proxy.org`），输入编号切换，**输入 `0` 不使用代理（仅官方 GitHub 直连，不用 nju/gitee 镜像）**；选择会被记住，以后运行回车即可
 4. 脚本全自动完成（无需其他操作）：
    - 安装 Scoop（如未装）→ 7zip、Git（镜像预下载加速）
-   - 恢复 6 个 bucket（nju 镜像 / 加速代理浅克隆；已存在 bucket 的 remote 自动自检换源）
+   - 恢复 6 个 bucket（nju 镜像 / 加速代理浅克隆；已存在 bucket 的 remote 自动自检换源；直连模式仅官方 GitHub，并会把已有 nju/gitee remote 切回官方）
    - 本机 SSH 已认证为 `w3c0929` 时，myscoop 桶自动使用 SSH 源（`git@github.com:w3c0929/myscoop.git`）；其他用户保持 HTTPS/加速代理
    - 自动应用本桶镜像补丁（运行 `symlink.bat`，**无需再手动部署**）：
      - 先把非 git 安装的 Scoop 转换为 git 版并清理 `new` / `.new` / `old` 残留，避免首次 `scoop install` 触发本体自更新时整目录替换、补丁失效
