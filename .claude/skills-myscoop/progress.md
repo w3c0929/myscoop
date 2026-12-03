@@ -589,8 +589,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* f346126 (HEAD -> main) 代理模式下 main/extras/versions 优先 nju 镜像
-* 3bca712 (origin/main, origin/HEAD) progress.md 更新提交历史
+* e3cac2f (HEAD -> main) 同步 README 第三方版本与日期列
+* e16ce2e 自动更新第三方软件
+* 0f9628f (origin/main) progress.md 更新提交历史
+* f346126 代理模式下 main/extras/versions 优先 nju 镜像
+* 3bca712 progress.md 更新提交历史
 * 38fd8c4 代理模式主动把官方 github.com 的 bucket remote 切到所选代理
 * 0b2afeb progress.md 更新提交历史
 * 70a567c README 补充代理选择影响范围说明（保持只修复不可达）
