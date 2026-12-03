@@ -461,18 +461,21 @@ try {
   }
  
   # ============================================================
-  # 代理模式：把仍指向官方 github.com 的 bucket remote 切到所选代理
-  # （official 桶优先 gitee；目标按顺序探测，全部失败保留原 remote；
-  #   已是 nju/代理/自定义 remote 的不改写）
+  # 代理模式：把仍指向官方 github.com 或已知代理的 bucket remote
+  # 切到首选源（official 桶优先 gitee；sysinternals/myscoop 用所选代理）
+  # 目标按顺序探测，全部失败保留原 remote；自定义 remote 不改写
   # ============================================================
-  function Switch-OfficialRemoteToProxy {
+  function Switch-BucketRemoteToPreferred {
     param([string]$Name, [string[]]$Targets)
  
     $dir = Join-Path $scoopPath "buckets\$Name"
     if (-not (Test-Path (Join-Path $dir '.git'))) { return }
     $current = (git -C $dir remote get-url origin 2>$null)
     if (-not $current) { return }
-    if ($current -notmatch '^https://github\.com/') { return }
+    $isOfficial = $current -match '^https://github\.com/'
+    $isKnownProxy = $false
+    foreach ($m in $ghMirrors) { if ($current -like "$m/*") { $isKnownProxy = $true; break } }
+    if (-not $isOfficial -and -not $isKnownProxy) { return }
     foreach ($url in $Targets) {
       if (-not $url -or $url -eq $current) { continue }
       git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $url 2>$null | Out-Null
@@ -482,8 +485,9 @@ try {
         return
       }
     }
-    Write-Host "  [提示] $Name 的代理源均不可达，保留官方 remote（scoop update 可能失败）" -ForegroundColor Yellow
+    Write-Host "  [提示] $Name 的首选源均不可达，保留原 remote（scoop update 可能失败）" -ForegroundColor Yellow
   }
+ 
  
   # ============================================================
   # 代理模式：main/extras/versions 优先 nju 镜像
@@ -1151,7 +1155,7 @@ try {
   # 浅克隆加速：加速代理 GitHub 优先（nju 无 sysinternals 镜像）→ 官方直连回退
   Clone-BucketToDir 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') | Out-Null
   Repair-BucketRemote 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git')
-  if ($useMirrors) { Switch-OfficialRemoteToProxy 'sysinternals' @(Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') }
+  if ($useMirrors) { Switch-BucketRemoteToPreferred 'sysinternals' @(Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') }
 
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -1208,7 +1212,7 @@ try {
   $myscoopSources = if ($myscoopOwner) { @($myscoopSshUrl) + $myscoopHttpsUrls } else { $myscoopHttpsUrls }
   Clone-BucketToDir 'myscoop' $myscoopSources | Out-Null
   Repair-BucketRemote 'myscoop' $myscoopSources
-  if ($useMirrors -and -not $myscoopOwner) { Switch-OfficialRemoteToProxy 'myscoop' $myscoopHttpsUrls }
+  if ($useMirrors -and -not $myscoopOwner) { Switch-BucketRemoteToPreferred 'myscoop' $myscoopHttpsUrls }
   # 主人机器：已存在的 bucket 若 remote 仍是 HTTPS（即使可达），主动切换为 SSH
   if ($myscoopOwner) {
     $myscoopDir = Join-Path $scoopPath 'buckets\myscoop'
@@ -1305,7 +1309,7 @@ try {
   $officialSources = if ($useMirrors) { @($officialGitee, $officialGithub) } else { @($officialGithub) }
   Clone-BucketToDir 'official' $officialSources | Out-Null
   Repair-BucketRemote 'official' $officialSources
-  if ($useMirrors) { Switch-OfficialRemoteToProxy 'official' (@($officialGitee) + @(Get-GitProxyUrls $officialGithub)) }
+  if ($useMirrors) { Switch-BucketRemoteToPreferred 'official' (@($officialGitee) + @(Get-GitProxyUrls $officialGithub)) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'official' 'gitee\.com' $officialGithub }
   
   $retryCount = 0
