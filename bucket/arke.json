@@ -1,16 +1,16 @@
 {
-    "version": "0.11.0",
+    "version": "0.11.1",
     "description": "A fast, beautiful file explorer for Windows that never makes you wait. Built with Rust and GPUI.",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": "AGPL-3.0",
     "checkver": {
         "github": "https://github.com/Koimsurai/Arke"
     },
-    "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.0/arke-0.11.0.exe",
+    "url": "https://github.com/Koimsurai/Arke/releases/download/v0.11.1/arke-0.11.1.exe",
     "autoupdate": {
         "url": "https://github.com/Koimsurai/Arke/releases/download/v$version/arke-$version.exe"
     },
-    "hash": "sha256:4b59f3ef4b75f913b10405fe4ff59e9224c339e9788703f9a380940d845d9683",
+    "hash": "sha256:d1c06c73bbbe98b679481990f6e91b36a04fc3e5724e892dc57ca838e1ec1b4c",
     "pre_install": "$e = Get-ChildItem \"$dir\\arke-*.exe\" | Select-Object -First 1; if ($e -and $e.Name -ne 'Arke.exe') { Rename-Item -Path $e.FullName -NewName 'Arke.exe' -Force }",
     "bin": "Arke.exe",
     "shortcuts": [
