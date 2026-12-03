@@ -587,8 +587,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 70a567c (HEAD -> main) README 补充代理选择影响范围说明（保持只修复不可达）
-* d4a2661 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 38fd8c4 (HEAD -> main) 代理模式主动把官方 github.com 的 bucket remote 切到所选代理
+* 0b2afeb (origin/main, origin/HEAD) progress.md 更新提交历史
+* 70a567c README 补充代理选择影响范围说明（保持只修复不可达）
+* d4a2661 progress.md 更新提交历史
 * 569e41d restore 支持真直连（不经 nju/gitee）；修复 symlink.bat 的 nul 重定向
 * 52cc057 progress.md 更新提交历史
 * bece422 新增收录 raptim 0.1.1（Raptim，第三方官方，单 exe）
