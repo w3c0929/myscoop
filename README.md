@@ -39,6 +39,13 @@
      - 验证 4 项：Scoop 为 git 安装、`download.ps1` 镜像补丁、`manifest.ps1` 桶优先级补丁、`config bucketlist`
    - 跨账号使用（如 Administrator 运行普通用户装的 Scoop）自动配置 `git safe.directory` 与 PATH
 
+> **代理选择影响范围（重要）**
+>
+> - **会用到所选代理/镜像的地方**：① `scoop install/update` 的 GitHub 资产下载（`download.ps1` 镜像补丁按 `config.json` 的 `aria2-mirrors` 测速选最快）② Scoop 安装器与 7zip/Git 预下载 ③ 新建 bucket 或 remote 失效时的克隆源。
+> - **不会改写的**：已存在且**可达**的 bucket remote（main / extras / versions / official 等）保持原样；只有 `Repair-BucketRemote` 探测到不可达时才按候选链换源。
+> - **直连模式（输入 0）**：Scoop 本体与新建 bucket 只用官方 GitHub，并把已存在的 nju/gitee remote 主动切回官方（官方不可达时保留原 remote 并提示）。
+> - **代理模式**：Scoop 本体源优先 nju 镜像（不是所选代理）；bucket git 拉取沿用各自 remote。
+
 > 需要连同本机软件一起恢复时，用 `智能模式Scoop(3).ps1` 导出的 `restore-scoop-full.ps1`：内容与上面完全相同，末尾追加本机已安装软件的 `scoop install` 清单。
 
 ### 1.3 Windows 7
