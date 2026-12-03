@@ -13,11 +13,11 @@
         },
         "64bit": {
             "url": "https://github.com/luolangaga/tubatools/releases/download/v1.9.3/TubaWinUi3_Portable_1.9.3_x64.zip",
-            "hash": "sha256:c8bf018ce762c17043086e24ac08ffbd0f1454e9d68842e773a74c7436604246"
+            "hash": "sha256:fed544591805c607a91e6e1a4ed0089b3c8a02fc94bdba0888f8618779c96040"
         },
         "arm64": {
             "url": "https://github.com/luolangaga/tubatools/releases/download/v1.9.3/TubaWinUi3_Portable_1.9.3_arm64.zip",
-            "hash": "sha256:a78a2ee045a7fe7cb944a25d5e9ffcfbab1f4978fc8b6c25235b3b4a3dea73d7"
+            "hash": "sha256:84e73b43de7323f06f0e0ec2fef4c83f6e76dc8e0822df4ba8897f9389ecb3ab"
         }
     },
     "autoupdate": {

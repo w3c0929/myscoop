@@ -284,6 +284,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 
 - **egolite 升级 0.6.4.23 → 0.6.4.28（2026-12-02）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期；pack-egolite run 46888303424（7m23s）→ 上传 `egolite-0.6.4.28.7z`（170,126,865 字节，digest `sha256:c1c899ef…`，workflow 日志与 release API 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（2026-12-02）同步。未本地安装实测。
 
+- **tubatools 1.9.3 hash 漂移修复（2026-12-03）**：用户 `scoop update tubatools` 报 hash 失败（Expected `c8bf018c…` / Actual `fed54459…`）。查 GitHub API：v1.9.3 的 `TubaWinUi3_Portable_1.9.3_x64.zip` 于 2026-12-03T01:50Z 重传，digest 变为 `fed54459…`；arm64 同样重传为 `84e73b43…`；32bit `Tools.zip` 未变（`e89c9fa4…` 仍一致）。更新清单 64bit/arm64 hash；版本仍 1.9.3，README 版本/日期不变。CI 的 `heal_hash_drift` 下次也会自愈，本次手动提前修复。
+
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
 - **新增收录 winc（Winc 0.1.857）（2026-11-22）**：用户提供 `bucket/winc.json` 并已自行验证安装。复核发现一处错误：清单把 `winc-arch-repo-v0.1.857.zip` 同时当作 32bit 与 arm64 的 Windows 包，实测该 zip 内容是 **Arch Linux 仓库包**（`install-arch.sh`、`x86_64/winc-0.1.857-1-x86_64.pkg.tar.zst`、`deeix-ai-winc.db` 与 GPG 签名），官方 Windows 构建**只有 x64**（portable/setup/msi 三种，均列在官方 SHA256SUMS 中，而 arch-repo 不在其列）。修正为仅 64bit 的 portable zip（`Winc-0.1.857-windows-x64-portable.zip`，sha256 `8958cc75…` 与官方 SHA256SUMS 一致），`autoupdate.hash` 指向官方 `SHA256SUMS`，notes 注明 arch-repo 的真实身份。
