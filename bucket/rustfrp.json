@@ -7,7 +7,7 @@
         "github": "https://github.com/Nu0vo1212/Rust-Frp"
     },
     "url": "https://github.com/Nu0vo1212/Rust-Frp/releases/download/v0.7.11/nfrp-windows-amd64.zip",
-    "hash": "sha256:d20c301299802e0da58b09e727229f08a9a8ffe75850821bb854e82db4ead99b",
+    "hash": "sha256:e65e1a239190d50d7dfc2d10cdb6f0c6114199f8f259df76b3c6e6d17e8678f4",
     "autoupdate": {
         "url": "https://github.com/Nu0vo1212/Rust-Frp/releases/download/v$version/nfrp-windows-amd64.zip"
     },
