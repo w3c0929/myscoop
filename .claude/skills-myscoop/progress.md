@@ -290,7 +290,9 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 
 - **restore 脚本支持真直连（2026-12-03）**：用户指出选择 0（不使用代理）时桶源仍用 nju/gitee。修复：新增 `$useMirrors`（direct→false）；直连模式下 Scoop 本体源、main/extras/versions、official 全部只用官方 GitHub（official 用 `github.com/cmontage/scoopbucket`，与 gitee 同 HEAD）；新增 `Switch-BucketRemoteTo` 把已存在的 nju/gitee remote 切回官方（官方可达才切，否则保留并提示）；`symlink.bat` 复制 `config.json` 后按 `mirror-choice.txt=direct` 把 `scoop_repo` 改回官方；补丁后再次确认 `SCOOP_REPO`（避免 config 拷贝覆盖）；选项文案改为“仅官方 GitHub 直连”。智能模式快照已同步；两个脚本已复制 04.安卓。
 
-- **README 补充代理选择语义（2026-12-03）**：按用户要求保持“只修复不可达”的策略（方案 A），在 README 快速安装段补充代理选择的影响范围：资产下载 / Scoop 安装器与 7zip/Git 预下载 / 新建或失效 bucket 克隆源会用到代理；已存在且可达的 bucket remote 不改写（只有 `Repair-BucketRemote` 探测到不可达才换源）；直连模式强制官方 GitHub 并切回已有 nju/gitee；代理模式 Scoop 本体源优先 nju。仅文档改动，脚本逻辑不变。
+- **README 补充代理选择语义（2026-12-03）**：按用户要求保持“只修复不可达”的策略（方案 A），在 README 快速安装段补充代理选择的影响范围：资产下载 / Scoop 安装器与 7zip/Git 预下载 / 新建或失效 bucket 克隆源会用到代理；已存在且可达的 bucket remote 不改写（只有 `Repair-BucketRemote` 探测到不可达才换源）；直连模式强制官方 GitHub 并切回已有 nju/gitee；代理模式 Scoop 本体源优先 nju。仅文档改动，脚本逻辑不变。（该策略已按实测调整，见下条）
+
+- **代理模式主动修正官方 remote（2026-12-03）**：用户在另一台机器实测 `scoop update`：Scoop 本体因补丁未提交正常中止；但 main/extras/versions 的 remote 仍是官方 `github.com`，该网络 DNS 无法解析 → `fatal: unable to access ... Could not resolve host`，bucket 更新中断。修复：`restore-scoop-backup.ps1` 新增 `Switch-OfficialRemoteToProxy`——代理模式下若 bucket remote 仍指向 `https://github.com/`，按“所选代理 → 其余代理 → 官方”顺序探测并切换；official 桶优先 gitee；已是 nju/代理/自定义的 remote 不改写；全部不可达则保留并提示。接入 main/extras/versions/sysinternals/myscoop（非主人；主人保持 SSH）。README 语义同步；智能模式快照同步；两脚本复制 04.安卓。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 

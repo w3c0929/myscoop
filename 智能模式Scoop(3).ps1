@@ -461,6 +461,31 @@ try {
   }
  
   # ============================================================
+  # 代理模式：把仍指向官方 github.com 的 bucket remote 切到所选代理
+  # （official 桶优先 gitee；目标按顺序探测，全部失败保留原 remote；
+  #   已是 nju/代理/自定义 remote 的不改写）
+  # ============================================================
+  function Switch-OfficialRemoteToProxy {
+    param([string]$Name, [string[]]$Targets)
+ 
+    $dir = Join-Path $scoopPath "buckets\$Name"
+    if (-not (Test-Path (Join-Path $dir '.git'))) { return }
+    $current = (git -C $dir remote get-url origin 2>$null)
+    if (-not $current) { return }
+    if ($current -notmatch '^https://github\.com/') { return }
+    foreach ($url in $Targets) {
+      if (-not $url -or $url -eq $current) { continue }
+      git -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=8 ls-remote --heads $url 2>$null | Out-Null
+      if ($LASTEXITCODE -eq 0) {
+        git -C $dir remote set-url origin $url 2>$null
+        Write-Host "  代理模式：$Name remote 已切换为 $url" -ForegroundColor Green
+        return
+      }
+    }
+    Write-Host "  [提示] $Name 的代理源均不可达，保留官方 remote（scoop update 可能失败）" -ForegroundColor Yellow
+  }
+ 
+  # ============================================================
   # 已存在 bucket 的 remote 自检：当前 remote（可能是 nju 镜像/某个加速代理）
   # 不可达时，按候选链（镜像 → 选中代理 → 其余代理 → 官方）逐个探测，
   # 用 git remote set-url 原地切换（保留本地历史，无需重新克隆），
@@ -847,6 +872,7 @@ try {
   $mainSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'main' $mainSources | Out-Null
   Repair-BucketRemote 'main' $mainSources
+  if ($useMirrors) { Switch-OfficialRemoteToProxy 'main' @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'main' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0
@@ -928,6 +954,7 @@ try {
   $extrasSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'extras' $extrasSources | Out-Null
   Repair-BucketRemote 'extras' $extrasSources
+  if ($useMirrors) { Switch-OfficialRemoteToProxy 'extras' @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'extras' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0
@@ -1009,6 +1036,7 @@ try {
   $versionsSources = if ($useMirrors) { @($mirrorUrl) + (Get-GitProxyUrls $officialUrl) } else { @(Get-GitProxyUrls $officialUrl) }
   Clone-BucketToDir 'versions' $versionsSources | Out-Null
   Repair-BucketRemote 'versions' $versionsSources
+  if ($useMirrors) { Switch-OfficialRemoteToProxy 'versions' @(Get-GitProxyUrls $officialUrl) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'versions' 'mirror\.nju\.edu\.cn' $officialUrl }
   
   $retryCount = 0
@@ -1087,6 +1115,7 @@ try {
   # 浅克隆加速：加速代理 GitHub 优先（nju 无 sysinternals 镜像）→ 官方直连回退
   Clone-BucketToDir 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') | Out-Null
   Repair-BucketRemote 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git')
+  if ($useMirrors) { Switch-OfficialRemoteToProxy 'sysinternals' @(Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') }
 
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -1143,6 +1172,7 @@ try {
   $myscoopSources = if ($myscoopOwner) { @($myscoopSshUrl) + $myscoopHttpsUrls } else { $myscoopHttpsUrls }
   Clone-BucketToDir 'myscoop' $myscoopSources | Out-Null
   Repair-BucketRemote 'myscoop' $myscoopSources
+  if ($useMirrors -and -not $myscoopOwner) { Switch-OfficialRemoteToProxy 'myscoop' $myscoopHttpsUrls }
   # 主人机器：已存在的 bucket 若 remote 仍是 HTTPS（即使可达），主动切换为 SSH
   if ($myscoopOwner) {
     $myscoopDir = Join-Path $scoopPath 'buckets\myscoop'
@@ -1239,6 +1269,7 @@ try {
   $officialSources = if ($useMirrors) { @($officialGitee, $officialGithub) } else { @($officialGithub) }
   Clone-BucketToDir 'official' $officialSources | Out-Null
   Repair-BucketRemote 'official' $officialSources
+  if ($useMirrors) { Switch-OfficialRemoteToProxy 'official' (@($officialGitee) + @(Get-GitProxyUrls $officialGithub)) }
   if (-not $useMirrors) { Switch-BucketRemoteTo 'official' 'gitee\.com' $officialGithub }
   
   $retryCount = 0
