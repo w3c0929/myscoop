@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-11-29）
 
-- **收录软件总数**: 192 款
+- **收录软件总数**: 193 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 106 款
+- **第三方官方（引用原项目 Release）**: 107 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -299,6 +299,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **代理模式统一到当前所选代理（2026-12-03）**：用户实测切到 `cdn.gh-proxy.com` 后 sysinternals 仍保留旧 `hk.gh-proxy.org`——原 `Switch-OfficialRemoteToProxy` 只处理官方 github.com，已知代理源被跳过。改为 `Switch-BucketRemoteToPreferred`：当前 remote 为官方 github.com **或已知代理源**（`$ghMirrors` 前缀）时，按目标顺序探测并切到第一个可达源；sysinternals/myscoop 用当前所选代理（旧代理被新选择覆盖），official 优先 gitee；自定义 remote 不动；全不可达保留并提示。README 同步；智能模式快照同步；两脚本复制 04.安卓。
 
 - **kvninfer 固定 0.19.1（PolyStrata 专用线分流）（2026-12-04）**：CI 警告 `kvninfer.json: 无法匹配`。查上游：`v0.19.poly2` 是 **PolyStrata 专用版**（按显卡 4 个包：RTX50 / RTX20-30-40-V100 / RX9000 / RX7000，不含 NInfer），而 `kvninfer` 对应 `v0.19.1` 的 **NInfer + PolyStrata 双后端统一版**（统一版最新仍为 0.19.1）。处理：清单固定 0.19.1（checkver 用固定脚本 `'0.19.1'`，CI 不再对 poly2 报警），notes 说明 poly2 是另一条产品线；README 行类型同步。如需 PolyStrata 专用版可另建清单（RTX20/30/40/V100 资产 digest `6e0eff1c…`）。
+
+- **新增收录 opaldesk（OpalDesk 1.0.31）（2026-12-05）**：第三方官方 `lengsukq/OpalDesk`（MIT），免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎）。用户提供 `bucket/opaldesk.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v1.0.31`（2026-12-03）为 latest 正式版；资产 `OpalDesk_v1.0.31-windows-x64-setup.exe`（4,288,914 字节）GitHub digest `sha256:62496683…` 与清单 hash **逐字一致**；Windows 仅 x64；`pre_install` 为 electron-builder NSIS 解包（外层 7z + `app-*.7z`）；bin/shortcuts `opaldesk-windows.exe`；autoupdate 模板与 checkver 正常；license MIT 与上游一致。未下载/未安装。README 第三方官方表置顶 + 全表重编号（106→107），计数 192→193。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
