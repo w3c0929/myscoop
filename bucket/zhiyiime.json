@@ -1,16 +1,16 @@
 {
-    "version": "1.7.3",
+    "version": "1.7.4",
     "description": "zhiyi_ime - from github",
     "homepage": "https://github.com/dd1000001000/zhiyi_ime",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/dd1000001000/zhiyi_ime"
     },
-    "url": "https://github.com/dd1000001000/zhiyi_ime/releases/download/v1.7.3/zhiyi-v1.7.3-setup.exe",
+    "url": "https://github.com/dd1000001000/zhiyi_ime/releases/download/v1.7.4/zhiyi-v1.7.4-setup.exe",
     "autoupdate": {
         "url": "https://github.com/dd1000001000/zhiyi_ime/releases/download/v$version/zhiyi-v$version-setup.exe"
     },
-    "hash": "sha256:c387992e3834bdc1f1d8e25aa3cbdb0451837419367fe2a8ffbc3b8ccd61fd62",
+    "hash": "sha256:df3faa4d50ef90ab11b1895fb166a4410d7bd70eccc748b90e356087dc4955f8",
     "installer": {
         "script": [
             "New-Item -ItemType Directory -Force $persist_dir | Out-Null",
