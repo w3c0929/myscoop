@@ -1,0 +1,22 @@
+{
+    "version": "0.2.27",
+    "description": "Windows 本机实时字幕，支持系统音频和声核 FX",
+    "homepage": "https://nowsub.magiconch.com",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/itorr/nowsub"
+    },
+    "url": "https://github.com/itorr/nowsub/releases/download/v0.2.27/NowSub-v0.2.27-portable.zip",
+    "hash": "sha256:4322821f45fd8e085ebc5b6bdf9500dd264bed9c5d7bba8d3ab3f63879064515",
+    "autoupdate": {
+        "url": "https://github.com/itorr/nowsub/releases/download/v$version/NowSub-v$version-portable.zip"
+    },
+    "pre_install": "$e = Get-ChildItem \"$dir\" -Filter 'NowSub-*-portable.exe' | Select-Object -First 1; if ($e -and $e.Name -ne 'NowSub.exe') { Rename-Item -Path $e.FullName -NewName 'NowSub.exe' -Force }",
+    "bin": "NowSub.exe",
+    "shortcuts": [
+        [
+            "NowSub.exe",
+            "nowsub"
+        ]
+    ]
+}
