@@ -593,9 +593,14 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 0453717 (HEAD -> main) 同步 README 第三方版本与日期列
+* c5dde7d (HEAD -> main) 同步 README 第三方版本与日期列
+* 4e6a3dd 自动更新第三方软件
+* ec1a16d (origin/main) winshun 0.67.1
+* 75a3cd2 winshun 0.66.1
+* 24f2258 progress.md 更新提交历史
+* 0453717 同步 README 第三方版本与日期列
 * e49e067 自动更新第三方软件
-* 22f37ec (origin/main) winshun 0.65.1
+* 22f37ec winshun 0.65.1
 * 8145099 winshun 0.64.1
 * 5271866 progress.md 更新提交历史
 * 40a9f63 kvninfer 固定 0.19.1（poly2 为 PolyStrata 专用线）
