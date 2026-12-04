@@ -4,7 +4,7 @@
     "homepage": "https://github.com/kvmem/kvmem-llama.cpp",
     "license": "unknown",
     "checkver": {
-        "github": "https://github.com/kvmem/kvmem-llama.cpp"
+        "script": ["'0.19.1'"]
     },
     "url": "https://github.com/kvmem/kvmem/releases/download/v0.19.1/kvmem-v0.19.1-windows-x64-nvidia-40-unified.zip",
     "hash": "sha256:9af7f0e7c51a77c452b66e176d9ae50a7a5c13f1bafc3dd242fb86395a796ecd",
@@ -24,6 +24,8 @@
     "notes": [
         "统一版包含 NInfer 与 PolyStrata 两个后端；解压后双击 START-HERE-CN.bat 打开控制台（确认 IP/端口后启动服务）。",
         "包含 Python 与 CUDA 运行库；模型（.ninfer / GGUF）需另行准备。运行包与模型必须使用纯英文路径。",
-        "bin/shortcut 指向 workers/ninfer/ninfer-kvmem-server.exe（服务端）；控制台入口为 START-HERE-CN.bat。"
+        "bin/shortcut 指向 workers/ninfer/ninfer-kvmem-server.exe（服务端）；控制台入口为 START-HERE-CN.bat。",
+        "上游 v0.19.poly2 起拆分为 PolyStrata 专用版（按显卡分 RTX50 / RTX20-30-40-V100 / RX9000 / RX7000 四个包，不含 NInfer）；本清单是 NInfer + PolyStrata 双后端统一版，固定在 0.19.1（最新统一版），不做自动升级。",
+        "如需 PolyStrata 专用版，请下载官方对应显卡的 poly2 zip（RTX 20/30/40/V100 用 kvmem-v0.19.poly2-windows-x64-nvidia-rtx20-30-40-v100-polystrata.zip）。"
     ]
 }
