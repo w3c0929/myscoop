@@ -18,5 +18,10 @@
             "NowSub.exe",
             "nowsub"
         ]
+    ],
+    "persist": "nowsub-data",
+    "notes": [
+        "便携版数据目录为程序旁的 nowsub-data：nowsub.json 保存设置，assets/ 保存模型，skins/ 保存皮肤；已通过 Scoop persist 持久化到 persist\nowsub-data，升级不丢失。",
+        "首次使用按提示下载识别/翻译模型；模型与设置均保存在 nowsub-data 内。"
     ]
 }
