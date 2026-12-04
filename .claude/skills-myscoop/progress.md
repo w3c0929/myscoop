@@ -599,9 +599,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* affec8d (HEAD -> main) 同步 README 第三方版本与日期列
+* 1ef42fd (HEAD -> main) 修复 README 冲突残留；nowsub 持久化 nowsub-data（配置/模型/皮肤）
+* ef207c6 新增收录 nowsub 0.2.27（NowSub，第三方官方，portable zip）
+* 371cf50 (origin/main, origin/HEAD) progress.md 更新提交历史
+* affec8d 同步 README 第三方版本与日期列
 * c4156e7 自动更新第三方软件
-* adc643e (origin/main) progress.md 更新提交历史
+* adc643e progress.md 更新提交历史
 * 3baf51b 新增收录 opaldesk 1.0.31（OpalDesk，第三方官方，NSIS 解包）
 * c6dbedf progress.md 更新提交历史
 * e7691b7 同步 README 第三方版本与日期列
