@@ -1,16 +1,16 @@
 {
-    "version": "0.14.0",
+    "version": "0.15.0",
     "description": "Windows 输入法中英状态指示器：光标/鼠标处彩色小球实时提示中英状态，支持进入输入框自动切换 | Lightweight Windows IME state indicator — a colored dot at the caret, with auto-switching (Rust, single-file exe)",
     "homepage": "https://github.com/HaujetZhao/IME-Indicator",
     "license": "unknown",
     "checkver": {
         "github": "https://github.com/HaujetZhao/IME-Indicator"
     },
-    "url": "https://github.com/HaujetZhao/IME-Indicator/releases/download/v0.14.0/IME-Indicator.exe",
+    "url": "https://github.com/HaujetZhao/IME-Indicator/releases/download/v0.15.0/IME-Indicator.exe",
     "autoupdate": {
         "url": "https://github.com/HaujetZhao/IME-Indicator/releases/download/v$version/IME-Indicator.exe"
     },
-    "hash": "sha256:afa94acf29d528b82454a0413b311217ccb08f940d2ac1cadd36a55d3d332ad4",
+    "hash": "sha256:00cd6d12433fd583fbf700f40c5060b1372daa6a8d5d4963e2e296e9d161d903",
     "bin": "IME-Indicator.exe",
     "shortcuts": [
         [
