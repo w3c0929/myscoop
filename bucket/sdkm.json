@@ -13,6 +13,9 @@
     },
     "extract_dir": ".sdkm",
     "persist": "store",
+    "post_install": [
+        "try { Start-Process -FilePath \"$dir\\sdkm.exe\" -ArgumentList 'init','--force' -Verb RunAs -Wait -ErrorAction Stop } catch { Write-Host 'sdkm init 未执行（需要管理员权限）。请以管理员身份运行：sdkm init --force' -ForegroundColor Yellow }"
+    ],
     "bin": "sdkm.exe",
     "shortcuts": [
         [
@@ -21,10 +24,9 @@
         ]
     ],
     "notes": [
-        "已移除安装/更新时自动执行 sdkm init：sdkm 0.6.4 的 init 会用 REG_SZ 覆盖系统 PATH 类型（上游 bug），导致 %SystemRoot% 不再展开、chcp 等系统命令找不到。",
-        "scoop 的 shim 已提供 sdkm 命令；需要初始化（首次使用或重置）时，请以管理员身份手动运行：sdkm init --force",
-        "手动 init 后请立即修复系统 PATH 类型（不改内容）：Set-ItemProperty -Path 'HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment' -Name Path -Value ([Environment]::GetEnvironmentVariable('Path','Machine')) -Type ExpandString，然后重启终端/电脑。",
+        "安装/更新时以管理员权限自动执行 sdkm init --force（写入系统 PATH、创建符号链接），会弹出 UAC 确认；未授权则安装继续，需手动以管理员身份运行 sdkm init --force。",
+        "sdkm 0.6.4 及更早版本的 init 会把系统 PATH 类型从 REG_EXPAND_SZ 覆盖为 REG_SZ（上游 issue #56），0.6.5 已修复；若系统 PATH 曾被旧版破坏，可运行 sdkm doctor --fix 修复（需管理员，重开终端生效）。",
         "store 目录已持久化到 persist，升级不丢失已安装的 SDK；config.toml 随版本重建。",
-        "建议向上游反馈：github.com/borenchan/sdkmate 的 init 写入 PATH 时应保留原值类型（REG_EXPAND_SZ）。"
+        "scoop 的 shim 已提供 sdkm 命令，init 额外写入的系统 PATH 会指向当前版本目录，升级后可能残留旧路径，可按需清理。"
     ]
 }
