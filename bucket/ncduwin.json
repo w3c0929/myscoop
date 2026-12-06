@@ -1,13 +1,13 @@
 {
-    "version": "2.0.3",
+    "version": "3.0.0",
     "description": "Windows平台磁盘使用分析工具，灵感来自ncdu。基于Rust+Tauri2，支持NTFS‑MFT高速扫描、树图视图、全盘搜索、垃圾/大文件/重复文件清理、目录迁移、系统优化与AI辅助分析，提供安装版&便携版，中英双语",
     "homepage": "https://ncduwin.fengzhengx.cn",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/xiaodingfeng/ncdu-win-qt"
     },
-    "url": "https://github.com/xiaodingfeng/ncdu-win-qt/releases/download/2.0.3/NcduWin_2.0.3_x64-portable.zip",
-    "hash": "sha256:ee74ec3408b31b1af94207be4eaea226f21f30d530268452bd56640c5d376aaf",
+    "url": "https://github.com/xiaodingfeng/ncdu-win-qt/releases/download/3.0.0/NcduWin_3.0.0_x64-portable.zip",
+    "hash": "sha256:0e01ceace0a679429898c06a59082acef5f9216813a948fbf8802f1f6633e9db",
     "autoupdate": {
         "url": "https://github.com/xiaodingfeng/ncdu-win-qt/releases/download/$version/NcduWin_$version_x64-portable.zip"
     },

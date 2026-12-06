@@ -1,16 +1,16 @@
 {
-    "version": "1.0.1",
+    "version": "1.0.2",
     "description": "Bilibili rust下载器, 支持win mac linux 安卓。4k,up主空间, 批量, 字幕等等",
     "homepage": "https://apps.yuelili.com/software/bdl",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/Yuelioi/bdl"
     },
-    "url": "https://github.com/Yuelioi/bdl/releases/download/v1.0.1/BDL_1.0.1_x64-setup.exe",
+    "url": "https://github.com/Yuelioi/bdl/releases/download/v1.0.2/BDL_1.0.2_x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/Yuelioi/bdl/releases/download/v$version/BDL_$version_x64-setup.exe"
     },
-    "hash": "sha256:bd899e7bd4d19e6bd92eb0ab330f4c23c1e06ed3b66faa94c4fc94532fb13ae9",
+    "hash": "sha256:f630d37b5b91e28bd41fea9c99b59ffde8e4e0f3d23775cf4b6c8d8784e42cf3",
     "bin": "bdl-desktop.exe",
     "shortcuts": [
         [

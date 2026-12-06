@@ -1,13 +1,13 @@
 {
-    "version": "0.2.28",
+    "version": "0.2.29",
     "description": "Windows 本机实时字幕，支持系统音频和声核 FX",
     "homepage": "https://nowsub.magiconch.com",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/itorr/nowsub"
     },
-    "url": "https://github.com/itorr/nowsub/releases/download/v0.2.28/NowSub-v0.2.28-portable.zip",
-    "hash": "sha256:f932eacc1d5784b82f486a4c6933badd64d7a000e97fd43d441aeabb052fcdad",
+    "url": "https://github.com/itorr/nowsub/releases/download/v0.2.29/NowSub-v0.2.29-portable.zip",
+    "hash": "sha256:d5d71fdb8eb86cc8b6f23b249a82292eee61609d6e435db9c3ffd461d63793d9",
     "autoupdate": {
         "url": "https://github.com/itorr/nowsub/releases/download/v$version/NowSub-v$version-portable.zip"
     },
