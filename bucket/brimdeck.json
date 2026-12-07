@@ -1,5 +1,5 @@
 {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "description": "A Dynamic Island for Windows 11 with AI coding tool quotas, usage tracking, music controls, and more.",
     "homepage": "https://github.com/MoFeng2223/BrimDeck",
     "license": "Apache-2.0",
@@ -8,17 +8,17 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.0/BrimDeck-1.4.0-Setup.exe",
-            "hash": "sha256:d673326dd5f7cf78d270a997934c291353845e81c487d094337bebda02465cfa"
+            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.1/BrimDeck-1.4.1-Setup.exe",
+            "hash": "sha256:cfd71c155e41f977a5e552813d0dfbcdd4760dc88d81f4969029249992b71e5f"
         },
         "64bit": {
-            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.0/BrimDeck-1.4.0-Portable-x64.zip",
-            "hash": "sha256:3c00e3aada45023c9b505f7bed78c08d342892f69eb3cbc102438e7571f593df",
+            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.1/BrimDeck-1.4.1-Portable-x64.zip",
+            "hash": "sha256:1896c24267d9d72351bf5be612ebca1029a0044c300b660c4285e106ad667f70",
             "extract_dir": "BrimDeck"
         },
         "arm64": {
-            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.0/BrimDeck-1.4.0-Setup.exe",
-            "hash": "sha256:d673326dd5f7cf78d270a997934c291353845e81c487d094337bebda02465cfa"
+            "url": "https://github.com/MoFeng2223/BrimDeck/releases/download/v1.4.1/BrimDeck-1.4.1-Setup.exe",
+            "hash": "sha256:cfd71c155e41f977a5e552813d0dfbcdd4760dc88d81f4969029249992b71e5f"
         }
     },
     "autoupdate": {
