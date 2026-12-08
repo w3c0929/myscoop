@@ -1,5 +1,5 @@
 {
-    "version": "prism-b12303-ba8becb",
+    "version": "prism-b12335-2a9effa",
     "description": "LLM inference in C/C++",
     "homepage": "https://github.com/PrismML-Eng/llama.cpp",
     "license": "MIT",
@@ -7,36 +7,29 @@
         "github": "https://github.com/PrismML-Eng/llama.cpp"
     },
     "architecture": {
-        "32bit": {
-            "url": "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-xcframework.zip",
-            "hash": "sha256:687c43709ff25097c00ca9e03e27ad51c82e995eef9bd4149006d2759edeb611"
-        },
         "64bit": {
             "url": [
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-win-cuda-13.3-x64.zip",
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/cudart-llama-bin-win-cuda-13.3-x64.zip"
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12335-2a9effa/llama-prism-b12335-2a9effa-bin-win-cuda-13.3-x64.zip",
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12335-2a9effa/cudart-llama-bin-win-cuda-13.3-x64.zip"
             ],
             "hash": [
-                "sha256:42839b464a59ad81faa21b239d4ca4ef2106ec342031d341a76c885dbe4e8915",
+                "sha256:26f8f2af914f3d5689c09f3f8fd10b7f758a83a511448e1310edd5c245780b73",
                 "sha256:1462a050eb4c684921ba51dcc4cc488a036674c3e73e9945ee705b854808d03e"
             ]
         },
         "arm64": {
             "url": [
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/llama-prism-b12303-ba8becb-bin-win-cuda-13.4-arm64.zip",
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12303-ba8becb/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12335-2a9effa/llama-prism-b12335-2a9effa-bin-win-cuda-13.4-arm64.zip",
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12335-2a9effa/cudart-llama-bin-win-cuda-13.4-arm64.zip"
             ],
             "hash": [
-                "sha256:bc5039d436fff1a67dac05c3c7d0a5d791dae453262dcf31f4469d067d116e5c",
+                "sha256:6c26d7ba58be26dc0660e4bc0112559000cf2411a73d57b513bfc18e27a13797",
                 "sha256:642dcde8805b3e3165ca710a5443b3b4044b27d96bd3ee3132473988c9bcb774"
             ]
         }
     },
     "autoupdate": {
         "architecture": {
-            "32bit": {
-                "url": "https://github.com/PrismML-Eng/llama.cpp/releases/download/$version/llama-$version-xcframework.zip"
-            },
             "64bit": {
                 "url": [
                     "https://github.com/PrismML-Eng/llama.cpp/releases/download/$version/llama-$version-bin-win-cuda-13.3-x64.zip",
