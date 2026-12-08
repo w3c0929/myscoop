@@ -1,5 +1,5 @@
 {
-    "version": "2.9.2",
+    "version": "2.9.3",
     "description": "极简dock栏，专注于Windows端dock的软件",
     "homepage": "https://github.com/wang01116/MiniDock",
     "license": "unknown",
@@ -7,8 +7,8 @@
         "github": "https://github.com/wang01116/MiniDock",
         "tag_regex": "^v([\\d.]+)$"
     },
-    "url": "https://github.com/wang01116/MiniDock/releases/download/v2.9.2/MiniDock-2.9.2-portable.zip",
-    "hash": "sha256:d07a2215d7bf60546ecc0331c7bc76ade10a96fb8009213d1bf3edc25f421d3b",
+    "url": "https://github.com/wang01116/MiniDock/releases/download/v2.9.3/MiniDock-2.9.3-portable.zip",
+    "hash": "sha256:3f23cad55fa4624291268f5b66586cd23004f43eaed3446a467ae1692c4b1e18",
     "autoupdate": {
         "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version-portable.zip"
     },
