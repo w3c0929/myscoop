@@ -1737,7 +1737,7 @@ def _update_by_regex(manifest, cv, manifest_path, dry_run):
             if (manifest.get("checkver") or {}).get("hash_unchanged_bump"):
                 print(f"  [提示] {manifest_path.name}: 内容未变（sha256 相同），但按 hash_unchanged_bump 提升版本：{current_version} → {latest_version}")
             else:
-                print(f"  [跳过] 内容未变（sha256 相同），版本不提升：{latest_version}")
+                print(f"  [跳过] {manifest_path.name}: 内容未变（sha256 相同），版本不提升：{current_version} → {latest_version}")
                 return None
     manifest["url"] = new_url
     manifest["hash"] = "sha256:" + digest
@@ -1818,7 +1818,7 @@ def _update_by_script(manifest, cv, manifest_path, dry_run):
             if (manifest.get("checkver") or {}).get("hash_unchanged_bump"):
                 print(f"  [提示] {manifest_path.name}: 内容未变（sha256 相同），但按 hash_unchanged_bump 提升版本：{current_version} → {latest_version}")
             else:
-                print(f"  [跳过] 内容未变（sha256 相同），版本不提升：{latest_version}")
+                print(f"  [跳过] {manifest_path.name}: 内容未变（sha256 相同），版本不提升：{current_version} → {latest_version}")
                 return None
     manifest["url"] = new_url
     manifest["hash"] = "sha256:" + digest
