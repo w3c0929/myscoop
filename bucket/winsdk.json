@@ -1,5 +1,5 @@
 {
-    "version": "2.7.0",
+    "version": "2.7.2",
     "description": "Microsoft Windows App Runtime (WindowsAppSDK) 2.7 - WinUI / WinAppSDK 应用依赖的运行时",
     "homepage": "https://learn.microsoft.com/windows/apps/windows-app-sdk/",
     "license": {
@@ -9,8 +9,8 @@
         "url": "https://api.github.com/repos/microsoft/WindowsAppSDK/releases/latest",
         "regex": "\"tag_name\":\\s*\"v?([\\d.]+)\""
     },
-    "url": "https://aka.ms/windowsappsdk/2.7/2.7.0/windowsappruntimeinstall-x64.exe",
-    "hash": "sha256:ed1ac8aa9497473389a288017c7fc352c382ba8df6c08f36ddb5815bff283b2a",
+    "url": "https://aka.ms/windowsappsdk/$majorVersion.$minorVersion/2.7.2/windowsappruntimeinstall-x64.exe",
+    "hash": "sha256:9d0d8ab80b3f00a1842a0adb7d20ec464444d058d7a3e69a7e9be09c33e2a15b",
     "autoupdate": {
         "url": "https://aka.ms/windowsappsdk/$majorVersion.$minorVersion/$version/windowsappruntimeinstall-x64.exe"
     },
