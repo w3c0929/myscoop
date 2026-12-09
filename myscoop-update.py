@@ -1585,6 +1585,16 @@ def substitute_version(value, version, extra=None):
     return value
 
 
+def _looks_like_html(path, n=64):
+    """下载内容是否为 HTML 错误页（aka.ms 等对无效/未展开的 URL 返回 <!doctype html>）。"""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(n).lstrip().lower()
+    except OSError:
+        return False
+    return head.startswith(b"<!doctype") or head.startswith(b"<html")
+
+
 def _update_pair_block(blk, tmpl, old_url, version, assets, label=""):
     """逐项更新"配对资产"（--more 生成）的数组型 url/hash，返回命中项数。
 
@@ -1716,11 +1726,13 @@ def _update_by_regex(manifest, cv, manifest_path, dry_run):
         print(f"  [警告] {manifest_path.name}: autoupdate 模板缺失/异常，跳过")
         return None
     static = "$version" not in tpl
-    new_url = tpl if static else tpl.replace("$version", latest_version)
+    new_url = tpl if static else substitute_version(tpl, latest_version)
     tmp = manifest_path.parent / f".{manifest_path.stem}_dl.tmp"
     try:
         print(f"  [下载] {new_url.split('#')[0]}" + ("（静态 latest 直链）" if static else ""))
         download_to(new_url, tmp)
+        if _looks_like_html(tmp):
+            raise RuntimeError("下载内容是 HTML 页面（URL 模板可能未展开或地址无效）")
         size = tmp.stat().st_size
         digest = sha256_hex(tmp)
         tmp.unlink(missing_ok=True)
@@ -1797,11 +1809,13 @@ def _update_by_script(manifest, cv, manifest_path, dry_run):
         print(f"  [警告] {manifest_path.name}: autoupdate 模板缺失/异常，跳过")
         return None
     static = "$version" not in tpl
-    new_url = tpl if static else tpl.replace("$version", latest_version)
+    new_url = tpl if static else substitute_version(tpl, latest_version)
     tmp = manifest_path.parent / f".{manifest_path.stem}_dl.tmp"
     try:
         print(f"  [下载] {new_url.split('#')[0]}" + ("（静态直链）" if static else ""))
         download_to(new_url, tmp)
+        if _looks_like_html(tmp):
+            raise RuntimeError("下载内容是 HTML 页面（URL 模板可能未展开或地址无效）")
         size = tmp.stat().st_size
         digest = sha256_hex(tmp)
         tmp.unlink(missing_ok=True)

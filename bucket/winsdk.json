@@ -9,8 +9,8 @@
         "url": "https://api.github.com/repos/microsoft/WindowsAppSDK/releases/latest",
         "regex": "\"tag_name\":\\s*\"v?([\\d.]+)\""
     },
-    "url": "https://aka.ms/windowsappsdk/$majorVersion.$minorVersion/2.7.2/windowsappruntimeinstall-x64.exe",
-    "hash": "sha256:9d0d8ab80b3f00a1842a0adb7d20ec464444d058d7a3e69a7e9be09c33e2a15b",
+    "url": "https://aka.ms/windowsappsdk/2.7/2.7.2/windowsappruntimeinstall-x64.exe",
+    "hash": "sha256:868f590fb7c3d714f00de4131b2c2b7108147fe3f52e4c6cb00a343918305f4f",
     "autoupdate": {
         "url": "https://aka.ms/windowsappsdk/$majorVersion.$minorVersion/$version/windowsappruntimeinstall-x64.exe"
     },
