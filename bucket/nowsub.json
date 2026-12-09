@@ -21,8 +21,8 @@
     ],
     "persist": "nowsub-data",
     "notes": [
-        "便携版数据目录为程序旁的 nowsub-data：nowsub.json 保存设置，assets/ 保存模型，skins/ 保存皮肤；已通过 Scoop persist 持久化到 persist\\nowsub-data，升级不丢失。",
+        "便携版数据目录为程序旁的 nowsub-data：nowsub.json 保存设置，assets/ 保存模型，skins/ 保存皮肤；已通过 Scoop persist 持久化到 persist\\nowsub\\nowsub-data，升级不丢失。",
         "上游按 exe 文件名判定便携模式：叫 nowsub.exe 会改用 %LOCALAPPDATA%\\NowSub；本清单固定重命名为 NowSub-portable.exe，确保数据落在 nowsub-data。",
-        "首次使用按提示下载识别/翻译模型；模型与设置均保存在 nowsub-data 内。"
+        "首次使用按提示下载识别/翻译模型；5 个翻译方向（zh-ja、ja-zh、yue-zh、zh-en、en-zh）的模型与引擎文件都在 nowsub-data（assets/、方向目录、modules/）内，随 persist 保留，升级只补缺失/新版本模型，不重新下载已有模型。"
     ]
 }
