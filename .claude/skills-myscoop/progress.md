@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-11-29）
+## 当前状态（截至 2026-12-10）
 
-- **收录软件总数**: 194 款
+- **收录软件总数**: 195 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 108 款
+- **第三方官方（引用原项目 Release）**: 109 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -317,6 +317,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **opaldesk checkver 限定应用发布（2026-12-09）**：CI 告警 `[警告] opaldesk.json: 无法匹配（资产名与模板/旧名/前缀/后缀均不匹配）`。根因：上游 2026-12-09 新增 `plugins-moonlight` / `plugins-ipv6` 两个插件 release 并被标记为 Latest，GitHub“latest”返回插件包（`.oplugin` 资产），checkver 读到 `plugins-moonlight`，与 app 资产模板不匹配。修复：`checkver` 增加 `tag_regex: "^v([\\d.]+)$"`，只从 `v1.0.xx` 应用发布取版本（当前最新仍为 v1.0.36，version/url/hash 无需变化）；README 更新列同步 2026-12-09。`--dry-run` 验证：共 0 个可更新、无告警。
 
 - **winsdk 2.7.2 hash 失败修复（2026-12-09）**：用户 `scoop update winsdk` 报 hash 校验失败（Actual 首字节 `3C 21 64 6F 63 74 79 70` = `<!doctype`）。查 CI 日志：bot 更新（d15cada）时 `[下载] https://aka.ms/windowsappsdk/$majorVersion.$minorVersion/2.7.2/...`、`[下载完成] 0.1MB`——下载到的是未展开模板的 HTML 错误页，清单里的 `9d0d8ab8…` 实际是 HTML 页的 hash。根因：`myscoop-update.py` 的 `_update_by_regex` / `_update_by_script` 仍用 `tpl.replace("$version", …)`（5c32954 虽加了 `substitute_version`，这两处调用点没接上），`$majorVersion/$minorVersion` 未展开且把模板残片写进了顶层 url。修复：两处改用 `substitute_version(tpl, latest_version)`；新增 `_looks_like_html()` 下载守卫（拿到 HTML 直接报错、不写清单，避免再把“HTML 的 hash”写进去）。清单：url 改为完整 `2.7/2.7.2`，hash 更正为实测 `868f590f…`（125,485,368 字节）。本机 `scoop update winsdk` 实测通过：下载 119.7MB → hash OK → post_install 静默安装成功（2.7.0 → 2.7.2）。
+
+- **新增收录 nowsubb（NowSub fork 0.2.29-tencent，与 nowsub 配置共存）（2026-12-10）**：用户 fork 分支（`w3c0929/nowsub`，腾讯云识别 + 字幕三态）新增清单，要求安装方式对齐 nowsub 并与官方 nowsub 配置共存。按 nowsub 模式修正 `bucket/nowsubb.json`：`pre_install` 把包内 `NowSub-v0.2.29-portable.exe` 重命名为固定 `NowSubB-portable.exe`（避免命中 `nowsub.exe` 安装版分支改走 `%LOCALAPPDATA%\NowSub`）；`bin`/快捷方式固定名；增加 `persist: nowsub-data`。资产名 `NowSub-v0.2.29-portable.zip` 的数字版本段与 tag `v0.2.29-tencent` 不一致，autoupdate 改为 `v$version/NowSub-v$matchHead-portable.zip`，并把 GitHub 更新路径的 `resolve_autoupdate_url` 统一到 `substitute_version`（补齐 `$matchHead` 等 Scoop 变量；inno-setup `$underscoreVersion`、winsdk `$majorVersion.$minorVersion` 回归通过）。共存性：fork 源码 `paths()` 与上游一致（exe 名非 nowsub.exe → 程序旁 nowsub-data），Scoop 按包名隔离 `apps\nowsub|nowsubb` 与 `persist\nowsub|nowsubb`；服务端口动态分配、未见全局单实例锁。静态核对：release 资产 45,318,620 字节、digest `6755188c…` 与清单一致；解包根目录为 `NowSub-v0.2.29-portable.exe` + modules/。README 置顶 + 全表重编号（108→109），计数 194→195。本机旧形态（数据在应用目录、255MB）已先复制到 `persist\nowsubb\nowsub-data` 再卸载重装：pre_install 重命名成功、`nowsub-data` 已为指向 persist 的 Junction、设置与模型保留；旧版 `NowSub-v0.2.29-portable.exe` 已移除。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 

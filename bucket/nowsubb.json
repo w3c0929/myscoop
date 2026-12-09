@@ -1,0 +1,29 @@
+{
+    "version": "0.2.29-tencent",
+    "description": "Windows 本机实时字幕，支持系统音频和声核 FX（fork 分支：腾讯云识别 + 字幕三态）",
+    "homepage": "https://nowsub.magiconch.com",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/w3c0929/nowsub"
+    },
+    "url": "https://github.com/w3c0929/nowsub/releases/download/v0.2.29-tencent/NowSub-v0.2.29-portable.zip",
+    "hash": "sha256:6755188c26c5ad43c48a94343998c248664235a65eb0cb33cc2009d368fd08ed",
+    "autoupdate": {
+        "url": "https://github.com/w3c0929/nowsub/releases/download/v$version/NowSub-v$matchHead-portable.zip"
+    },
+    "pre_install": "$e = Get-ChildItem \"$dir\" -Filter 'NowSub-*-portable.exe' | Select-Object -First 1; if ($e -and $e.Name -ne 'NowSubB-portable.exe') { Rename-Item -Path $e.FullName -NewName 'NowSubB-portable.exe' -Force }",
+    "bin": "NowSubB-portable.exe",
+    "shortcuts": [
+        [
+            "NowSubB-portable.exe",
+            "nowsubb"
+        ]
+    ],
+    "persist": "nowsub-data",
+    "notes": [
+        "本包是 fork 分支（w3c0929/nowsub，腾讯云识别 + 字幕三态），可与官方 nowsub 同时安装：应用目录 apps\\nowsub 与 apps\\nowsubb 独立，数据目录 persist\\nowsub\\nowsub-data 与 persist\\nowsubb\\nowsub-data 也互不影响。",
+        "便携版数据目录为程序旁的 nowsub-data：nowsub.json 保存设置，assets/ 保存模型，skins/ 保存皮肤；已通过 Scoop persist 持久化到 persist\\nowsubb\\nowsub-data，升级不丢失。",
+        "上游按 exe 文件名判定便携模式：叫 nowsub.exe 会改用 %LOCALAPPDATA%\\NowSub（与官方安装版共享数据）；本清单固定重命名为 NowSubB-portable.exe，确保数据落在本包自己的 nowsub-data。",
+        "两个版本同时运行时各自下载并保存自己的识别/翻译模型（模型与设置互不共享，磁盘占用约为两份）。"
+    ]
+}
