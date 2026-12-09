@@ -1,13 +1,13 @@
 {
-    "version": "0.2.29-tencent",
+    "version": "0.2.30",
     "description": "Windows 本机实时字幕，支持系统音频和声核 FX（fork 分支：腾讯云识别 + 字幕三态）",
     "homepage": "https://nowsub.magiconch.com",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/w3c0929/nowsub"
     },
-    "url": "https://github.com/w3c0929/nowsub/releases/download/v0.2.29-tencent/NowSub-v0.2.29-portable.zip",
-    "hash": "sha256:6755188c26c5ad43c48a94343998c248664235a65eb0cb33cc2009d368fd08ed",
+    "url": "https://github.com/w3c0929/nowsub/releases/download/v0.2.30/NowSub-v0.2.30-portable.zip",
+    "hash": "sha256:d0532e6c2c5be0dc6159802331dc50bb100a3f7972c8a2cea443893cad9bfc8e",
     "autoupdate": {
         "url": "https://github.com/w3c0929/nowsub/releases/download/v$version/NowSub-v$matchHead-portable.zip"
     },
