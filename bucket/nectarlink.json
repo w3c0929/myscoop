@@ -1,5 +1,5 @@
 {
-    "version": "0.1.7-nightly.6",
+    "version": "0.1.7-nightly.7",
     "description": "Your Android phone and your PC, working as one. Windows and Linux. Local-first, end-to-end encrypted, no account.",
     "homepage": "https://github.com/thtbee/nectarlink",
     "license": "NOASSERTION",
@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7-nightly.6/Nectarlink-0.1.7-nightly.6-x64-setup.exe",
-            "hash": "sha256:d46f1c8bc8cef12287341e75ef07d8ce79cabbda94e985f80c3dac851c50610b"
+            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7-nightly.7/Nectarlink-0.1.7-nightly.7-x64-setup.exe",
+            "hash": "sha256:d052d7734790c6a0e10e775a83e8cd0a145b81b8bb6f25d9f9cbc78ac755e1ef"
         },
         "arm64": {
-            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7-nightly.6/Nectarlink-0.1.7-nightly.6-arm64-setup.exe",
-            "hash": "sha256:3bf39d5ee222d28c27598607d3b7bd09ba537d46fc99090dd5d6b921b75adb50"
+            "url": "https://github.com/thtbee/nectarlink/releases/download/v0.1.7-nightly.7/Nectarlink-0.1.7-nightly.7-arm64-setup.exe",
+            "hash": "sha256:e6e5f064e44154d2adf5d2792d4d201f53c0093a075db22d0d758ad77548f059"
         }
     },
     "autoupdate": {
