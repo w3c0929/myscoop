@@ -1,13 +1,13 @@
 {
-    "version": "0.9.4",
+    "version": "0.9.5",
     "description": "Local-first cross-platform desktop workspace for Claude Code / agents: multi-agent, Git worktrees, code diffs, skill marketplace, multi-model, Computer Use, task-aware desktop pets, with WeChat, Feishu, DingTalk, Telegram, WhatsApp and H5 access.",
     "homepage": "cchaha.ai",
     "license": "MIT",
-    "url": "https://github.com/NanmiCoder/cc-haha/releases/download/v0.9.4/Claude-Code-Haha-0.9.4-Windows-x64-Setup.exe",
+    "url": "https://github.com/NanmiCoder/cc-haha/releases/download/v0.9.5/Claude-Code-Haha-0.9.5-Windows-x64-Setup.exe",
     "checkver": {
         "github": "https://github.com/NanmiCoder/cc-haha"
     },
-    "hash": "sha256:0dab0ee0c6b950dd5ae62f7ec8efefd22aac6a9d36c46f05eccb94cbc73605f2",
+    "hash": "sha256:4c65c8a351983cf2b0c9249c1ecb4afcf99f1687db8a68d14f2c3f9892630a90",
     "bin": "Claude Code Haha.exe",
     "shortcuts": [
         [
