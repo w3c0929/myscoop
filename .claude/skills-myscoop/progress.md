@@ -617,9 +617,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* a2002ae (HEAD -> main) 同步 README 第三方版本与日期列
+* 81c772a (HEAD -> main) 修复 raptim 0.1.6 打包方式变更：改为 portable zip，bin raptim.exe
+* 419f383 (origin/main, origin/HEAD) progress.md 更新提交历史
+* a2002ae 同步 README 第三方版本与日期列
 * f8ffa18 自动更新第三方软件
-* d322baf (origin/main) progress.md 更新提交历史
+* d322baf progress.md 更新提交历史
 * 5756f6c 同步 README 第三方版本与日期列
 * cb3e879 自动更新第三方软件
 * b374eaa progress.md 更新提交历史
