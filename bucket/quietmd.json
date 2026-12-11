@@ -1,13 +1,13 @@
 {
-    "version": "0.2.6",
+    "version": "0.2.7",
     "description": "Blazing-fast native notes app and rich-text editor for macOS, Windows, and Linux. Built with Rust + GPUI. Local-first and beautifully designed.",
     "homepage": "https://quiet.md",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/s1dashu/quiet-md"
     },
-    "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.6/quiet-md-0.2.6-windows-x64-setup.exe",
-    "hash": "sha256:ccfa1177d5f82c1130a122b5c3a8251ea8d38db18395432634081f026d9067e8",
+    "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.7/quiet-md-0.2.7-windows-x64-setup.exe",
+    "hash": "sha256:47107a4f7f97cd6cfb894a1d103d7e2bff830a9375f21a915409ffb943e797d1",
     "innosetup": true,
     "bin": "quiet_md.exe",
     "shortcuts": [

@@ -1,16 +1,16 @@
 {
-    "version": "11.1.2",
+    "version": "11.1.3",
     "description": "大模型文档翻译工具，支持 Excel 翻译、Word 翻译、PDF 翻译和 CAD 图纸翻译（DWG/DXF），双语对照输出，带翻译记忆库，适用于 macOS 和 Windows。AI document translator for Excel, Word, PDF and CAD drawings (DWG/DXF): translate files with any LLM (OpenAI, Claude, DeepSeek, Qwen, Ollama), with bilingual output and translation memory. Desktop app for macOS and Windows.",
     "homepage": "https://github.com/KlaraGraff/XL_Translator/releases/latest",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/KlaraGraff/XL_Translator"
     },
-    "url": "https://github.com/OA-Creation/XL_Translator/releases/download/v11.1.2/Translator_Windows_x64_11.1.2_Setup.exe",
+    "url": "https://github.com/OA-Creation/XL_Translator/releases/download/v11.1.3/Translator_Windows_x64_11.1.3_Setup.exe",
     "autoupdate": {
         "url": "https://github.com/KlaraGraff/XL_Translator/releases/download/v$version/Translator_Windows_x64_$version_Setup.exe"
     },
-    "hash": "sha256:c7f098e66017f6280fc78d7a551fc2c2c0bb7f8ae11692b09c9f4e9bc8551fc1",
+    "hash": "sha256:7cd3b9265529121c129649ecdfcf1bf9f68419ab19e6528429624ffab48e4e2a",
     "bin": "translator.exe",
     "shortcuts": [
         [
