@@ -9,15 +9,15 @@
     "architecture": {
         "32bit": {
             "url": "https://github.com/kjtsune/embyToLocalPlayer/releases/download/2026.07.18/etlp-python-embed-win32.zip",
-            "hash": "sha256:eb588a0b249a8266b36565708a96de6fe1645ddcc7ad5a213e7b82549a60c677"
+            "hash": "sha256:42411b4f7bab34da1c8c96a8c2b819798352f57acab962dd0c94a75c7619b1fb"
         },
         "64bit": {
             "url": "https://github.com/kjtsune/embyToLocalPlayer/releases/download/2026.07.18/etlp-mpv-py-embed-win64.zip",
-            "hash": "sha256:bdbae170b5be6cf7b43c8d75cfa328eb4cba591ff15b4d684cb017f943794936"
+            "hash": "sha256:9896a5226f37ac2ab82f0ef2f64984c8601c9a7a95ebb5462dc6b81ddc732829"
         },
         "arm64": {
             "url": "https://github.com/kjtsune/embyToLocalPlayer/releases/download/2026.07.18/etlp-python-embed-win32.zip",
-            "hash": "sha256:eb588a0b249a8266b36565708a96de6fe1645ddcc7ad5a213e7b82549a60c677"
+            "hash": "sha256:42411b4f7bab34da1c8c96a8c2b819798352f57acab962dd0c94a75c7619b1fb"
         }
     },
     "autoupdate": {
