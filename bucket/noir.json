@@ -1,13 +1,13 @@
 {
-    "version": "0.6.0",
+    "version": "0.7.0",
     "description": "手机隐私审计：用 adb 扫出 Android 应用的权限、上报端点与数据流向，并给出可回滚的处置。Desktop Android leak audit: permissions, endpoints, data flows, reversible fixes.",
     "homepage": "https://verlintas.dev/noir/",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/Verlintas/NOIR"
     },
-    "url": "https://github.com/Verlintas/NOIR/releases/download/v0.6.0/noir-v0.6.0-Windows-portable.zip",
-    "hash": "sha256:de9671c362a60d3bd12db4b7d4fefae6421e79c66dc915a49a7e72aaa68b872a",
+    "url": "https://github.com/Verlintas/NOIR/releases/download/v0.7.0/noir-v0.7.0-Windows-portable.zip",
+    "hash": "sha256:40949aff4bcadefe99a6ab2f7e23f02a65d6254a17b645e61dd70424ea674086",
     "autoupdate": {
         "url": "https://github.com/Verlintas/NOIR/releases/download/v$version/noir-v$version-Windows-portable.zip"
     },
