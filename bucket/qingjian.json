@@ -1,16 +1,16 @@
 {
-    "version": "0.4.0",
+    "version": "0.4.1",
     "description": "青简 Qingjian：用 Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词",
     "homepage": "https://qingjian.app",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/qingjian-team/qingjian"
     },
-    "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.0/qingjian-0.4.0-windows-x86_64-setup.exe",
+    "url": "https://github.com/qingjian-team/qingjian/releases/download/v0.4.1/qingjian-0.4.1-windows-x86_64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/qingjian-team/qingjian/releases/download/v$version/qingjian-$version-windows-x86_64-setup.exe"
     },
-    "hash": "sha256:b6e9ff6b8ea67939bd208af23bc587b18bd86d0dc76ba3f0857a97656055930c",
+    "hash": "sha256:fc78e9447456ccd50cba01bf5cc24516c19c86ba821692536810f63b6d7477da",
     "installer": {
         "args": [
             "/VERYSILENT",
