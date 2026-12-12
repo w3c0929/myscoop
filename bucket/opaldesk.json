@@ -11,7 +11,7 @@
     "autoupdate": {
         "url": "https://github.com/lengsukq/OpalDesk/releases/download/v$version/OpalCast_v$version-windows-x64-setup.exe"
     },
-    "hash": "sha256:312dd8b8cbf8a2ec2f075100b370608ddb647cd9f6787788a3840be006891e99",
+    "hash": "sha256:87b5096c43cc4815321b5e66aec03a954545b5c7b3833f81174cba12e00f2052",
     "bin": "opaldesk-windows.exe",
     "shortcuts": [
         [

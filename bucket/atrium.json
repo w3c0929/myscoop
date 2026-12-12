@@ -1,13 +1,13 @@
 {
-    "version": "3.2.0",
+    "version": "3.3.0",
     "description": "A native glass desktop for Windows 11: floating taskbar and desktop widgets with real-time refraction. Architecture review and verified feasibility probes.",
     "homepage": "https://github.com/wynter-yaxley/atrium-desktop",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/wynter-yaxley/atrium-desktop"
     },
-    "url": "https://github.com/wynter-yaxley/atrium-desktop/releases/download/v3.2.0/Atrium-3.2.0-win-x64.zip",
-    "hash": "sha256:f3d1e4110ff02dc8a965e2999d91bf8868a3ec4b5895be5eb26b3b89b91cf941",
+    "url": "https://github.com/wynter-yaxley/atrium-desktop/releases/download/v3.3.0/Atrium-3.3.0-win-x64.zip",
+    "hash": "sha256:b89a58c724a6b21a13fa034a786eebd0c6ccf3c57e4bb21f6ee9a4bb31ca0492",
     "autoupdate": {
         "url": "https://github.com/wynter-yaxley/atrium-desktop/releases/download/v$version/Atrium-$version-win-x64.zip",
         "hash": {

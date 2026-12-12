@@ -1,16 +1,16 @@
 {
-    "version": "0.1.20",
+    "version": "0.1.21",
     "description": "Ely Office: offline-first desktop apps in Rust and GPUI",
     "homepage": "https://office.elygpui.com",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/ELY-Open-Source/ElyOffice"
     },
-    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.20/ElyOffice-0.1.20-windows-x86_64-setup.exe",
+    "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v0.1.21/ElyOffice-0.1.21-windows-x86_64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/ELY-Open-Source/ElyOffice/releases/download/v$version/ElyOffice-$version-windows-x86_64-setup.exe"
     },
-    "hash": "sha256:dab09f442eb7515ddc4ee49b4fbdb3de5afc8c70f3e57463deddd0ece67e1e43",
+    "hash": "sha256:7dedfa3a8269645922157e73ded91be4b1d75833297234c157538c2cde7f8070",
     "env_set": {
         "ELY_LOK_DIR": "$dir\\program"
     },
