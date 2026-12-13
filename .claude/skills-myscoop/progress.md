@@ -621,9 +621,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 20e024d (HEAD -> main) 同步 README 第三方版本与日期列
+* 37605ee (HEAD -> main) 同步 README 第三方版本与日期列
+* 62c5ccc 自动更新第三方软件
+* 3c83685 (origin/main) progress.md 更新提交历史
+* 20e024d 同步 README 第三方版本与日期列
 * a8157f9 自动更新第三方软件
-* 331a84b (origin/main) progress.md 更新提交历史
+* 331a84b progress.md 更新提交历史
 * 9a1dd46 修复 dsh stable 路径 404；升级 egolite 0.6.5.30
 * 97a3aed progress.md 更新提交历史
 * 982d009 同步 README 第三方版本与日期列
