@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-10）
+## 当前状态（截至 2026-12-13）
 
-- **收录软件总数**: 195 款
+- **收录软件总数**: 196 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 109 款
+- **第三方官方（引用原项目 Release）**: 110 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -329,6 +329,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **egolite 升级 0.6.4.33 → 0.6.5.30（2026-12-13）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期（上游已出新版，自托管资产未生成）。手动触发「打包 egolite」workflow（run 49036947226，`gh run watch` 等待完成，结论 success）→ 上传 `egolite-0.6.5.30.7z`（171,220,739 字节，sha256 `fdd59f74…`，workflow 日志与 release API digest 一致）→ 清单 version/url/hash 同步、README 本地表版本/更新列（2026-12-13）同步。未本地安装实测。
 
 - **--add 资产交互选择（★ 勾选，默认第 1 项）（2026-12-13）**：新增 `pick_assets_interactive()`：`--add` 列出 Windows 资产优先级后，本地终端进入仿 strm 的选择界面（`[⭐]/[  ] [分数] 文件名`，光标反显；↑/↓ 移动、PgUp/PgDn 翻页、空格勾选、a 全选/清空、回车确认、Esc 取消）；选 1 个=单选、多个=多选，**未勾选直接回车=默认第 1 项（最高优先级）**，Esc 回退原自动选择（各架构各自最优）。确认后按所选资产重建 `arch_sel`（同架构重复取优先级最高者并提示；通用包补齐缺失架构），多选生成 architecture 块；未交互时代码路径与原来完全一致。安全门控：仅 stdin/stdout 均为 TTY 时启用，CI/管道自动跳过；`--no-pick` 显式跳过，带 `--select` 时也不启用。按键模拟单测覆盖：空选回车→第 1 项、单选/多选/全选/Esc、同架构去重、通用补齐。CI 不受影响（`--all` 不经过 `add_manifest()`）；README 制作流程补充说明。未在真实 TUI 跑（仅按键模拟）。
+
+- **新增收录 kurocat（KuroCat 5.2.4）（2026-12-13）**：第三方官方 `qianyiai/KuroCat`（MIT，约 3.3k stars），免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代；Rust/Tauri，多平台）。用户提供 `bucket/kurocat.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v5.2.4`（2026-12-12）为 latest 正式版；资产 `KuroCat-5.2.4-x64-setup.exe`（6,498,759 字节）digest `sha256:f5415316…` 与清单 hash **逐字一致**；license MIT 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `KuroCat-$version-x64-setup.exe` 与资产命名一致；字段齐全（pre_install 外层 7z + `app-*.7z` 解包，bin/shortcuts `KuroCat.exe`，仅 x64）。未下载/未安装。README 第三方表置顶 + 全表重编号（109→110），计数 195→196。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 

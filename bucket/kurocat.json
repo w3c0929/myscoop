@@ -1,0 +1,26 @@
+{
+    "version": "5.2.4",
+    "description": "KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android)",
+    "homepage": "https://kurocat.org",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/qianyiai/KuroCat"
+    },
+    "url": "https://github.com/qianyiai/KuroCat/releases/download/v5.2.4/KuroCat-5.2.4-x64-setup.exe",
+    "autoupdate": {
+        "url": "https://github.com/qianyiai/KuroCat/releases/download/v$version/KuroCat-$version-x64-setup.exe"
+    },
+    "hash": "sha256:f541531623ea9a97a1d8d920351aac61023218eefd8aa79d4aaf11e92726a64b",
+    "bin": "KuroCat.exe",
+    "shortcuts": [
+        [
+            "KuroCat.exe",
+            "kurocat"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ]
+}
