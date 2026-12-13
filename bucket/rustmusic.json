@@ -1,16 +1,16 @@
 {
-    "version": "0.9.1",
+    "version": "0.9.2",
     "description": "精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器",
     "homepage": "https://github.com/LingyunStudio/RustMusic",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/LingyunStudio/RustMusic"
     },
-    "url": "https://github.com/LingyunStudio/RustMusic/releases/download/v0.9.1/RustMusic_0.9.1_x64-setup.exe",
+    "url": "https://github.com/LingyunStudio/RustMusic/releases/download/v0.9.2/RustMusic_0.9.2_x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/LingyunStudio/RustMusic/releases/download/v$version/RustMusic_$version_x64-setup.exe"
     },
-    "hash": "sha256:a18098a2eb95ef9a06ec733a40ba3a3c68cb717005378b71c95982bbe8614939",
+    "hash": "sha256:b9c8b38f859912193ffcb16a4de7b6ace5d64bdc546e1e1e39f5fb0125c95125",
     "innosetup": true,
     "bin": "rustmusic.exe",
     "shortcuts": [
