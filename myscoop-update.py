@@ -15,6 +15,9 @@ myscoop 管理脚本
   python3 myscoop-update.py --add https://github.com/owner/repo --name my-app-name
   #    · 已存在清单默认【合并更新】：保留 bin/shortcuts/extract_dir/notes/pre_install 等人工字段，
   #      仅覆盖 version/url/hash/architecture；--force-new 强制全新重建（不保留旧字段）
+  #    · 资产选择：本地终端会列出 Windows 资产并支持 ★ 勾选（选 1 个=单选，多个=多选），
+  #      回车确认后继续（未勾选直接回车=默认第 1 项）；--no-pick 跳过交互直接用默认优先级
+  #      （CI/管道环境自动跳过）
   #    · zip/7z + --exe-name 直接写 bin/shortcuts；拍平见「三、zip 拍平」
 
   # 2) 安装包直链（自动下载实测 SHA256、Inno Setup 检测、生成 autoupdate；
@@ -1115,6 +1118,161 @@ def _write_placeholder_manifest(manifest_path, description, homepage, license_va
     return s
 
 
+def _enable_ansi():
+    """Windows 控制台启用 VT 转义序列（光标/清屏/反显）。"""
+    if os.name != "nt":
+        return
+    try:
+        import ctypes
+        kernel32 = ctypes.windll.kernel32
+        handle = kernel32.GetStdHandle(-11)
+        mode = ctypes.c_uint32()
+        if kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+            kernel32.SetConsoleMode(handle, mode.value | 0x0004)
+    except Exception:
+        pass
+
+
+def _read_pick_key():
+    """读取一个按键：up/down/home/end/pgup/pgdn/space/enter/esc/其他字符。"""
+    if os.name == "nt":
+        import msvcrt
+        ch = msvcrt.getwch()
+        if ch in ("\x00", "\xe0"):
+            ch2 = msvcrt.getwch()
+            return {"H": "up", "P": "down", "G": "home", "O": "end",
+                    "I": "pgup", "Q": "pgdn"}.get(ch2, "")
+        if ch == "\r":
+            return "enter"
+        if ch == " ":
+            return "space"
+        if ch == "\x1b":
+            return "esc"
+        if ch == "\x03":
+            raise KeyboardInterrupt
+        return ch
+    import select
+    import termios
+    import tty
+    fd = sys.stdin.fileno()
+    old = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd)
+        ch = os.read(fd, 1)
+        if ch == b"\x1b":
+            seq = b""
+            while True:
+                ready = select.select([fd], [], [], 0.02)[0]
+                if not ready:
+                    break
+                seq += os.read(fd, 1)
+            return {b"[A": "up", b"[B": "down", b"[H": "home", b"[F": "end",
+                    b"[5~": "pgup", b"[6~": "pgdn"}.get(seq, "esc")
+        if ch in (b"\r", b"\n"):
+            return "enter"
+        if ch == b" ":
+            return "space"
+        return ch.decode("utf-8", "ignore")
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+
+
+def _can_pick_interactively():
+    try:
+        return sys.stdin.isatty() and sys.stdout.isatty()
+    except Exception:
+        return False
+
+
+def pick_assets_interactive(win_assets):
+    """资产优先级列表的交互选择：★ 勾选，选 1 个=单选、选多个=多选；回车确认。
+    什么都不勾直接回车 = 默认第 1 项（最高优先级）；Esc/Ctrl+C 返回 None（回退自动选择）。"""
+    if not win_assets or not _can_pick_interactively():
+        return None
+    _enable_ansi()
+    pairs = list(win_assets)
+    marked = [False] * len(pairs)
+    cursor = 0
+    esc = "\x1b"
+    try:
+        import shutil
+        rows = shutil.get_terminal_size((80, 30)).lines
+    except Exception:
+        rows = 30
+    try:
+        sys.stdout.write(f"{esc}[?1049h{esc}[?25l")
+        sys.stdout.flush()
+        while True:
+            view = max(1, min(len(pairs), max(3, rows - 4)))
+            top = max(0, min(cursor - view // 2, len(pairs) - view))
+            out = [f"{esc}[H{esc}[J",
+                   "选择要收录的 Windows 资产（空格 勾选，1 个=单选，多个=多选；回车 确认；Esc 取消）\n"]
+            for i in range(top, top + view):
+                asset, score = pairs[i]
+                box = "[⭐]" if marked[i] else "[  ]"
+                line = f"{box} [{score}] {asset['name']}"
+                if i == cursor:
+                    line = f"{esc}[7m{line}{esc}[0m"
+                out.append(line + "\n")
+            if len(pairs) > view:
+                out.append(f"{esc}[90m{top + 1}-{top + view}/{len(pairs)}｜↑/↓ 移动｜PgUp/PgDn 翻页｜a 全选/清空{esc}[0m\n")
+            out.append(f"{esc}[90m已选 {sum(marked)} 项｜↑/↓ 移动　空格 勾选　回车 确认（未勾选=第 1 项）　Esc 取消（自动选择）{esc}[0m")
+            sys.stdout.write("".join(out))
+            sys.stdout.flush()
+            key = _read_pick_key()
+            if key == "up":
+                cursor = (cursor - 1) % len(pairs)
+            elif key == "down":
+                cursor = (cursor + 1) % len(pairs)
+            elif key == "pgup":
+                cursor = max(0, cursor - view)
+            elif key == "pgdn":
+                cursor = min(len(pairs) - 1, cursor + view)
+            elif key == "home":
+                cursor = 0
+            elif key == "end":
+                cursor = len(pairs) - 1
+            elif key == "space":
+                marked[cursor] = not marked[cursor]
+                cursor = (cursor + 1) % len(pairs)
+            elif key in ("a", "A"):
+                all_on = all(marked)
+                marked = [not all_on] * len(pairs)
+            elif key == "enter":
+                picked = [a for (a, _), m in zip(pairs, marked) if m]
+                return picked or [pairs[0][0]]
+            elif key == "esc":
+                return None
+    except KeyboardInterrupt:
+        return None
+    finally:
+        try:
+            sys.stdout.write(f"{esc}[?25h{esc}[?1049l")
+            sys.stdout.flush()
+        except Exception:
+            pass
+
+
+def selection_to_arch_sel(picked):
+    """把交互选择映射为 (arch_sel, generic_best)；同架构重复取先选者（列表本身按优先级排序）。"""
+    arch_sel = {}
+    generic = None
+    for asset in picked:
+        arch = detect_arch(asset["name"]) or "generic"
+        if arch == "generic":
+            generic = asset
+            continue
+        if arch in arch_sel:
+            print(f"  [提示] 同架构 {arch} 已选 {arch_sel[arch]['name']}，忽略 {asset['name']}")
+            continue
+        arch_sel[arch] = asset
+    if generic and arch_sel:
+        for arch in ("64bit", "32bit", "arm64"):
+            if arch not in arch_sel:
+                arch_sel[arch] = generic
+    return arch_sel, generic
+
+
 def add_manifest(repo_url, app_name=None, more=False):
     """从 GitHub / Gitee 链接添加新 manifest。
     more=True（--more）：启用「主程序 + cudart 运行时」配对合并收录——
@@ -1227,6 +1385,16 @@ def add_manifest(repo_url, app_name=None, more=False):
         print(f"       digest: {digest}")
         print(f"       url: {a['browser_download_url']}")
 
+    # 交互选择（★）：本地终端默认开启；CI/管道、--select、--no-pick 时保持自动
+    picked_assets = None
+    if ("--no-pick" not in sys.argv[1:] and not arg_value("--select")
+            and _can_pick_interactively()):
+        picked_assets = pick_assets_interactive(win_assets)
+        if picked_assets:
+            print("  [选择] " + "、".join(a["name"] for a in picked_assets))
+        else:
+            print("  [取消] 使用默认自动选择（各架构各自最优）")
+
     # 按架构分组（64bit/32bit/arm64/通用），组内择优（规则①同分取数字最大）
     arch_groups = {"64bit": [], "32bit": [], "arm64": [], "generic": []}
     for a, s in win_assets:
@@ -1269,10 +1437,15 @@ def add_manifest(repo_url, app_name=None, more=False):
         elif generic_best and has_special:
             arch_sel[arch] = generic_best
 
-    # 通用包得分高于某架构专用包时，通用包优先。
+    # 交互选择优先：按选中的资产重建 arch_sel（同架构取优先级最高者）
+    if picked_assets:
+        arch_sel, generic_best = selection_to_arch_sel(picked_assets)
+        for arch, a in sorted(arch_sel.items()):
+            print(f"  [选择] {arch}: {a['name']}")
+    # 未交互选择时才走自动逻辑：通用包得分高于某架构专用包时，通用包优先。
     # 教训：MisterDownloadManager 的 portable.zip（15 分，通用）本应覆盖全部架构，
     # 却因存在 7 分的 -x64.zip 而让 64bit 用了专用包，最终清单把非便携包混进多架构。
-    if generic_best:
+    elif generic_best:
         gscore = score_asset(generic_best["name"])
         for arch in list(arch_sel):
             if score_asset(arch_sel[arch]["name"]) < gscore:

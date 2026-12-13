@@ -542,6 +542,8 @@ myscoop/
 
 完整流程、资产选择规则（`score_asset` 打分、架构分组兜底）与全部教训见 **`.claude/skills-myscoop/SKILL.md`**（规则 17/20）。最小手动步骤：
 
+> 本地终端执行 `--add` 时会列出 Windows 资产并进入 ★ 勾选界面：选 1 个=单选、多个=多选；**什么都不勾直接回车=默认第 1 项**；Esc 取消（回退自动选择）；CI/管道或加 `--no-pick` 时自动跳过。
+
 ```bash
 python3 myscoop-update.py --add https://github.com/owner/repo --name appname   # 生成（仓库链接必须用脚本）
 python3 -m json.tool bucket/appname.json && scoop cat myscoop/appname          # 验证
