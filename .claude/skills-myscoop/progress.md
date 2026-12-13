@@ -625,8 +625,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 23783e9 (HEAD -> main) 新增收录 kurocat（KuroCat 5.2.4，官方 NSIS 解包）
-* 865df21 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 22c7705 (HEAD -> main) 同步 README 第三方版本与日期列
+* cca0df6 自动更新第三方软件
+* f0fe3cc (origin/main) progress.md 更新提交历史
+* 23783e9 新增收录 kurocat（KuroCat 5.2.4，官方 NSIS 解包）
+* 865df21 progress.md 更新提交历史
 * feda6f9 新增 --add 资产交互选择（★ 勾选，默认第 1 项）
 * 8be74d6 progress.md 更新提交历史
 * 5f50797 同步 README 第三方版本与日期列
