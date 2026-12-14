@@ -105,7 +105,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 3 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | portable zip fork release（固定名 NowSubB-portable.exe 保持便携判定，persist nowsub-data，与 nowsub 配置共存，仅 x64） | 0.2.33 | 2026-12-10 | 2026-12-10 |
 | 4 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | portable zip 官方 release（固定名 NowSub-portable.exe 保持便携判定，persist nowsub-data，仅 x64） | 0.2.29 | 2026-12-05 | 2026-12-10 |
 | 5 | [OpalDesk](https://github.com/lengsukq/OpalDesk) — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT） | `scoop install opaldesk` | 单 exe 官方 release（NSIS 解包，仅 x64） | 1.0.40 | 2026-12-05 | 2026-12-14 |
-| 6 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | portable zip 官方 release（仅 x64，bin raptim.exe） | 0.2.1 | 2026-12-03 | 2026-12-13 |
+| 6 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | portable zip 官方 release（仅 x64，bin raptim.exe） | 0.2.2 | 2026-12-03 | 2026-12-14 |
 | 7 | [VibeBar](https://github.com/NanmiCoder/VibeBar) — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT） | `scoop install vibebar` | 多架构 exe 官方 release（NSIS 解包，x64 / arm64） | 0.1.16 | 2026-12-02 | 2026-12-13 |
 | 8 | [IME Indicator](https://github.com/HaujetZhao/IME-Indicator) — Windows 输入法中英状态指示器（光标/鼠标处彩色小球实时提示中英状态，进入输入框自动切换；Rust 单文件 exe） | `scoop install imeindicator` | 单 exe 官方 release（仅 x64） | 1.1.6 | 2026-12-02 | 2026-12-14 |
 | 9 | [Komi Store](https://github.com/komi-store/komi-store) — 面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store，Apache-2.0） | `scoop install komistore` | portable zip 官方 release（仅 x64） | 1.9.4 | 2026-12-02 | 2026-12-02 |
@@ -116,8 +116,8 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 14 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe 官方 release（仅 x64） | 0.13.0 | 2026-11-25 | 2026-12-14 |
 | 15 | [Nectarlink](https://github.com/thtbee/nectarlink) — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号） | `scoop install nectarlink` | 官方 release NSIS 安装包（解包，nightly 通道） | 0.1.7-nightly.11 | 2026-11-23 | 2026-12-13 |
 | 16 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | 官方 release 便携 zip | 0.5.2 | 2026-11-22 | 2026-11-22 |
-| 17 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | 官方 release 便携 zip（仅 x64） | 1.7.10-20261211 | 2026-11-22 | 2026-12-11 |
-| 18 | [Winc](https://winc.si) — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB） | `scoop install winc` | 官方 release 便携 zip（仅 x64） | 0.2.991 | 2026-11-22 | 2026-12-10 |
+| 17 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | 官方 release 便携 zip（仅 x64） | 1.7.11-20261214 | 2026-11-22 | 2026-12-14 |
+| 18 | [Winc](https://winc.si) — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB） | `scoop install winc` | 官方 release 便携 zip（仅 x64） | 0.3.539 | 2026-11-22 | 2026-12-14 |
 | 19 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | 官方 release 便携 zip（自建构建仓库 w3c0929/MyKeymap） | 2.0-beta36 | 2026-10-10 | 2026-11-30 |
 | 20 | [Quiet.md](https://github.com/s1dashu/quiet-md) — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先 | `scoop install quietmd` | 官方 release Inno 安装包（解包为便携） | 0.2.12 | 2026-11-21 | 2026-12-14 |
 | 21 | [Atrium Desktop](https://github.com/wynter-yaxley/atrium-desktop) — Windows 11 原生玻璃质感桌面：浮动任务栏与桌面小组件，实时折射效果 | `scoop install atrium` | 官方 release 便携 zip（仅 x64） | 3.3.0 | 2026-11-20 | 2026-12-12 |
@@ -139,15 +139,15 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 37 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 官方 release（手动安装） | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 38 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 官方 release（shim: rustfrpc/rustfrps；持久化 frpc.toml/frps.toml） | 0.7.11 | 2026-11-04 | 2026-12-03 |
 | 39 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 portable exe 官方 release | 0.1.6462 | 2026-11-03 | 2026-12-14 |
-| 40 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | 单 exe 官方 release（NSIS 解包） | 11.2.0 | 2026-10-31 | 2026-12-12 |
+| 40 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | 单 exe 官方 release（NSIS 解包） | 11.3.0 | 2026-10-31 | 2026-12-14 |
 | 41 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 portable zip 官方 release | 0.7.3 | 2026-10-31 | 2026-12-03 |
 | 42 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 官方 release（仅 x64） | 0.14.20 | 2026-10-30 | 2026-12-11 |
-| 43 | [微信 WeChat](https://github.com/cscnk52/wechat-windows-versions) — 腾讯社交聊天应用（版本镜像：cscnk52/wechat-windows-versions） | `scoop install wechat` | 单 exe 官方 release（7z 解包） | 4.2.1.52 | 2026-10-10 | 2026-12-09 |
+| 43 | [微信 WeChat](https://github.com/cscnk52/wechat-windows-versions) — 腾讯社交聊天应用（版本镜像：cscnk52/wechat-windows-versions） | `scoop install wechat` | 单 exe 官方 release（7z 解包） | 4.2.1.53 | 2026-10-10 | 2026-12-14 |
 | 44 | [BrimDeck](https://github.com/MoFeng2223/BrimDeck) — Windows 11 灵动岛（AI 编程额度/用量、音乐控制等） | `scoop install brimdeck` | 多架构官方 release（x64 便携 zip / Setup） | 1.4.1 | 2026-10-29 | 2026-12-08 |
 | 45 | [Inno Setup](https://www.jrsoftware.org/isinfo.php) — Windows 安装程序制作工具（installer 静默安装，覆盖 extras 解包） | `scoop install inno-setup` | 单 exe 官方 release（installer 静默安装） | 7.1.1 | 2026-10-29 | 2026-10-31 |
 | 46 | [MiHome-Windows](https://github.com/huanyuejue/MiHome-Windows) — 米家设备 Windows 桌面控制端（扫码登录，本地查看/控制设备） | `scoop install mihome` | portable zip 官方 release | 0.5.0 | 2026-10-28 | 2026-11-02 |
 | 47 | [MiniDock](https://github.com/wang01116/MiniDock) — 极简 Windows dock 栏工具 | `scoop install minidock` | zip 官方 release（portable.zip，安装时重命名为固定 bin） | 2.9.7 | 2026-10-28 | 2026-12-12 |
-| 48 | [sdkm](https://github.com/borenchan/sdkmate) — 全栈开发者的跨平台 SDK 版本管理器：Java / Node.js / Python / Maven / Go 等 40+ 工具一键安装与切换（Rust 编写，约 4MB 单文件） | `scoop install sdkm` | zip 官方 release（自动执行 init，0.6.5 已修复 PATH 类型 bug） | 0.6.6 | 2026-10-24 | 2026-12-10 |
+| 48 | [sdkm](https://github.com/borenchan/sdkmate) — 全栈开发者的跨平台 SDK 版本管理器：Java / Node.js / Python / Maven / Go 等 40+ 工具一键安装与切换（Rust 编写，约 4MB 单文件） | `scoop install sdkm` | zip 官方 release（自动执行 init，0.6.5 已修复 PATH 类型 bug） | 0.6.7 | 2026-10-24 | 2026-12-14 |
 | 49 | [网易UU远程](https://uuyc.163.com/) — 超低延迟的远程控制工具（Windows / macOS / iOS / Android / TV） | `scoop install uuyc` | NSIS 安装器安装（服务/驱动注册） | 4.51.0 | 2026-10-10 | 2026-12-12 |
 | 50 | [evanOCR](https://github.com/duyuanfu/evan-ocr) — C++ 写了一款比 Snipaste/PixPin 更爽的免费截贴图 OCR 神器 | `scoop install evanocr` | portable zip 官方 release | 1.2.1 | 2026-10-18 | 2026-11-26 |
 | 51 | [Sunpack](https://github.com/Qinjingxue/Sunpack) — Windows 全自动压缩包处理工具：后台监控文件夹、自动识别并解压、递归处理与崩溃恢复 | `scoop install sunpack` | 多架构 exe 官方 release（Inno Setup 解包） | 1.5.4 | 2026-10-15 | 2026-11-30 |
@@ -175,7 +175,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 73 | [PawnIO](https://github.com/namazso/PawnIO.Setup) — Pawn 语言工具套件（官方安装器） | `scoop install pawnio` | 单 exe 官方 release | 2.2.0 | 2026-10-10 | 2026-10-10 |
 | 74 | [EcoPaste](https://github.com/EcoPasteHub/EcoPaste) — 跨平台剪贴板管理工具 | `scoop install ecopaste` | 多架构 exe 官方 release（NSIS 解包） | 1.1.0 | 2026-10-10 | 2026-10-10 |
 | 75 | [BongoCat](https://github.com/ayangweb/BongoCat) — 跨平台桌面宠物互动小工具（开源） | `scoop install bongocat` | 单 exe 官方 release（NSIS 解包） | 2.4.1 | 2026-10-10 | 2026-10-29 |
-| 76 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | 单 exe 官方 stable 直链（NSIS 解包） | 0.3.0-rc.1 | 2026-10-10 | 2026-12-13 |
+| 76 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | 单 exe 官方 stable 直链（NSIS 解包） | 0.3.0-rc.2 | 2026-10-10 | 2026-12-14 |
 | 77 | [KVMem / NInfer](https://github.com/kvmem/kvmem-llama.cpp) — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天 | `scoop install kvninfer` | zip 官方 release（双后端统一版，固定 0.19.1；poly2 为 PolyStrata 专用版） | 0.19.1 | 2026-10-12 | 2026-12-04 |
 | 78 | [Rayburst](https://github.com/AnInsomniacy/rayburst) — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携） | `scoop install rayburst` | 多架构 exe 官方 release（NSIS 解包） | 4.1.3 | 2026-10-10 | 2026-11-28 |
 | 79 | [ZTools](https://github.com/ZToolsCenter/ZTools) — uTools 的开源实现，高性能可扩展的应用启动器与插件平台 | `scoop install ztools` | zip 官方 release | 3.3.0 | 2026-10-10 | 2026-12-01 |
@@ -194,7 +194,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 92 | [File Converter](https://github.com/Tichau/FileConverter) — 右键菜单文件转换压缩工具 | `scoop install fileconv` | MSI 官方 release | 2.2 | 2026-10-10 | 2026-10-10 |
 | 93 | [TOKENICODE DeepSeek Alpha](https://github.com/mistydew/tokenicode-deepseek-alpha) — DeepSeek/CC Switch TOKENICODE 分支 | `scoop install tokenicode` | 单 exe 官方 release | 1.0.8 | 2026-10-10 | 2026-10-10 |
 | 94 | [MSST-GUI](https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI) — 音乐源分离推理工具 | `scoop install msst-gui` | 单 exe 中文版 | 1.4.0 | 2026-10-10 | 2026-10-10 |
-| 95 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 portable zip 官方 release | 5.14.6 | 2026-10-10 | 2026-12-14 |
+| 95 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 portable zip 官方 release | 5.14.7 | 2026-10-10 | 2026-12-14 |
 | 96 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | portable zip 官方 release (CUDA 13.3) | 0.5.1 | 2026-10-10 | 2026-12-04 |
 | 97 | [baulk](https://github.com/baulk/baulk) — Minimal Package Manager for Windows | `scoop install baulk` | 多架构 portable zip | 6.1.0 | 2026-10-10 | 2026-10-10 |
 | 98 | [Keyviz](https://github.com/mulaRahul/keyviz) — 键盘/鼠标操作实时可视化 | `scoop install keyviz` | MSI 官方 release | 2.1.1 | 2026-10-10 | 2026-10-10 |
@@ -206,7 +206,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 104 | [Cinetry](https://github.com/gstory0404/Cinetry) — 多媒体播放器，支持多服务器聚合搜索 | `scoop install cinetry` | zip 官方 release | 0.8.6 | 2026-10-10 | 2026-12-02 |
 | 105 | [EServer](https://github.com/xianyunleo/EServer) — Nginx/PHP/MySQL/Redis 集成环境 | `scoop install eserver` | 多架构 zip 官方 release | 6.2.2 | 2026-10-10 | 2026-11-04 |
 | 106 | [Windows Terminal](https://github.com/microsoft/terminal) — 微软新一代命令行终端 | `scoop install terminal` | 多架构 portable zip | 1.25.3131.0 | 2026-10-10 | 2026-11-12 |
-| 107 | [cc-haha / Claude Code Haha](https://github.com/NanmiCoder/cc-haha) — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | `scoop install cc-haha` | 多架构 portable exe | 0.9.5 | 2026-10-10 | 2026-12-10 |
+| 107 | [cc-haha / Claude Code Haha](https://github.com/NanmiCoder/cc-haha) — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | `scoop install cc-haha` | 多架构 portable exe | 0.9.6 | 2026-10-10 | 2026-12-14 |
 | 108 | [Amcfy Music](https://github.com/amcfy-music/amcfy-music) — 跨平台音乐播放器 | `scoop install amcfy-music` | portable zip 官方 release | 1.2.15 | 2026-12-02 | 2026-12-02 |
 | 109 | [LiteMonitor](https://github.com/Diorser/LiteMonitor) — 桌面硬件性能监控 | `scoop install litemonitor` | portable zip 官方 release | 1.3.6 | 2026-10-10 | 2026-10-10 |
 | 110 | [PixPin](https://pixpin.cn/) — 截图标注工具（官方直链，Inno Setup） | `scoop install pixpin` | Inno Setup 官方直链 | 3.7.4.5 | 2026-10-10 | 2026-12-14 |
