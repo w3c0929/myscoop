@@ -627,8 +627,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 9ca48b2 (HEAD -> main) 新增收录 winrust（WinRust 0.8.2，官方交互式安装器）
-* d71b17e (origin/main, origin/HEAD) progress.md 更新提交历史
+* 230d545 (HEAD -> main) 同步 README 第三方版本与日期列
+* c28b1a8 自动更新第三方软件
+* d03bb0c (origin/main) progress.md 更新提交历史
+* 9ca48b2 新增收录 winrust（WinRust 0.8.2，官方交互式安装器）
+* d71b17e progress.md 更新提交历史
 * 46e775b 同步 README 第三方版本与日期列
 * f2e3ca2 自动更新第三方软件
 * 4d7d15e progress.md 更新提交历史
