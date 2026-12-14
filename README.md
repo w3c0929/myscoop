@@ -100,7 +100,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
-| 1 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 官方 release（交互式安装器，仅 x64） | 0.8.2 | 2026-12-13 | 2026-12-13 |
+| 1 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 官方 release（交互式安装器，仅 x64） | 0.8.2 | 2026-12-14 | 2026-12-14 |
 | 2 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | 单 exe 官方 release（NSIS 解包，仅 x64） | 5.2.4 | 2026-12-13 | 2026-12-13 |
 | 3 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | portable zip fork release（固定名 NowSubB-portable.exe 保持便携判定，persist nowsub-data，与 nowsub 配置共存，仅 x64） | 0.2.33 | 2026-12-10 | 2026-12-10 |
 | 4 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | portable zip 官方 release（固定名 NowSub-portable.exe 保持便携判定，persist nowsub-data，仅 x64） | 0.2.29 | 2026-12-05 | 2026-12-10 |
@@ -113,7 +113,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 11 | [译声实时翻译 (Yisheng)](https://github.com/kayson-39/yisheng-releases) — 免费开源的 Windows 多语种实时语音识别与字幕翻译工具（系统声音采集、本地离线识别，无需 API 密钥） | `scoop install yisheng` | Inno 安装包解包（内置离线模型，仅 x64） | 0.11.0 | 2026-11-29 | 2026-11-29 |
 | 12 | [zClip](https://github.com/zJay26/zClip) — 本地优先、离线、无订阅的 Windows 视频剪辑器（MIT） | `scoop install zclip` | NSIS 安装包解包（仅 x64） | 2.10.2 | 2026-11-29 | 2026-12-03 |
 | 13 | [Ely Office](https://github.com/ELY-Open-Source/ElyOffice) — 离线优先的 Rust + GPUI 办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用） | `scoop install elyoffice` | NSIS 解包（七应用套件，vbs 启动器自带 ELY_LOK_DIR + ico 图标，仅 x64） | 0.1.21 | 2026-11-29 | 2026-12-12 |
-| 14 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe 官方 release（仅 x64） | 0.12.3 | 2026-11-25 | 2026-12-10 |
+| 14 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe 官方 release（仅 x64） | 0.13.0 | 2026-11-25 | 2026-12-14 |
 | 15 | [Nectarlink](https://github.com/thtbee/nectarlink) — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号） | `scoop install nectarlink` | 官方 release NSIS 安装包（解包，nightly 通道） | 0.1.7-nightly.11 | 2026-11-23 | 2026-12-13 |
 | 16 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | 官方 release 便携 zip | 0.5.2 | 2026-11-22 | 2026-11-22 |
 | 17 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | 官方 release 便携 zip（仅 x64） | 1.7.10-20261211 | 2026-11-22 | 2026-12-11 |
@@ -138,7 +138,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 36 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 官方 release（CLI 工具） | 0.15 | 2026-11-05 | 2026-11-29 |
 | 37 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 官方 release（手动安装） | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 38 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 官方 release（shim: rustfrpc/rustfrps；持久化 frpc.toml/frps.toml） | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 39 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 portable exe 官方 release | 0.1.6429 | 2026-11-03 | 2026-12-14 |
+| 39 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 portable exe 官方 release | 0.1.6447 | 2026-11-03 | 2026-12-14 |
 | 40 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | 单 exe 官方 release（NSIS 解包） | 11.2.0 | 2026-10-31 | 2026-12-12 |
 | 41 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 portable zip 官方 release | 0.7.3 | 2026-10-31 | 2026-12-03 |
 | 42 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 官方 release（仅 x64） | 0.14.20 | 2026-10-30 | 2026-12-11 |
