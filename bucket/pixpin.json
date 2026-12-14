@@ -1,12 +1,12 @@
 {
-    "version": "3.6.7.0",
+    "version": "3.7.4.5",
     "description": "PixPin - screenshot and annotation tool",
     "homepage": "https://pixpin.cn/",
     "license": {
         "identifier": "Freeware"
     },
-    "url": "https://down.pixpin.cn/PixPin_win_3.6.7.0.exe",
-    "hash": "sha256:95540374e61147c7ece7268429eda1246a9afd4cb69b78e817acbc893d5a1406",
+    "url": "https://down.pixpin.cn/PixPin_win_3.7.4.5.exe",
+    "hash": "sha256:853666697af22dfe3decba1c9ea7dbf732177fed1a202e3336cd9d35ced51513",
     "checkver": {
         "url": "https://pixpin.cn/download/",
         "regex": "PixPin_win_([\\d.]+)\\.exe"
