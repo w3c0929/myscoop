@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-13）
 
-- **收录软件总数**: 196 款
+- **收录软件总数**: 197 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 110 款
+- **第三方官方（引用原项目 Release）**: 111 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -331,6 +331,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **--add 资产交互选择（★ 勾选，默认第 1 项）（2026-12-13）**：新增 `pick_assets_interactive()`：`--add` 列出 Windows 资产优先级后，本地终端进入仿 strm 的选择界面（`[⭐]/[  ] [分数] 文件名`，光标反显；↑/↓ 移动、PgUp/PgDn 翻页、空格勾选、a 全选/清空、回车确认、Esc 取消）；选 1 个=单选、多个=多选，**未勾选直接回车=默认第 1 项（最高优先级）**，Esc 回退原自动选择（各架构各自最优）。确认后按所选资产重建 `arch_sel`（同架构重复取优先级最高者并提示；通用包补齐缺失架构），多选生成 architecture 块；未交互时代码路径与原来完全一致。安全门控：仅 stdin/stdout 均为 TTY 时启用，CI/管道自动跳过；`--no-pick` 显式跳过，带 `--select` 时也不启用。按键模拟单测覆盖：空选回车→第 1 项、单选/多选/全选/Esc、同架构去重、通用补齐。CI 不受影响（`--all` 不经过 `add_manifest()`）；README 制作流程补充说明。未在真实 TUI 跑（仅按键模拟）。
 
 - **新增收录 kurocat（KuroCat 5.2.4）（2026-12-13）**：第三方官方 `qianyiai/KuroCat`（MIT，约 3.3k stars），免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代；Rust/Tauri，多平台）。用户提供 `bucket/kurocat.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v5.2.4`（2026-12-12）为 latest 正式版；资产 `KuroCat-5.2.4-x64-setup.exe`（6,498,759 字节）digest `sha256:f5415316…` 与清单 hash **逐字一致**；license MIT 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `KuroCat-$version-x64-setup.exe` 与资产命名一致；字段齐全（pre_install 外层 7z + `app-*.7z` 解包，bin/shortcuts `KuroCat.exe`，仅 x64）。未下载/未安装。README 第三方表置顶 + 全表重编号（109→110），计数 195→196。
+
+- **新增收录 winrust（WinRust 0.8.2）（2026-12-13）**：第三方官方 `Lemxy/WinRust`（Apache-2.0，约 4.7k stars），Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理）。用户提供 `bucket/winrust.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.8.2`（2026-12-13）为 latest 正式版；资产 `WinRust.exe`（12,809,216 字节）digest `sha256:36b06af7…` 与清单 hash **逐字一致**；license Apache-2.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/WinRust.exe` 与资产命名一致；字段齐全。注意：上游 WinRust.exe 是**交互式安装器**（Express/Custom、创建还原点/计划任务、可替换 Explorer Shell），清单按用户验证的形态仅提供 exe + shim/快捷方式，首次运行由安装器完成安装；README 类型标注「交互式安装器」。未下载/未安装。README 第三方表置顶 + 全表重编号（110→111），计数 196→197。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
