@@ -1,13 +1,13 @@
 {
-    "version": "1.9.3",
+    "version": "1.9.4",
     "description": "Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护。",
     "homepage": "https://github.com/714248411/AnClicker",
     "license": "MulanPSL-2.0",
     "checkver": {
         "github": "https://github.com/714248411/AnClicker"
     },
-    "url": "https://github.com/714248411/AnClicker/releases/download/v1.9.3/AnClicker-v1.9.3-win.zip",
-    "hash": "sha256:513038237304a8506eab04e4196c2eeac0336009f9fc4a51ce4b5c63d38b6a33",
+    "url": "https://github.com/YanYioo/AnClicker/releases/download/v1.9.4/AnClicker-v1.9.4-win-DaiMa.zip",
+    "hash": "sha256:b9dd9a45a6a4cfb37fb5a102b5d27f068ebfc32162cd3fc3edeb0853550b4d8a",
     "shortcuts": [
         [
             "AnClicker.exe",
@@ -19,7 +19,7 @@
         "Remove-Item \"$dir\\AnClicker-v$version-win.zip\", \"$dir\\7zip.log\" -Force -ErrorAction SilentlyContinue"
     ],
     "autoupdate": {
-        "url": "https://updates.ytsoftware.cn/an-clicker/win-x64/AnClicker-v$version-win.zip",
+        "url": "https://updates.ytsoftware.cn/an-clicker/win-x64/AnClicker-v$version-win-DaiMa.zip",
         "hash": {
             "url": "https://updates.ytsoftware.cn/an-clicker/win-x64/AnClicker-v$version-win.zip.sha256"
         }
