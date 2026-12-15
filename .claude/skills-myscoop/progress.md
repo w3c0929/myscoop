@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-15）
 
-- **收录软件总数**: 198 款
+- **收录软件总数**: 199 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 112 款
+- **第三方官方（引用原项目 Release）**: 113 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -337,6 +337,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **新增收录 ghx（ghx 2.0.3）（2026-12-15）**：第三方官方 `zsh-cn/ghx`（MIT，约 46 stars），GitHub 加速器。用户提供 `bucket/ghx.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.0.3`（2026-12-12）为 latest 正式版（v2.0.0 为 Pre-release、其余为旧版）；资产 `ghx.zip`（18,507,241 字节）digest `sha256:16f97e89…` 与清单 hash **逐字一致**；license MIT 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/ghx.zip` 与资产命名一致；字段齐全（extract_dir `ghx`，bin/shortcuts `ghx.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（111→112），计数 197→198。
 
 - **cmm-plus 升级 1.9.1（解除 1.8.1 固定，修复验证）（2026-12-15）**：上游 v1.9.1（2026-12-05）修复 1.9.0 便携版要求 Explorer Medium 完整性、UAC 关闭/内置 Administrator 无法启动的问题（issue #155）：源码确认 `PortableInteractiveUser.cs` → `DesktopUserIdentity.cs` 重构后删除了 `S-1-16-8192` 完整性校验，只校验当前会话桌面 Shell 归属与用户身份；剩余 Medium 令牌检查仅在 `ExecutionToken.cs` 用于深入分析子进程降权。清单更新：version 1.9.1、checkver 恢复 `github: PLFJY/ContextMenuMgr`（取消固定脚本）、三架构 url/hash 改为 `ContextMenuMgrPlus-1.9.1-<arch>-self-contained-portable.exe`（官方 API digest 与 release 说明 SHA256 一致：x64 `9805f7be…` / x86 `db005192…` / arm64 `c53ba493…`）、autoupdate 模板同步 `.exe`、`pre_install` 重命名固定为 `ContextMenuManagerPlus.exe`、notes 更新。本机实测：`scoop update cmm-plus` 1.8.1 → 1.9.1 hash OK、重命名完成；首次启动失败——新校验要求 `GetShellWindow()` 归属 `explorer.exe`，当时本机 topbar/reshell shell 替换使 Progman 属于 `ShellAppRuntime.exe`（报「无法确认桌面用户身份」，非旧 UAC 问题）；重启恢复原生 Explorer Shell 后再次启动成功：`右键菜单管理器` 窗口正常响应，无报错。README 类型/版本/更新列同步（多架构 self-contained portable exe / 1.9.1 / 2026-12-15）。
+
+- **新增收录 letrecovery（LetRecovery 2026.11.14）（2026-12-15）**：第三方官方 `NORMAL-EX/LetRecovery`（license NOASSERTION，约 3.3k stars），免费开源的 Windows 系统重装工具（官网 letrecovery.net）。用户提供 `bucket/letrecovery.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `2026.11.14`（2026-11-14）为 latest 正式版；资产 `LetRecovery.7z`（227,978,123 字节）digest `sha256:90b11747…` 与清单 hash **逐字一致**（另有 Setup-x64.exe 253MB）；license NOASSERTION 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `$version/LetRecovery.7z` 与资产命名一致（tag 无 v 前缀）。**字段修正**：原清单缺 bin/shortcuts 且 notes 为占位文字——据上游 README（主程序 `LetRecovery.exe`）与 build-and-release.yml（`Push-Location .\pkg; 7z a ..\LetRecovery.7z .\*` 扁平打包，根目录即 LetRecovery.exe）补 `bin: LetRecovery.exe`、`shortcuts: [["LetRecovery.exe","LetRecovery"]]`、homepage 补 `https://`、notes 改为真实说明（含官方渠道提醒：GitHub `letrecovery` 组织为仿冒木马）。未下载/未安装。README 第三方表置顶 + 全表重编号（112→113），计数 198→199。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 

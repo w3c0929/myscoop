@@ -1,0 +1,25 @@
+{
+    "version": "2026.11.14",
+    "description": "一款免费开源的 Windows 系统重装工具",
+    "homepage": "https://letrecovery.net",
+    "license": "NOASSERTION",
+    "checkver": {
+        "github": "https://github.com/NORMAL-EX/LetRecovery"
+    },
+    "url": "https://github.com/NORMAL-EX/LetRecovery/releases/download/2026.11.14/LetRecovery.7z",
+    "hash": "sha256:90b117476ab7f3898914c8ad042463c5a0c1219736bd6c91551c89223187f768",
+    "autoupdate": {
+        "url": "https://github.com/NORMAL-EX/LetRecovery/releases/download/$version/LetRecovery.7z"
+    },
+    "bin": "LetRecovery.exe",
+    "shortcuts": [
+        [
+            "LetRecovery.exe",
+            "LetRecovery"
+        ]
+    ],
+    "notes": [
+        "官方便携版 7z（根目录即 LetRecovery.exe），用于 Windows 系统重装/备份，运行时需要管理员权限（以管理员身份运行）。",
+        "官方渠道只有 NORMAL-EX/LetRecovery 仓库与 letrecovery.net；GitHub 上的 letrecovery 组织是仿冒（木马下载器），请勿下载。"
+    ]
+}
