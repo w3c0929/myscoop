@@ -94,7 +94,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
 ## 二、收录软件
 
-> 共收录 **199** 款 Windows 软件，其中 **113** 款引用第三方官方 Release，**86** 款为本地维护（自托管 Release）。
+> 共收录 **198** 款 Windows 软件，其中 **112** 款引用第三方官方 Release，**86** 款为本地维护（自托管 Release）。
 
 ### 2.1 第三方官方（引用原项目 Release）
 
@@ -165,54 +165,53 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 63 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.56 | 2026-10-10 | 2026-12-16 |
 | 64 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | NSIS 解包 | 1.2.0 | 2026-10-10 | 2026-12-13 |
 | 65 | [KeyCrash](https://github.com/Yuelioi/keycrash) — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector） | `scoop install keycrash` | zip 便携 | 0.3.1 | 2026-10-10 | 2026-11-01 |
-| 66 | [SuMail](https://github.com/w3c0929/sumail-releases) — SuMail 桌面版（Windows 桌面版安装包与发布资产；源码仓库为私有） | `scoop install sumail` | zip 便携 | 0.0.1 | 2026-10-10 | 2026-10-10 |
-| 67 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 Tauri 解包 | 0.8.0 | 2026-10-10 | 2026-11-26 |
-| 68 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 便携 | 0.7.0 | 2026-10-10 | 2026-12-03 |
-| 69 | [RustMusic](https://github.com/LingyunStudio/RustMusic) — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器 | `scoop install rustmusic` | Inno 解包 | 0.9.3 | 2026-10-10 | 2026-12-15 |
-| 70 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 便携 | 2.5.0 | 2026-10-10 | 2026-12-13 |
-| 71 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | NSIS 解包 | 1.0.0 | 2026-10-10 | 2026-12-11 |
-| 72 | [OilGit](https://github.com/oil-oil/oil-git) — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS） | `scoop install oilgit` | Tauri 解包 | 0.1.0-test.1 | 2026-10-10 | 2026-10-10 |
-| 73 | [AnClicker](https://github.com/714248411/AnClicker) — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护 | `scoop install anclicker` | zip 便携 | 1.9.4 | 2026-10-10 | 2026-12-15 |
-| 74 | [Xtranslate](https://github.com/hopechen067/Xtranslate) — 中英互译输入法：热键呼出、打字即译、回车粘贴、口语化 | `scoop install xtranslate` | NSIS 解包 | 0.1.6 | 2026-10-10 | 2026-10-10 |
-| 75 | [PawnIO](https://github.com/namazso/PawnIO.Setup) — Pawn 语言工具套件（官方安装器） | `scoop install pawnio` | 单 exe | 2.2.0 | 2026-10-10 | 2026-10-10 |
-| 76 | [EcoPaste](https://github.com/EcoPasteHub/EcoPaste) — 跨平台剪贴板管理工具 | `scoop install ecopaste` | 多架构 NSIS 解包 | 1.1.1-nightly.20260813.1 | 2026-10-10 | 2026-12-15 |
-| 77 | [BongoCat](https://github.com/ayangweb/BongoCat) — 跨平台桌面宠物互动小工具（开源） | `scoop install bongocat` | NSIS 解包 | 2.4.1 | 2026-10-10 | 2026-10-29 |
-| 78 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | NSIS 解包 | 0.3.0-rc.2 | 2026-10-10 | 2026-12-14 |
-| 79 | [KVMem / NInfer](https://github.com/kvmem/kvmem-llama.cpp) — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天 | `scoop install kvninfer` | zip 便携 | 0.19.1 | 2026-10-12 | 2026-12-04 |
-| 80 | [Rayburst](https://github.com/AnInsomniacy/rayburst) — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携） | `scoop install rayburst` | 多架构 NSIS 解包 | 4.1.3 | 2026-10-10 | 2026-11-28 |
-| 81 | [ZTools](https://github.com/ZToolsCenter/ZTools) — uTools 的开源实现，高性能可扩展的应用启动器与插件平台 | `scoop install ztools` | zip 便携 | 3.3.0 | 2026-10-10 | 2026-12-01 |
-| 82 | [AI-Vault (updist)](https://github.com/ErgeAIA/updates-dist) — 本地优先的 AI 创作工作台：Skill/Prompt/MCP/工作流统一管理并分发 46+ Agent | `scoop install updist` | Tauri 解包 | 0.7.8 | 2026-10-10 | 2026-12-15 |
-| 83 | [llama.cpp Prism](https://github.com/PrismML-Eng/llama.cpp) — llama.cpp 分支（CUDA 主程序 + cudart 运行库配对合并，--more 收录） | `scoop install prllama` | 多架构 zip 便携 | prism-b12368-cefef7c | 2026-10-10 | 2026-12-11 |
-| 84 | [图吧工具箱 CE](https://github.com/luolangaga/tubatools) — 图吧工具箱 TubaWinUI3 便携版，45+ 内置工具 | `scoop install tubatools` | zip 便携 | 1.9.3 | 2026-10-10 | 2026-12-03 |
-| 85 | [Finch](https://github.com/finchtoys/finch-releases) — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络 | `scoop install finch` | 单 exe | 1.8.3 | 2026-10-10 | 2026-12-08 |
-| 86 | [Magpiee (实验版)](https://github.com/SAOG0721/Magpie) — 游戏画面缩放/超分工具的非官方实验 fork（原 magpie 清单改名，与官方 Magpie 区分；shim: magpiee.exe） | `scoop install magpiee` | zip 便携 | 0.7.1-experimental | 2026-11-03 | 2026-12-04 |
-| 87 | [青简 Qingjian](https://github.com/qingjian-team/qingjian) — Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词 | `scoop install qingjian` | 安装器注册 | 0.4.1 | 2026-10-10 | 2026-12-12 |
-| 88 | [Windows App SDK 运行时](https://learn.microsoft.com/windows/apps/windows-app-sdk/) — Microsoft Windows App Runtime (WindowsAppSDK) 2.7 运行时官方直链（安装时自动静默安装） | `scoop install winsdk` | 静默安装 | 2.7.2 | 2026-10-10 | 2026-12-09 |
-| 89 | [Netcatty](https://github.com/binaricat/Netcatty) — SSH 工作区、SFTP 与终端一体的跨平台客户端 | `scoop install netcatty` | NSIS 解包 | 1.2.3 | 2026-10-10 | 2026-12-10 |
-| 90 | [Context Menu Manager Plus](https://github.com/PLFJY/ContextMenuMgr) — Windows 右键菜单管理工具 | `scoop install cmm-plus` | 多架构 exe 便携 | 1.9.1 | 2026-10-10 | 2026-12-15 |
-| 91 | [Floral Notepaper](https://github.com/Achilng/floral-notepaper) — 花笺 Markdown 桌面便签 | `scoop install floral` | 多架构 exe 便携 | 1.2.0 | 2026-10-10 | 2026-10-10 |
-| 92 | [Cherry Studio](https://github.com/CherryHQ/cherry-studio) — AI 智能助手，支持多种大模型 | `scoop install cherry` | 多架构 exe 便携 | 2.2.8 | 2026-10-10 | 2026-12-10 |
-| 93 | [embyToLocalPlayer](https://github.com/kjtsune/embyToLocalPlayer) — Emby/Jellyfin 调用外部播放器 | `scoop install etlp` | 多架构 zip 便携 | 2026.07.18 | 2026-10-10 | 2026-12-12 |
-| 94 | [File Converter](https://github.com/Tichau/FileConverter) — 右键菜单文件转换压缩工具 | `scoop install fileconv` | MSI 安装 | 2.2 | 2026-10-10 | 2026-10-10 |
-| 95 | [TOKENICODE DeepSeek Alpha](https://github.com/mistydew/tokenicode-deepseek-alpha) — DeepSeek/CC Switch TOKENICODE 分支 | `scoop install tokenicode` | 单 exe | 1.0.8 | 2026-10-10 | 2026-10-10 |
-| 96 | [MSST-GUI](https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI) — 音乐源分离推理工具 | `scoop install msst-gui` | 单 exe | 1.4.0 | 2026-10-10 | 2026-10-10 |
-| 97 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 zip 便携 | 5.14.7 | 2026-10-10 | 2026-12-14 |
-| 98 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | zip 便携 | 0.5.1 | 2026-10-10 | 2026-12-04 |
-| 99 | [baulk](https://github.com/baulk/baulk) — Minimal Package Manager for Windows | `scoop install baulk` | 多架构 zip 便携 | 6.1.0 | 2026-10-10 | 2026-10-10 |
-| 100 | [Keyviz](https://github.com/mulaRahul/keyviz) — 键盘/鼠标操作实时可视化 | `scoop install keyviz` | MSI 安装 | 2.1.1 | 2026-10-10 | 2026-10-10 |
-| 101 | [Windows磁盘迁移工具](https://github.com/bjfwan/windows-disk-tool) — 智能扫描、批量迁移、符号链接 | `scoop install windisktool` | 单 exe | 2.0 | 2026-10-10 | 2026-10-10 |
-| 102 | [QuickLook CAD 插件](https://github.com/emako/QuickLook.Plugin.CADImport) — 预览 CAD 文件格式 | `scoop install qlcad` | qlplugin | 1 | 2026-10-10 | 2026-10-10 |
-| 103 | [QuickLook Office 插件](https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer) — 预览 Word/Excel/PPT 文件 | `scoop install qloffice` | qlplugin | 6 | 2026-10-10 | 2026-10-10 |
-| 104 | [QuickLook Git 插件](https://github.com/Chendaqian/QuickLook.Plugin.GitFolderViewer) — 预览 .git 文件夹信息 | `scoop install qlgit` | qlplugin | 1.0.1 | 2026-10-10 | 2026-11-05 |
-| 105 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) — AI图像生成扩散模型GUI，支持NVIDIA GPU | `scoop install comfyui` | 7z 便携 | 0.49.0 | 2026-10-10 | 2026-12-15 |
-| 106 | [Cinetry](https://github.com/gstory0404/Cinetry) — 多媒体播放器，支持多服务器聚合搜索 | `scoop install cinetry` | zip 便携 | 0.8.6 | 2026-10-10 | 2026-12-02 |
-| 107 | [EServer](https://github.com/xianyunleo/EServer) — Nginx/PHP/MySQL/Redis 集成环境 | `scoop install eserver` | 多架构 zip 便携 | 6.2.2 | 2026-10-10 | 2026-11-04 |
-| 108 | [Windows Terminal](https://github.com/microsoft/terminal) — 微软新一代命令行终端 | `scoop install terminal` | 多架构 zip 便携 | 1.25.3131.0 | 2026-10-10 | 2026-11-12 |
-| 109 | [cc-haha / Claude Code Haha](https://github.com/NanmiCoder/cc-haha) — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | `scoop install cc-haha` | 多架构 exe 便携 | 0.9.6 | 2026-10-10 | 2026-12-14 |
-| 110 | [Amcfy Music](https://github.com/amcfy-music/amcfy-music) — 跨平台音乐播放器 | `scoop install amcfy-music` | zip 便携 | 1.2.15 | 2026-12-02 | 2026-12-02 |
-| 111 | [LiteMonitor](https://github.com/Diorser/LiteMonitor) — 桌面硬件性能监控 | `scoop install litemonitor` | zip 便携 | 1.3.6 | 2026-10-10 | 2026-10-10 |
-| 112 | [PixPin](https://pixpin.cn/) — 截图标注工具（官方直链，Inno Setup） | `scoop install pixpin` | Inno 解包 | 3.7.4.8 | 2026-10-10 | 2026-12-15 |
-| 113 | [WindowsClear](https://github.com/tanaer/WindowsClear) — C 盘清理工具 | `scoop install windowsclear` | 单 exe | 0.1.3 | 2026-10-10 | 2026-10-10 |
+| 66 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 Tauri 解包 | 0.8.0 | 2026-10-10 | 2026-11-26 |
+| 67 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 便携 | 0.7.0 | 2026-10-10 | 2026-12-03 |
+| 68 | [RustMusic](https://github.com/LingyunStudio/RustMusic) — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器 | `scoop install rustmusic` | Inno 解包 | 0.9.3 | 2026-10-10 | 2026-12-15 |
+| 69 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 便携 | 2.5.0 | 2026-10-10 | 2026-12-13 |
+| 70 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | NSIS 解包 | 1.0.0 | 2026-10-10 | 2026-12-11 |
+| 71 | [OilGit](https://github.com/oil-oil/oil-git) — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS） | `scoop install oilgit` | Tauri 解包 | 0.1.0-test.1 | 2026-10-10 | 2026-10-10 |
+| 72 | [AnClicker](https://github.com/714248411/AnClicker) — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护 | `scoop install anclicker` | zip 便携 | 1.9.4 | 2026-10-10 | 2026-12-15 |
+| 73 | [Xtranslate](https://github.com/hopechen067/Xtranslate) — 中英互译输入法：热键呼出、打字即译、回车粘贴、口语化 | `scoop install xtranslate` | NSIS 解包 | 0.1.6 | 2026-10-10 | 2026-10-10 |
+| 74 | [PawnIO](https://github.com/namazso/PawnIO.Setup) — Pawn 语言工具套件（官方安装器） | `scoop install pawnio` | 单 exe | 2.2.0 | 2026-10-10 | 2026-10-10 |
+| 75 | [EcoPaste](https://github.com/EcoPasteHub/EcoPaste) — 跨平台剪贴板管理工具 | `scoop install ecopaste` | 多架构 NSIS 解包 | 1.1.1-nightly.20260813.1 | 2026-10-10 | 2026-12-15 |
+| 76 | [BongoCat](https://github.com/ayangweb/BongoCat) — 跨平台桌面宠物互动小工具（开源） | `scoop install bongocat` | NSIS 解包 | 2.4.1 | 2026-10-10 | 2026-10-29 |
+| 77 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | NSIS 解包 | 0.3.0-rc.2 | 2026-10-10 | 2026-12-14 |
+| 78 | [KVMem / NInfer](https://github.com/kvmem/kvmem-llama.cpp) — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天 | `scoop install kvninfer` | zip 便携 | 0.19.1 | 2026-10-12 | 2026-12-04 |
+| 79 | [Rayburst](https://github.com/AnInsomniacy/rayburst) — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携） | `scoop install rayburst` | 多架构 NSIS 解包 | 4.1.3 | 2026-10-10 | 2026-11-28 |
+| 80 | [ZTools](https://github.com/ZToolsCenter/ZTools) — uTools 的开源实现，高性能可扩展的应用启动器与插件平台 | `scoop install ztools` | zip 便携 | 3.3.0 | 2026-10-10 | 2026-12-01 |
+| 81 | [AI-Vault (updist)](https://github.com/ErgeAIA/updates-dist) — 本地优先的 AI 创作工作台：Skill/Prompt/MCP/工作流统一管理并分发 46+ Agent | `scoop install updist` | Tauri 解包 | 0.7.8 | 2026-10-10 | 2026-12-15 |
+| 82 | [llama.cpp Prism](https://github.com/PrismML-Eng/llama.cpp) — llama.cpp 分支（CUDA 主程序 + cudart 运行库配对合并，--more 收录） | `scoop install prllama` | 多架构 zip 便携 | prism-b12368-cefef7c | 2026-10-10 | 2026-12-11 |
+| 83 | [图吧工具箱 CE](https://github.com/luolangaga/tubatools) — 图吧工具箱 TubaWinUI3 便携版，45+ 内置工具 | `scoop install tubatools` | zip 便携 | 1.9.3 | 2026-10-10 | 2026-12-03 |
+| 84 | [Finch](https://github.com/finchtoys/finch-releases) — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络 | `scoop install finch` | 单 exe | 1.8.3 | 2026-10-10 | 2026-12-08 |
+| 85 | [Magpiee (实验版)](https://github.com/SAOG0721/Magpie) — 游戏画面缩放/超分工具的非官方实验 fork（原 magpie 清单改名，与官方 Magpie 区分；shim: magpiee.exe） | `scoop install magpiee` | zip 便携 | 0.7.1-experimental | 2026-11-03 | 2026-12-04 |
+| 86 | [青简 Qingjian](https://github.com/qingjian-team/qingjian) — Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词 | `scoop install qingjian` | 安装器注册 | 0.4.1 | 2026-10-10 | 2026-12-12 |
+| 87 | [Windows App SDK 运行时](https://learn.microsoft.com/windows/apps/windows-app-sdk/) — Microsoft Windows App Runtime (WindowsAppSDK) 2.7 运行时官方直链（安装时自动静默安装） | `scoop install winsdk` | 静默安装 | 2.7.2 | 2026-10-10 | 2026-12-09 |
+| 88 | [Netcatty](https://github.com/binaricat/Netcatty) — SSH 工作区、SFTP 与终端一体的跨平台客户端 | `scoop install netcatty` | NSIS 解包 | 1.2.3 | 2026-10-10 | 2026-12-10 |
+| 89 | [Context Menu Manager Plus](https://github.com/PLFJY/ContextMenuMgr) — Windows 右键菜单管理工具 | `scoop install cmm-plus` | 多架构 exe 便携 | 1.9.1 | 2026-10-10 | 2026-12-15 |
+| 90 | [Floral Notepaper](https://github.com/Achilng/floral-notepaper) — 花笺 Markdown 桌面便签 | `scoop install floral` | 多架构 exe 便携 | 1.2.0 | 2026-10-10 | 2026-10-10 |
+| 91 | [Cherry Studio](https://github.com/CherryHQ/cherry-studio) — AI 智能助手，支持多种大模型 | `scoop install cherry` | 多架构 exe 便携 | 2.2.8 | 2026-10-10 | 2026-12-10 |
+| 92 | [embyToLocalPlayer](https://github.com/kjtsune/embyToLocalPlayer) — Emby/Jellyfin 调用外部播放器 | `scoop install etlp` | 多架构 zip 便携 | 2026.07.18 | 2026-10-10 | 2026-12-12 |
+| 93 | [File Converter](https://github.com/Tichau/FileConverter) — 右键菜单文件转换压缩工具 | `scoop install fileconv` | MSI 安装 | 2.2 | 2026-10-10 | 2026-10-10 |
+| 94 | [TOKENICODE DeepSeek Alpha](https://github.com/mistydew/tokenicode-deepseek-alpha) — DeepSeek/CC Switch TOKENICODE 分支 | `scoop install tokenicode` | 单 exe | 1.0.8 | 2026-10-10 | 2026-10-10 |
+| 95 | [MSST-GUI](https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI) — 音乐源分离推理工具 | `scoop install msst-gui` | 单 exe | 1.4.0 | 2026-10-10 | 2026-10-10 |
+| 96 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 zip 便携 | 5.14.7 | 2026-10-10 | 2026-12-14 |
+| 97 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | zip 便携 | 0.5.1 | 2026-10-10 | 2026-12-04 |
+| 98 | [baulk](https://github.com/baulk/baulk) — Minimal Package Manager for Windows | `scoop install baulk` | 多架构 zip 便携 | 6.1.0 | 2026-10-10 | 2026-10-10 |
+| 99 | [Keyviz](https://github.com/mulaRahul/keyviz) — 键盘/鼠标操作实时可视化 | `scoop install keyviz` | MSI 安装 | 2.1.1 | 2026-10-10 | 2026-10-10 |
+| 100 | [Windows磁盘迁移工具](https://github.com/bjfwan/windows-disk-tool) — 智能扫描、批量迁移、符号链接 | `scoop install windisktool` | 单 exe | 2.0 | 2026-10-10 | 2026-10-10 |
+| 101 | [QuickLook CAD 插件](https://github.com/emako/QuickLook.Plugin.CADImport) — 预览 CAD 文件格式 | `scoop install qlcad` | qlplugin | 1 | 2026-10-10 | 2026-10-10 |
+| 102 | [QuickLook Office 插件](https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer) — 预览 Word/Excel/PPT 文件 | `scoop install qloffice` | qlplugin | 6 | 2026-10-10 | 2026-10-10 |
+| 103 | [QuickLook Git 插件](https://github.com/Chendaqian/QuickLook.Plugin.GitFolderViewer) — 预览 .git 文件夹信息 | `scoop install qlgit` | qlplugin | 1.0.1 | 2026-10-10 | 2026-11-05 |
+| 104 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) — AI图像生成扩散模型GUI，支持NVIDIA GPU | `scoop install comfyui` | 7z 便携 | 0.49.0 | 2026-10-10 | 2026-12-15 |
+| 105 | [Cinetry](https://github.com/gstory0404/Cinetry) — 多媒体播放器，支持多服务器聚合搜索 | `scoop install cinetry` | zip 便携 | 0.8.6 | 2026-10-10 | 2026-12-02 |
+| 106 | [EServer](https://github.com/xianyunleo/EServer) — Nginx/PHP/MySQL/Redis 集成环境 | `scoop install eserver` | 多架构 zip 便携 | 6.2.2 | 2026-10-10 | 2026-11-04 |
+| 107 | [Windows Terminal](https://github.com/microsoft/terminal) — 微软新一代命令行终端 | `scoop install terminal` | 多架构 zip 便携 | 1.25.3131.0 | 2026-10-10 | 2026-11-12 |
+| 108 | [cc-haha / Claude Code Haha](https://github.com/NanmiCoder/cc-haha) — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | `scoop install cc-haha` | 多架构 exe 便携 | 0.9.6 | 2026-10-10 | 2026-12-14 |
+| 109 | [Amcfy Music](https://github.com/amcfy-music/amcfy-music) — 跨平台音乐播放器 | `scoop install amcfy-music` | zip 便携 | 1.2.15 | 2026-12-02 | 2026-12-02 |
+| 110 | [LiteMonitor](https://github.com/Diorser/LiteMonitor) — 桌面硬件性能监控 | `scoop install litemonitor` | zip 便携 | 1.3.6 | 2026-10-10 | 2026-10-10 |
+| 111 | [PixPin](https://pixpin.cn/) — 截图标注工具（官方直链，Inno Setup） | `scoop install pixpin` | Inno 解包 | 3.7.4.8 | 2026-10-10 | 2026-12-15 |
+| 112 | [WindowsClear](https://github.com/tanaer/WindowsClear) — C 盘清理工具 | `scoop install windowsclear` | 单 exe | 0.1.3 | 2026-10-10 | 2026-10-10 |
 
 ### 2.2 本地维护（自托管 Release）
 
