@@ -1,5 +1,5 @@
 {
-    "version": "0.1.16",
+    "version": "0.1.17",
     "description": "Lightweight zero-OAuth desktop tray monitor for Antigravity, OpenAI Codex, and Claude Code quotas & offline local token usage (Rust + Tauri v2)",
     "homepage": "https://github.com/NanmiCoder/VibeBar",
     "license": "MIT",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.16/VibeBar_0.1.16_x64-setup.exe",
-            "hash": "sha256:79cf38c87ee1cc9aa5f0099a1f9ead80f70aa65db6c7fb7f88c295941dead2c5"
+            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.17/VibeBar_0.1.17_x64-setup.exe",
+            "hash": "sha256:03d2cfba97f4a0d299e188691bb92b507dacb6e50a3e5f48779d388360ac892c"
         },
         "arm64": {
-            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.16/VibeBar_0.1.16_arm64-setup.exe",
-            "hash": "sha256:0edddf701cfde20585e7b8ebebdc7956d8513febb86e3da95c8d96067b29d969"
+            "url": "https://github.com/NanmiCoder/VibeBar/releases/download/v0.1.17/VibeBar_0.1.17_arm64-setup.exe",
+            "hash": "sha256:2fbcb1d238adce6d47a3a02f60bea66fbb63da6da149f1e0dfa6e769aeac173f"
         }
     },
     "autoupdate": {
