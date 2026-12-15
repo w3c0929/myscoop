@@ -70,7 +70,7 @@ myscoop 管理脚本
   python3 myscoop-update.py --installer-mode bucket/qingjian.json   # 多个文件或 --all
 
   # 10) 一致性速查（改动/提交前跑一下）：README 两张表 ↔ bucket 清单 ↔ progress 计数
-  #     校验行数之和、表格结构（数据行紧随分隔行 + 序号 1..N 连续）与逐条一一对应；
+  #     校验行数之和、表格结构（<thead> 表头 + <tbody> 数据行 + 序号 1..N 连续）与逐条一一对应；
   #     不一致时非零退出（CI 已挂）
   python3 myscoop-update.py --check
 
@@ -4129,10 +4129,10 @@ def add_page_mode(page_url, app_name=None):
 
 
 def _parse_readme_table(text, heading):
-    """解析 README 中 heading 下的清单表格：返回 (rows, problems)。
-    rows = [(序号, 行文本)]；problems = 结构问题（数据行位置 / 缺序号）。
-    只认"表头 → 分隔行 → 数据行"的标准结构：表头之前或表头与分隔行之间出现的表格行会被记入 problems
-    （防止把新行插到表头之前这种"行数对得上但表已破"的情况漏过）。"""
+    """解析 README 中 heading 下的 HTML 清单表格：返回 (rows, problems)。
+    rows = [(序号, 行 HTML)]；problems = 结构问题（数据行位置 / 缺序号）。
+    只认"<table> → 含「安装命令」的表头行（<th>）→ <tbody> 数据行（<tr><td>序号</td>…）"的标准结构：
+    表头之前出现的数据行会被记入 problems（防止把新行插到表头之前这种"行数对得上但表已破"的情况漏过）。"""
     problems = []
     # 允许标题带层级序号（如 "### 2.1 第三方官方…"），匹配时忽略序号前缀
     parts = heading.split(" ", 1)
@@ -4148,28 +4148,34 @@ def _parse_readme_table(text, heading):
     rest = text[m.end():]
     nxt = re.search(r"^#{2,3} ", rest, re.M)
     block = rest[:nxt.start()] if nxt else rest
-    lines = block.splitlines()
 
-    hdr_i = next((i for i, l in enumerate(lines) if l.startswith("|") and "安装命令" in l), None)
-    if hdr_i is None:
-        return [], [f"「{heading}」下未找到表头（含「安装命令」的 | 行）"]
-    sep_i = next((i for i in range(hdr_i + 1, len(lines))
-                  if re.match(r"^\|[\s\-|:]+\|?\s*$", lines[i])), None)
-    if sep_i is None:
-        return [], [f"「{heading}」表头后未找到分隔行（|---|）"]
+    tm = re.search(r"<table\b[^>]*>([\s\S]*?)</table>", block, re.I)
+    if not tm:
+        return [], [f"「{heading}」下未找到 <table> 表格"]
+    table = tm.group(1)
 
     rows = []
-    for i, l in enumerate(lines):
-        if not l.startswith("|") or i in (hdr_i, sep_i):
+    header_ok = False
+    for rm in re.finditer(r"<tr\b[^>]*>[\s\S]*?</tr>", table, re.I):
+        raw = rm.group(0).strip()
+        if re.search(r"<th\b", raw, re.I):
+            if "安装命令" in re.sub(r"<[^>]+>", "", raw):
+                header_ok = True
             continue
-        if i < sep_i:
-            problems.append(f"「{heading}」表头之前/之中出现表格行（应表头→分隔行→数据行）: {l[:60]}")
+        tds = re.findall(r"<td\b[^>]*>([\s\S]*?)</td>", raw, re.I)
+        if not tds:
+            problems.append(f"「{heading}」数据行缺少单元格: {raw[:60]}")
             continue
-        mm = re.match(r"^\|\s*(\d+)\s*\|(.*)$", l)
-        if not mm:
-            problems.append(f"「{heading}」数据行缺少序号: {l[:60]}")
+        first_txt = re.sub(r"<[^>]+>", "", tds[0]).strip()
+        if not header_ok:
+            problems.append(f"「{heading}」表头之前/之中出现表格行（应 <thead> 表头→<tbody> 数据行）: {raw[:60]}")
             continue
-        rows.append((int(mm.group(1)), l))
+        if not re.fullmatch(r"\d+", first_txt):
+            problems.append(f"「{heading}」数据行缺少序号: {raw[:60]}")
+            continue
+        rows.append((int(first_txt), raw))
+    if not header_ok:
+        problems.append(f"「{heading}」下未找到表头（含「安装命令」的 <th> 行）")
     idxs = [i for i, _ in rows]
     if idxs != list(range(1, len(rows) + 1)):
         problems.append(f"「{heading}」序号不连续/有重复：{idxs[:12]}{' …' if len(idxs) > 12 else ''}"
@@ -4214,7 +4220,7 @@ def check_consistency():
         for p in struct:
             print(f"      {p}")
     else:
-        print("  表格结构（数据行紧随分隔行 + 序号 1..N）✓")
+        print("  表格结构（<thead> 表头 + <tbody> 数据行 + 序号 1..N）✓")
 
     miss = sorted(set(bucket) - readme_names)
     extra = sorted(readme_names - set(bucket))
@@ -4292,9 +4298,9 @@ def sync_readme_after_update(updated_files):
         if re.match(r"^### (?:\d+(?:\.\d+)*\s+)?本地维护", line):
             in_third = False
             continue
-        if not re.match(r"^\|\s*\d+\s*\|", line):
+        if not re.match(r"^<tr>\s*<td\b", line):
             continue
-        m = re.search(r"`scoop install ([a-z0-9._-]+)(?:@[^`\s]+)?`", line)
+        m = re.search(r"<code>\s*scoop install ([a-z0-9._-]+)(?:@[^<\s]+)?\s*</code>", line)
         if not m:
             continue
         app = m.group(1)
@@ -4302,31 +4308,31 @@ def sync_readme_after_update(updated_files):
         mp = BUCKET_DIR / mf
         if not mp.exists():
             continue
-        cells = [c.strip() for c in line.split("|")]
-        while len(cells) < 8:
-            cells.append("")
+        cells = re.findall(r"<td\b[^>]*>(.*?)</td>", line)
+        if len(cells) != 7:
+            continue
         edits = []
         if in_third:
             try:
                 ver = str(json.loads(mp.read_text(encoding="utf-8-sig")).get("version") or "")
             except Exception:
                 ver = ""
-            if ver and cells[5] != ver:
-                edits.append((5, ver))
+            if ver and cells[4].strip() != ver:
+                edits.append((4, ver))
         created = _readme_git_date(mf, True) or today
         updated = today if (mf in names or app in names) else (_readme_git_date(mf, False) or today)
-        if cells[6] != created:
-            edits.append((6, created))
-        if cells[7] != updated:
-            edits.append((7, updated))
+        if cells[5].strip() != created:
+            edits.append((5, created))
+        if cells[6].strip() != updated:
+            edits.append((6, updated))
         if edits:
             tag = "第三方" if in_third else "本地"
             print(f"  [README] {tag} {app}: " + ", ".join(
-                f"{'版本' if idx == 5 else '创建' if idx == 6 else '更新'}→{v}" for idx, v in edits))
+                f"{'版本' if idx == 4 else '创建' if idx == 5 else '更新'}→{v}" for idx, v in edits))
             changed += 1
             for idx, v in edits:
-                cells[idx] = v
-            new_lines[i] = "| " + " | ".join(cells[1:8]) + " |"
+                cells[idx] = v.strip()
+            new_lines[i] = "<tr>" + "".join(f"<td>{c}</td>" for c in cells) + "</tr>"
     if changed:
         readme.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
         print(f"  [README] 版本/日期列已同步 {changed} 行")
