@@ -120,40 +120,40 @@ jobs:
               if re.match(r'^### (?:\d+(?:\.\d+)*\s+)?本地维护', line):
                   in_third = False
                   continue
-              if not re.match(r'^<tr>\s*<td\b', line):
+              if not re.match(r'^\|\s*\d+\s*\|', line):
                   continue
-              m = re.search(r'<code>\s*scoop install ([a-z0-9._-]+)(?:@[^<\s]+)?\s*</code>', line)
+              m = re.search(r'`scoop install ([a-z0-9._-]+)(?:@[^`\s]+)?`', line)
               if not m:
                   continue
               app = m.group(1)
               mp = BUCKET / f'{app}.json'
               if not mp.exists():
                   continue
-              cells = re.findall(r'<td\b[^>]*>(.*?)</td>', line)
-              if len(cells) != 7:
-                  continue
+              cells = [c.strip() for c in line.split('|')]
+              while len(cells) < 8:
+                  cells.append('')
               edits = []
               if in_third:
                   try:
                       ver = str(json.loads(mp.read_text(encoding='utf-8')).get('version') or '')
                   except Exception:
                       ver = ''
-                  if ver and cells[4].strip() != ver:
-                      edits.append((4, ver))
+                  if ver and cells[5] != ver:
+                      edits.append((5, ver))
               created = git_date(app, True) or date.today().isoformat()
               updated = git_date(app, False) or date.today().isoformat()
-              if cells[5].strip() != created:
-                  edits.append((5, created))
-              if cells[6].strip() != updated:
-                  edits.append((6, updated))
+              if cells[6] != created:
+                  edits.append((6, created))
+              if cells[7] != updated:
+                  edits.append((7, updated))
               if edits:
                   tag = '第三方' if in_third else '本地'
                   print(f'[同步] {tag} {app}: ' + ', '.join(
-                      f"{'版本' if idx == 4 else '创建' if idx == 5 else '更新'}→{v}" for idx, v in edits))
+                      f"{'版本' if idx == 5 else '创建' if idx == 6 else '更新'}→{v}" for idx, v in edits))
                   changed += 1
                   for idx, v in edits:
-                      cells[idx] = v.strip()
-                  new_lines[i] = '<tr>' + ''.join(f'<td>{c}</td>' for c in cells) + '</tr>'
+                      cells[idx] = v
+                  new_lines[i] = '| ' + ' | '.join(cells[1:8]) + ' |'
           if changed:
               README.write_text('\n'.join(new_lines) + '\n', encoding='utf-8')
           print(f'共 {changed} 行更新')

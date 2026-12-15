@@ -98,228 +98,212 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 
 ### 2.1 第三方官方（引用原项目 Release）
 
-
-<table width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; table-layout:fixed; border-collapse:collapse; word-break:break-word; overflow-wrap:anywhere;">
-<colgroup><col width="4%"><col width="30%"><col width="14%"><col width="16%"><col width="11%"><col width="12.5%"><col width="12.5%"></colgroup>
-<thead>
-<tr><th>#</th><th>软件</th><th>安装命令</th><th>类型</th><th>版本</th><th>创建</th><th>更新</th></tr>
-</thead>
-<tbody>
-<tr><td>1</td><td><a href="https://github.com/NORMAL-EX/LetRecovery">LetRecovery</a> — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery）</td><td><code>scoop install letrecovery</code></td><td>7z 便携官方 release（主程序 LetRecovery.exe，仅 x64）</td><td>2026.11.14</td><td>2026-12-15</td><td>2026-12-15</td></tr>
-<tr><td>2</td><td><a href="https://github.com/zsh-cn/ghx">ghx</a> — GitHub 加速器（MIT）</td><td><code>scoop install ghx</code></td><td>zip 官方 release（extract_dir ghx，bin ghx.exe）</td><td>2.1.1</td><td>2026-12-15</td><td>2026-12-15</td></tr>
-<tr><td>3</td><td><a href="https://github.com/Lemxy/WinRust">WinRust</a> — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器）</td><td><code>scoop install winrust</code></td><td>单 exe 官方 release（交互式安装器，仅 x64）</td><td>0.8.3</td><td>2026-12-14</td><td>2026-12-15</td></tr>
-<tr><td>4</td><td><a href="https://github.com/qianyiai/KuroCat">KuroCat</a> — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android）</td><td><code>scoop install kurocat</code></td><td>单 exe 官方 release（NSIS 解包，仅 x64）</td><td>5.2.5</td><td>2026-12-13</td><td>2026-12-15</td></tr>
-<tr><td>5</td><td><a href="https://github.com/w3c0929/nowsub">NowSub fork（腾讯云识别）</a> — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态）</td><td><code>scoop install nowsubb</code></td><td>portable zip fork release（固定名 NowSubB-portable.exe 保持便携判定，persist nowsub-data，与 nowsub 配置共存，仅 x64）</td><td>0.2.33</td><td>2026-12-10</td><td>2026-12-10</td></tr>
-<tr><td>6</td><td><a href="https://github.com/itorr/nowsub">NowSub</a> — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0）</td><td><code>scoop install nowsub</code></td><td>portable zip 官方 release（固定名 NowSub-portable.exe 保持便携判定，persist nowsub-data，仅 x64）</td><td>0.2.29</td><td>2026-12-05</td><td>2026-12-10</td></tr>
-<tr><td>7</td><td><a href="https://github.com/lengsukq/OpalDesk">OpalDesk</a> — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT）</td><td><code>scoop install opaldesk</code></td><td>单 exe 官方 release（NSIS 解包，仅 x64）</td><td>1.0.41</td><td>2026-12-05</td><td>2026-12-15</td></tr>
-<tr><td>8</td><td><a href="https://github.com/KHWLGH/Raptim">Raptim</a> — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0）</td><td><code>scoop install raptim</code></td><td>portable zip 官方 release（仅 x64，bin raptim.exe）</td><td>0.2.2</td><td>2026-12-03</td><td>2026-12-14</td></tr>
-<tr><td>9</td><td><a href="https://github.com/NanmiCoder/VibeBar">VibeBar</a> — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT）</td><td><code>scoop install vibebar</code></td><td>多架构 exe 官方 release（NSIS 解包，x64 / arm64）</td><td>0.1.17</td><td>2026-12-02</td><td>2026-12-15</td></tr>
-<tr><td>10</td><td><a href="https://github.com/HaujetZhao/IME-Indicator">IME Indicator</a> — Windows 输入法中英状态指示器（光标/鼠标处彩色小球实时提示中英状态，进入输入框自动切换；Rust 单文件 exe）</td><td><code>scoop install imeindicator</code></td><td>单 exe 官方 release（仅 x64）</td><td>1.1.6</td><td>2026-12-02</td><td>2026-12-14</td></tr>
-<tr><td>11</td><td><a href="https://github.com/komi-store/komi-store">Komi Store</a> — 面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store，Apache-2.0）</td><td><code>scoop install komistore</code></td><td>portable zip 官方 release（仅 x64）</td><td>1.9.4</td><td>2026-12-02</td><td>2026-12-02</td></tr>
-<tr><td>12</td><td><a href="https://github.com/xiaodingfeng/ncdu-win-qt">NcduWin</a> — Windows 磁盘使用分析工具（Rust + Tauri 2：NTFS MFT 高速扫描、树图视图、垃圾/大文件/重复文件清理，MIT）</td><td><code>scoop install ncduwin</code></td><td>portable zip 官方 release（仅 x64）</td><td>3.0.1</td><td>2026-11-30</td><td>2026-12-10</td></tr>
-<tr><td>13</td><td><a href="https://github.com/kayson-39/yisheng-releases">译声实时翻译 (Yisheng)</a> — 免费开源的 Windows 多语种实时语音识别与字幕翻译工具（系统声音采集、本地离线识别，无需 API 密钥）</td><td><code>scoop install yisheng</code></td><td>Inno 安装包解包（内置离线模型，仅 x64）</td><td>0.11.0</td><td>2026-11-29</td><td>2026-11-29</td></tr>
-<tr><td>14</td><td><a href="https://github.com/zJay26/zClip">zClip</a> — 本地优先、离线、无订阅的 Windows 视频剪辑器（MIT）</td><td><code>scoop install zclip</code></td><td>NSIS 安装包解包（仅 x64）</td><td>2.10.2</td><td>2026-11-29</td><td>2026-12-03</td></tr>
-<tr><td>15</td><td><a href="https://github.com/ELY-Open-Source/ElyOffice">Ely Office</a> — 离线优先的 Rust + GPUI 办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用）</td><td><code>scoop install elyoffice</code></td><td>NSIS 解包（七应用套件，vbs 启动器自带 ELY_LOK_DIR + ico 图标，仅 x64）</td><td>0.1.21</td><td>2026-11-29</td><td>2026-12-12</td></tr>
-<tr><td>16</td><td><a href="https://github.com/Koimsurai/Arke">Arke</a> — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感）</td><td><code>scoop install arke</code></td><td>单 exe 官方 release（仅 x64）</td><td>0.13.1</td><td>2026-11-25</td><td>2026-12-15</td></tr>
-<tr><td>17</td><td><a href="https://github.com/thtbee/nectarlink">Nectarlink</a> — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号）</td><td><code>scoop install nectarlink</code></td><td>官方 release NSIS 安装包（解包，nightly 通道）</td><td>0.1.7-nightly.11</td><td>2026-11-23</td><td>2026-12-13</td></tr>
-<tr><td>18</td><td><a href="https://github.com/anefzaoui/misterdownloadmanager">MisterDownloadManager</a> — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口）</td><td><code>scoop install mdm</code></td><td>官方 release 便携 zip</td><td>0.6.0</td><td>2026-11-22</td><td>2026-12-15</td></tr>
-<tr><td>19</td><td><a href="https://github.com/kunkundi/crossdesk">CrossDesk</a> — 轻量级跨平台远程桌面（支持 Web 客户端访问）</td><td><code>scoop install crossdesk</code></td><td>官方 release 便携 zip（仅 x64）</td><td>1.7.12-20261215</td><td>2026-11-22</td><td>2026-12-15</td></tr>
-<tr><td>20</td><td><a href="https://winc.si">Winc</a> — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB）</td><td><code>scoop install winc</code></td><td>官方 release 便携 zip（仅 x64）</td><td>0.3.601</td><td>2026-11-22</td><td>2026-12-15</td></tr>
-<tr><td>21</td><td><a href="https://github.com/w3c0929/MyKeymap">MyKeymap</a> — 键盘映射效率工具（AutoHotkey）</td><td><code>scoop install mykeymap</code></td><td>官方 release 便携 zip（自建构建仓库 w3c0929/MyKeymap）</td><td>2.0-beta36</td><td>2026-10-10</td><td>2026-11-30</td></tr>
-<tr><td>22</td><td><a href="https://github.com/s1dashu/quiet-md">Quiet.md</a> — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先</td><td><code>scoop install quietmd</code></td><td>官方 release Inno 安装包（解包为便携）</td><td>0.2.12</td><td>2026-11-21</td><td>2026-12-14</td></tr>
-<tr><td>23</td><td><a href="https://github.com/wynter-yaxley/atrium-desktop">Atrium Desktop</a> — Windows 11 原生玻璃质感桌面：浮动任务栏与桌面小组件，实时折射效果</td><td><code>scoop install atrium</code></td><td>官方 release 便携 zip（仅 x64）</td><td>3.3.0</td><td>2026-11-20</td><td>2026-12-12</td></tr>
-<tr><td>24</td><td><a href="https://github.com/LingCore/MoJian3D-Downloads">MoJian3D</a> — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型</td><td><code>scoop install mojian3d</code></td><td>官方 release 便携 zip（仅 x64）</td><td>0.1.6</td><td>2026-11-20</td><td>2026-11-20</td></tr>
-<tr><td>25</td><td><a href="https://github.com/huanfeng/WindInput">清风输入法 (WindInput)</a> — 轻量、快速、可定制的开源中文输入法，专为五笔和码表方案设计，支持全拼/双拼</td><td><code>scoop install windinput</code></td><td>官方 release 便携 zip（TSF 需 wind_portable -start 注册）</td><td>0.136.0</td><td>2026-11-17</td><td>2026-12-04</td></tr>
-<tr><td>26</td><td><a href="https://github.com/Ray-lea/Argus">Argus</a> — 现代 Windows 任务管理器（Rust + GPUI）</td><td><code>scoop install argus</code></td><td>单 exe 官方 release（仅 x64）</td><td>0.8.0</td><td>2026-11-12</td><td>2026-12-08</td></tr>
-<tr><td>27</td><td><a href="https://github.com/mg-chao/snow-shot">Snow Shot</a> — 截图、标注、钉图、离线 OCR 与录屏工具</td><td><code>scoop install snowshot</code></td><td>多架构便携 zip 官方 release（x64 / arm64）</td><td>1.8.7</td><td>2026-11-11</td><td>2026-12-15</td></tr>
-<tr><td>28</td><td><a href="https://github.com/w3c0929/AltSnap">AltSnap</a> — 按住 Alt 拖动窗口（AltDrag 的维护延续版）</td><td><code>scoop install altsnap</code></td><td>便携 zip 官方 release（仅 x64）</td><td>1.68</td><td>2026-11-10</td><td>2026-11-10</td></tr>
-<tr><td>29</td><td><a href="https://github.com/ELY-Open-Source/ELYTerminal">ELYTerminal</a> — 基于 GPUI 与 Ely 组件的终端</td><td><code>scoop install elyterminal</code></td><td>多架构便携 zip 官方 release（x64 / arm64）</td><td>0.2.9</td><td>2026-11-09</td><td>2026-12-09</td></tr>
-<tr><td>30</td><td><a href="https://github.com/Kami958/WhoShitsonMyC">WhoShitsonMyC</a> — 磁盘空间变化对比轻量小工具</td><td><code>scoop install whoshitsonmyc</code></td><td>单 exe 官方 release</td><td>1.2.5</td><td>2026-11-09</td><td>2026-12-13</td></tr>
-<tr><td>31</td><td><a href="https://github.com/201853910/VMwareWorkstation">VMware Workstation</a> — 官网 VMware Workstation 安装包镜像（Windows x64，手动安装）</td><td><code>scoop install vmware</code></td><td>单 exe 官方 release（手动安装，仅 x64）</td><td>26H1</td><td>2026-11-09</td><td>2026-11-09</td></tr>
-<tr><td>32</td><td><a href="https://github.com/w3c0929/live-screen-studio">LiveZoom</a> — 直播用的屏幕平滑放大工具（Windows 版）：中键放大、平滑跟随</td><td><code>scoop install livezoom</code></td><td>portable zip 官方 release（仅 x64）</td><td>0.9.4</td><td>2026-11-08</td><td>2026-11-16</td></tr>
-<tr><td>33</td><td><a href="https://github.com/NanmiCoder/TodoCue">TodoCue</a> — 本地优先的任务管理客户端：原生 UI + CLI + MCP，供 AI Agent 使用</td><td><code>scoop install todocue</code></td><td>多架构 NSIS 解包（x64 / arm64）</td><td>0.10.3</td><td>2026-11-07</td><td>2026-11-13</td></tr>
-<tr><td>34</td><td><a href="https://github.com/w3c0929/WinShun">Win顺 (WinShun)</a> — 文件、文件夹与内容即时搜索</td><td><code>scoop install winshun</code></td><td>portable zip 官方 release（仅 x64）</td><td>0.95.1</td><td>2026-11-07</td><td>2026-12-15</td></tr>
-<tr><td>35</td><td><a href="https://github.com/OpenSelena/libreget">LibreGet</a>（原 OmniGet） — 开源下载管理器：课程（Udemy/Hotmart）、YouTube、音乐及 1800+ 站点（Tauri 2 + Rust + Svelte）</td><td><code>scoop install omniget</code></td><td>单 exe 官方 release（仅 x64）</td><td>1.0.1</td><td>2026-11-07</td><td>2026-12-15</td></tr>
-<tr><td>36</td><td><a href="https://www.foxmail.com/">Foxmail</a> — 邮件客户端（myscoop 覆盖 extras 滞后清单）</td><td><code>scoop install foxmail</code></td><td>单 exe 官方直链（7z 解包）</td><td>7.2.25.600</td><td>2026-11-07</td><td>2026-12-02</td></tr>
-<tr><td>37</td><td><a href="https://github.com/Verlintas/NOIR">NOIR</a> — 手机隐私审计：用 adb 扫出 Android 应用的权限、上报端点与数据流向，并给出可回滚的处置</td><td><code>scoop install noir</code></td><td>portable zip 官方 release</td><td>0.8.0</td><td>2026-11-05</td><td>2026-12-13</td></tr>
-<tr><td>38</td><td><a href="https://github.com/LibreDWG/libredwg">LibreDWG</a> — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具</td><td><code>scoop install libredwg</code></td><td>多架构 zip 官方 release（CLI 工具）</td><td>0.15</td><td>2026-11-05</td><td>2026-11-29</td></tr>
-<tr><td>39</td><td><a href="https://github.com/oinkvm/oink">Oink</a> — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频</td><td><code>scoop install oink</code></td><td>MSI 官方 release（手动安装）</td><td>0.3.2</td><td>2026-11-05</td><td>2026-11-05</td></tr>
-<tr><td>40</td><td><a href="https://github.com/Nu0vo1212/Rust-Frp">Rust-Frp</a> — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp）</td><td><code>scoop install rustfrp</code></td><td>zip 官方 release（shim: rustfrpc/rustfrps；持久化 frpc.toml/frps.toml）</td><td>0.7.11</td><td>2026-11-04</td><td>2026-12-03</td></tr>
-<tr><td>41</td><td><a href="https://github.com/yetone/magpie">Magpie</a> — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换）</td><td><code>scoop install magpie</code></td><td>多架构 portable exe 官方 release</td><td>0.1.6574</td><td>2026-11-03</td><td>2026-12-16</td></tr>
-<tr><td>42</td><td><a href="https://github.com/KlaraGraff/XL_Translator">XL Translator</a> — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库）</td><td><code>scoop install xltranslator</code></td><td>单 exe 官方 release（NSIS 解包）</td><td>11.3.0</td><td>2026-10-31</td><td>2026-12-14</td></tr>
-<tr><td>43</td><td><a href="https://github.com/tonyantony300/dashbeam">DashBeam</a> — 近距离与跨网络文件分享工具</td><td><code>scoop install dashbeam</code></td><td>多架构 portable zip 官方 release</td><td>0.7.3</td><td>2026-10-31</td><td>2026-12-03</td></tr>
-<tr><td>44</td><td><a href="https://github.com/Inginnng/EditHere">EditHere</a> — 截图/标注并直接让 AI 调整布局的桌面工具</td><td><code>scoop install edithere</code></td><td>zip 官方 release（仅 x64）</td><td>0.14.22</td><td>2026-10-30</td><td>2026-12-15</td></tr>
-<tr><td>45</td><td><a href="https://github.com/cscnk52/wechat-windows-versions">微信 WeChat</a> — 腾讯社交聊天应用（版本镜像：cscnk52/wechat-windows-versions）</td><td><code>scoop install wechat</code></td><td>单 exe 官方 release（7z 解包）</td><td>4.2.1.53</td><td>2026-10-10</td><td>2026-12-14</td></tr>
-<tr><td>46</td><td><a href="https://github.com/MoFeng2223/BrimDeck">BrimDeck</a> — Windows 11 灵动岛（AI 编程额度/用量、音乐控制等）</td><td><code>scoop install brimdeck</code></td><td>多架构官方 release（x64 便携 zip / Setup）</td><td>1.4.2</td><td>2026-10-29</td><td>2026-12-15</td></tr>
-<tr><td>47</td><td><a href="https://www.jrsoftware.org/isinfo.php">Inno Setup</a> — Windows 安装程序制作工具（installer 静默安装，覆盖 extras 解包）</td><td><code>scoop install inno-setup</code></td><td>单 exe 官方 release（installer 静默安装）</td><td>7.1.1</td><td>2026-10-29</td><td>2026-10-31</td></tr>
-<tr><td>48</td><td><a href="https://github.com/huanyuejue/MiHome-Windows">MiHome-Windows</a> — 米家设备 Windows 桌面控制端（扫码登录，本地查看/控制设备）</td><td><code>scoop install mihome</code></td><td>portable zip 官方 release</td><td>0.5.0</td><td>2026-10-28</td><td>2026-11-02</td></tr>
-<tr><td>49</td><td><a href="https://github.com/wang01116/MiniDock">MiniDock</a> — 极简 Windows dock 栏工具</td><td><code>scoop install minidock</code></td><td>zip 官方 release（portable.zip，安装时重命名为固定 bin）</td><td>2.9.7</td><td>2026-10-28</td><td>2026-12-12</td></tr>
-<tr><td>50</td><td><a href="https://github.com/borenchan/sdkmate">sdkm</a> — 全栈开发者的跨平台 SDK 版本管理器：Java / Node.js / Python / Maven / Go 等 40+ 工具一键安装与切换（Rust 编写，约 4MB 单文件）</td><td><code>scoop install sdkm</code></td><td>zip 官方 release（自动执行 init，0.6.5 已修复 PATH 类型 bug）</td><td>0.6.7</td><td>2026-10-24</td><td>2026-12-14</td></tr>
-<tr><td>51</td><td><a href="https://uuyc.163.com/">网易UU远程</a> — 超低延迟的远程控制工具（Windows / macOS / iOS / Android / TV）</td><td><code>scoop install uuyc</code></td><td>NSIS 安装器安装（服务/驱动注册）</td><td>4.51.0</td><td>2026-10-10</td><td>2026-12-12</td></tr>
-<tr><td>52</td><td><a href="https://github.com/duyuanfu/evan-ocr">evanOCR</a> — C++ 写了一款比 Snipaste/PixPin 更爽的免费截贴图 OCR 神器</td><td><code>scoop install evanocr</code></td><td>portable zip 官方 release</td><td>1.2.1</td><td>2026-10-18</td><td>2026-11-26</td></tr>
-<tr><td>53</td><td><a href="https://github.com/Qinjingxue/Sunpack">Sunpack</a> — Windows 全自动压缩包处理工具：后台监控文件夹、自动识别并解压、递归处理与崩溃恢复</td><td><code>scoop install sunpack</code></td><td>多架构 exe 官方 release（Inno Setup 解包）</td><td>1.5.5</td><td>2026-10-15</td><td>2026-12-15</td></tr>
-<tr><td>54</td><td><a href="https://github.com/mnigc/SVCode">SVCode</a> — 轻量的「编辑优先」文本与代码编辑器（内置预览，Windows 优先）</td><td><code>scoop install svcode</code></td><td>单 exe 官方 release（Tauri 解包）</td><td>0.3.2</td><td>2026-10-14</td><td>2026-10-14</td></tr>
-<tr><td>55</td><td><a href="https://github.com/w3c0929/zhiyi_ime">知语输入法</a> — 知意输入法的自研进阶版（语音输入 / 划词翻译等，与知意输入法可共存）：自管理式安装器 script 形态装到 persist + 注册 IME</td><td><code>scoop install zhiyuime</code></td><td>单 exe 官方 release（installer 注册）</td><td>1.7.80</td><td>2026-10-14</td><td>2026-12-11</td></tr>
-<tr><td>56</td><td><a href="https://github.com/Star-Pie/StarPie">StarPie</a> — 现代化 Windows 鼠标轮盘手势系统：按住键呼出轮盘、自定义手势动作与快捷键（Lightweight 便携版 zip）</td><td><code>scoop install starpie</code></td><td>zip 官方 release</td><td>2.0.1</td><td>2026-10-13</td><td>2026-12-13</td></tr>
-<tr><td>57</td><td><a href="https://github.com/mtkennerly/ludusavi">Ludusavi</a> — PC 游戏存档备份与恢复工具：自动扫描识别游戏、批量备份/还原存档、支持 6000+ 游戏清单与多存档槽位</td><td><code>scoop install ludusavi</code></td><td>多架构 zip 官方 release</td><td>0.31.0</td><td>2026-10-13</td><td>2026-10-13</td></tr>
-<tr><td>58</td><td><a href="https://github.com/w3c0929/Filee">Filee</a> — 免费开源文件转换器：拖拽即转 180+ 格式（图片 / PDF / Word / Excel / PPT / HWP / 视频 / 音频 / 电子书 / 压缩包），全程离线、无需上传</td><td><code>scoop install filee</code></td><td>portable zip 官方 release</td><td>2.5.9</td><td>2026-10-12</td><td>2026-11-17</td></tr>
-<tr><td>59</td><td><a href="https://github.com/dd1000001000/zhiyi_ime">知意输入法</a> — 按上文推荐候选的拼音输入法（自管理式安装器：script 形态装到 persist + 注册 IME，自动跳过 bin）</td><td><code>scoop install zhiyiime</code></td><td>单 exe 官方 release（installer 注册）</td><td>1.8.2</td><td>2026-10-12</td><td>2026-12-13</td></tr>
-<tr><td>60</td><td><a href="https://github.com/w3c0929/SwitchHosts">SwitchHosts</a> — Hosts 文件快速切换管理工具（自建构建仓库）</td><td><code>scoop install switchhosts</code></td><td>zip 官方 release（自建构建）</td><td>5.1.12</td><td>2026-10-10</td><td>2026-12-03</td></tr>
-<tr><td>61</td><td><a href="https://github.com/DM74164/TaskbarPopup">TaskbarPopup</a> — Windows 11 任务栏增强：最大化时隐藏任务栏让窗口铺满屏幕；长按 Win 弹出液态玻璃风格迷你任务栏（窗口缩略图 / 音量亮度 / 打字筛选）</td><td><code>scoop install taskbarpopup</code></td><td>多架构 zip 官方 release（x64 / arm64）</td><td>1.2.3</td><td>2026-10-12</td><td>2026-12-05</td></tr>
-<tr><td>62</td><td><a href="https://github.com/tashfeenahmed/freellmapi">FreeLLM API</a> — 免费 LLM API 聚合网关：34 家免费提供商、635 个免费模型端点统一为一个 /v1 接口（智能路由 / 自动故障转移 / 密钥加密）</td><td><code>scoop install freellmapi</code></td><td>zip 官方 release</td><td>0.16.72</td><td>2026-10-11</td><td>2026-12-12</td></tr>
-<tr><td>63</td><td><a href="https://github.com/farion1231/cc-switch">CC Switch</a> — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One）</td><td><code>scoop install cc-switch</code></td><td>多架构 portable zip 官方 release</td><td>4.0.56</td><td>2026-10-10</td><td>2026-12-16</td></tr>
-<tr><td>64</td><td><a href="https://github.com/Yuelioi/bdl">BDL</a> — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等）</td><td><code>scoop install bdl</code></td><td>单 exe 官方 release（NSIS 解包）</td><td>1.2.0</td><td>2026-10-10</td><td>2026-12-13</td></tr>
-<tr><td>65</td><td><a href="https://github.com/Yuelioi/keycrash">KeyCrash</a> — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector）</td><td><code>scoop install keycrash</code></td><td>zip 官方 release</td><td>0.3.1</td><td>2026-10-10</td><td>2026-11-01</td></tr>
-<tr><td>66</td><td><a href="https://github.com/w3c0929/sumail-releases">SuMail</a> — SuMail 桌面版（Windows 桌面版安装包与发布资产；源码仓库为私有）</td><td><code>scoop install sumail</code></td><td>zip 官方 release</td><td>0.0.1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>67</td><td><a href="https://github.com/YGTQ3/disk-butler">DiskButler</a> — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React）</td><td><code>scoop install diskbutler</code></td><td>多架构 exe 官方 release（Tauri 解包）</td><td>0.8.0</td><td>2026-10-10</td><td>2026-11-26</td></tr>
-<tr><td>68</td><td><a href="https://github.com/chawyehsu/moonup">moonup</a> — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease）</td><td><code>scoop install moonup</code></td><td>zip 官方 release</td><td>0.7.0</td><td>2026-10-10</td><td>2026-12-03</td></tr>
-<tr><td>69</td><td><a href="https://github.com/LingyunStudio/RustMusic">RustMusic</a> — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器</td><td><code>scoop install rustmusic</code></td><td>Inno Setup 官方 release（解包）</td><td>0.9.3</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>70</td><td><a href="https://github.com/Predidit/Kazumi">Kazumi</a> — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率）</td><td><code>scoop install kazumi</code></td><td>zip 官方 release</td><td>2.5.0</td><td>2026-10-10</td><td>2026-12-13</td></tr>
-<tr><td>71</td><td><a href="https://github.com/visioncortex/vtracer">VTracer</a> — 位图转矢量图工具（Raster to Vector Graphics Converter）</td><td><code>scoop install vtracer</code></td><td>单 exe 官方 release（NSIS 解包）</td><td>1.0.0</td><td>2026-10-10</td><td>2026-12-11</td></tr>
-<tr><td>72</td><td><a href="https://github.com/oil-oil/oil-git">OilGit</a> — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS）</td><td><code>scoop install oilgit</code></td><td>单 exe 官方 release（Tauri 解包）</td><td>0.1.0-test.1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>73</td><td><a href="https://github.com/714248411/AnClicker">AnClicker</a> — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护</td><td><code>scoop install anclicker</code></td><td>zip 官方 release</td><td>1.9.4</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>74</td><td><a href="https://github.com/hopechen067/Xtranslate">Xtranslate</a> — 中英互译输入法：热键呼出、打字即译、回车粘贴、口语化</td><td><code>scoop install xtranslate</code></td><td>单 exe 官方 release（NSIS 解包）</td><td>0.1.6</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>75</td><td><a href="https://github.com/namazso/PawnIO.Setup">PawnIO</a> — Pawn 语言工具套件（官方安装器）</td><td><code>scoop install pawnio</code></td><td>单 exe 官方 release</td><td>2.2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>76</td><td><a href="https://github.com/EcoPasteHub/EcoPaste">EcoPaste</a> — 跨平台剪贴板管理工具</td><td><code>scoop install ecopaste</code></td><td>多架构 exe 官方 release（NSIS 解包）</td><td>1.1.1-nightly.20260813.1</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>77</td><td><a href="https://github.com/ayangweb/BongoCat">BongoCat</a> — 跨平台桌面宠物互动小工具（开源）</td><td><code>scoop install bongocat</code></td><td>单 exe 官方 release（NSIS 解包）</td><td>2.4.1</td><td>2026-10-10</td><td>2026-10-29</td></tr>
-<tr><td>78</td><td><a href="https://www.deepseek.com/en/harness/">DeepSeek Harness</a> — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携）</td><td><code>scoop install dsh</code></td><td>单 exe 官方 stable 直链（NSIS 解包）</td><td>0.3.0-rc.2</td><td>2026-10-10</td><td>2026-12-14</td></tr>
-<tr><td>79</td><td><a href="https://github.com/kvmem/kvmem-llama.cpp">KVMem / NInfer</a> — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天</td><td><code>scoop install kvninfer</code></td><td>zip 官方 release（双后端统一版，固定 0.19.1；poly2 为 PolyStrata 专用版）</td><td>0.19.1</td><td>2026-10-12</td><td>2026-12-04</td></tr>
-<tr><td>80</td><td><a href="https://github.com/AnInsomniacy/rayburst">Rayburst</a> — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携）</td><td><code>scoop install rayburst</code></td><td>多架构 exe 官方 release（NSIS 解包）</td><td>4.1.3</td><td>2026-10-10</td><td>2026-11-28</td></tr>
-<tr><td>81</td><td><a href="https://github.com/ZToolsCenter/ZTools">ZTools</a> — uTools 的开源实现，高性能可扩展的应用启动器与插件平台</td><td><code>scoop install ztools</code></td><td>zip 官方 release</td><td>3.3.0</td><td>2026-10-10</td><td>2026-12-01</td></tr>
-<tr><td>82</td><td><a href="https://github.com/ErgeAIA/updates-dist">AI-Vault (updist)</a> — 本地优先的 AI 创作工作台：Skill/Prompt/MCP/工作流统一管理并分发 46+ Agent</td><td><code>scoop install updist</code></td><td>exe 官方 release（Tauri 解包）</td><td>0.7.8</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>83</td><td><a href="https://github.com/PrismML-Eng/llama.cpp">llama.cpp Prism</a> — llama.cpp 分支（CUDA 主程序 + cudart 运行库配对合并，--more 收录）</td><td><code>scoop install prllama</code></td><td>多架构 zip 官方 release</td><td>prism-b12368-cefef7c</td><td>2026-10-10</td><td>2026-12-11</td></tr>
-<tr><td>84</td><td><a href="https://github.com/luolangaga/tubatools">图吧工具箱 CE</a> — 图吧工具箱 TubaWinUI3 便携版，45+ 内置工具</td><td><code>scoop install tubatools</code></td><td>zip 官方 release</td><td>1.9.3</td><td>2026-10-10</td><td>2026-12-03</td></tr>
-<tr><td>85</td><td><a href="https://github.com/finchtoys/finch-releases">Finch</a> — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络</td><td><code>scoop install finch</code></td><td>单 exe 官方 release</td><td>1.8.3</td><td>2026-10-10</td><td>2026-12-08</td></tr>
-<tr><td>86</td><td><a href="https://github.com/SAOG0721/Magpie">Magpiee (实验版)</a> — 游戏画面缩放/超分工具的非官方实验 fork（原 magpie 清单改名，与官方 Magpie 区分；shim: magpiee.exe）</td><td><code>scoop install magpiee</code></td><td>zip 官方直链</td><td>0.7.1-experimental</td><td>2026-11-03</td><td>2026-12-04</td></tr>
-<tr><td>87</td><td><a href="https://github.com/qingjian-team/qingjian">青简 Qingjian</a> — Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词</td><td><code>scoop install qingjian</code></td><td>exe 官方 release（installer 注册）</td><td>0.4.1</td><td>2026-10-10</td><td>2026-12-12</td></tr>
-<tr><td>88</td><td><a href="https://learn.microsoft.com/windows/apps/windows-app-sdk/">Windows App SDK 运行时</a> — Microsoft Windows App Runtime (WindowsAppSDK) 2.7 运行时官方直链（安装时自动静默安装）</td><td><code>scoop install winsdk</code></td><td>单 exe 官方直链（post_install 静默安装）</td><td>2.7.2</td><td>2026-10-10</td><td>2026-12-09</td></tr>
-<tr><td>89</td><td><a href="https://github.com/binaricat/Netcatty">Netcatty</a> — SSH 工作区、SFTP 与终端一体的跨平台客户端</td><td><code>scoop install netcatty</code></td><td>NSIS 解包便携（Netcatty.exe，data 持久化）</td><td>1.2.3</td><td>2026-10-10</td><td>2026-12-10</td></tr>
-<tr><td>90</td><td><a href="https://github.com/PLFJY/ContextMenuMgr">Context Menu Manager Plus</a> — Windows 右键菜单管理工具</td><td><code>scoop install cmm-plus</code></td><td>多架构 self-contained portable exe（固定名 ContextMenuManagerPlus.exe）</td><td>1.9.1</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>91</td><td><a href="https://github.com/Achilng/floral-notepaper">Floral Notepaper</a> — 花笺 Markdown 桌面便签</td><td><code>scoop install floral</code></td><td>多架构 exe 官方 release</td><td>1.2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>92</td><td><a href="https://github.com/CherryHQ/cherry-studio">Cherry Studio</a> — AI 智能助手，支持多种大模型</td><td><code>scoop install cherry</code></td><td>多架构 portable exe</td><td>2.2.8</td><td>2026-10-10</td><td>2026-12-10</td></tr>
-<tr><td>93</td><td><a href="https://github.com/kjtsune/embyToLocalPlayer">embyToLocalPlayer</a> — Emby/Jellyfin 调用外部播放器</td><td><code>scoop install etlp</code></td><td>多架构 zip 官方 release</td><td>2026.07.18</td><td>2026-10-10</td><td>2026-12-12</td></tr>
-<tr><td>94</td><td><a href="https://github.com/Tichau/FileConverter">File Converter</a> — 右键菜单文件转换压缩工具</td><td><code>scoop install fileconv</code></td><td>MSI 官方 release</td><td>2.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>95</td><td><a href="https://github.com/mistydew/tokenicode-deepseek-alpha">TOKENICODE DeepSeek Alpha</a> — DeepSeek/CC Switch TOKENICODE 分支</td><td><code>scoop install tokenicode</code></td><td>单 exe 官方 release</td><td>1.0.8</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>96</td><td><a href="https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI">MSST-GUI</a> — 音乐源分离推理工具</td><td><code>scoop install msst-gui</code></td><td>单 exe 中文版</td><td>1.4.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>97</td><td><a href="https://github.com/Lertaro/Lertaro">Lertaro</a> — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控）</td><td><code>scoop install lertaro</code></td><td>多架构 portable zip 官方 release</td><td>5.14.7</td><td>2026-10-10</td><td>2026-12-14</td></tr>
-<tr><td>98</td><td><a href="https://github.com/Anbeeld/beellama.cpp">BeeLlama</a> — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3）</td><td><code>scoop install beellama-cpp</code></td><td>portable zip 官方 release (CUDA 13.3)</td><td>0.5.1</td><td>2026-10-10</td><td>2026-12-04</td></tr>
-<tr><td>99</td><td><a href="https://github.com/baulk/baulk">baulk</a> — Minimal Package Manager for Windows</td><td><code>scoop install baulk</code></td><td>多架构 portable zip</td><td>6.1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>100</td><td><a href="https://github.com/mulaRahul/keyviz">Keyviz</a> — 键盘/鼠标操作实时可视化</td><td><code>scoop install keyviz</code></td><td>MSI 官方 release</td><td>2.1.1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>101</td><td><a href="https://github.com/bjfwan/windows-disk-tool">Windows磁盘迁移工具</a> — 智能扫描、批量迁移、符号链接</td><td><code>scoop install windisktool</code></td><td>单 exe 官方 release</td><td>2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>102</td><td><a href="https://github.com/emako/QuickLook.Plugin.CADImport">QuickLook CAD 插件</a> — 预览 CAD 文件格式</td><td><code>scoop install qlcad</code></td><td>qlplugin 官方 release</td><td>1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>103</td><td><a href="https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer">QuickLook Office 插件</a> — 预览 Word/Excel/PPT 文件</td><td><code>scoop install qloffice</code></td><td>qlplugin 官方 release</td><td>6</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>104</td><td><a href="https://github.com/Chendaqian/QuickLook.Plugin.GitFolderViewer">QuickLook Git 插件</a> — 预览 .git 文件夹信息</td><td><code>scoop install qlgit</code></td><td>qlplugin 官方 release</td><td>1.0.1</td><td>2026-10-10</td><td>2026-11-05</td></tr>
-<tr><td>105</td><td><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a> — AI图像生成扩散模型GUI，支持NVIDIA GPU</td><td><code>scoop install comfyui</code></td><td>portable 7z 官方 release</td><td>0.49.0</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>106</td><td><a href="https://github.com/gstory0404/Cinetry">Cinetry</a> — 多媒体播放器，支持多服务器聚合搜索</td><td><code>scoop install cinetry</code></td><td>zip 官方 release</td><td>0.8.6</td><td>2026-10-10</td><td>2026-12-02</td></tr>
-<tr><td>107</td><td><a href="https://github.com/xianyunleo/EServer">EServer</a> — Nginx/PHP/MySQL/Redis 集成环境</td><td><code>scoop install eserver</code></td><td>多架构 zip 官方 release</td><td>6.2.2</td><td>2026-10-10</td><td>2026-11-04</td></tr>
-<tr><td>108</td><td><a href="https://github.com/microsoft/terminal">Windows Terminal</a> — 微软新一代命令行终端</td><td><code>scoop install terminal</code></td><td>多架构 portable zip</td><td>1.25.3131.0</td><td>2026-10-10</td><td>2026-11-12</td></tr>
-<tr><td>109</td><td><a href="https://github.com/NanmiCoder/cc-haha">cc-haha / Claude Code Haha</a> — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。</td><td><code>scoop install cc-haha</code></td><td>多架构 portable exe</td><td>0.9.6</td><td>2026-10-10</td><td>2026-12-14</td></tr>
-<tr><td>110</td><td><a href="https://github.com/amcfy-music/amcfy-music">Amcfy Music</a> — 跨平台音乐播放器</td><td><code>scoop install amcfy-music</code></td><td>portable zip 官方 release</td><td>1.2.15</td><td>2026-12-02</td><td>2026-12-02</td></tr>
-<tr><td>111</td><td><a href="https://github.com/Diorser/LiteMonitor">LiteMonitor</a> — 桌面硬件性能监控</td><td><code>scoop install litemonitor</code></td><td>portable zip 官方 release</td><td>1.3.6</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>112</td><td><a href="https://pixpin.cn/">PixPin</a> — 截图标注工具（官方直链，Inno Setup）</td><td><code>scoop install pixpin</code></td><td>Inno Setup 官方直链</td><td>3.7.4.8</td><td>2026-10-10</td><td>2026-12-15</td></tr>
-<tr><td>113</td><td><a href="https://github.com/tanaer/WindowsClear">WindowsClear</a> — C 盘清理工具</td><td><code>scoop install windowsclear</code></td><td>单 exe 直链</td><td>0.1.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-</tbody>
-</table>
-
+| # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
+|--|------|---------|------|------|------|------|
+| 1 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携官方 release（主程序 LetRecovery.exe，仅 x64） | 2026.11.14 | 2026-12-15 | 2026-12-15 |
+| 2 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 官方 release（extract_dir ghx，bin ghx.exe） | 2.1.1 | 2026-12-15 | 2026-12-15 |
+| 3 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 官方 release（交互式安装器，仅 x64） | 0.8.3 | 2026-12-14 | 2026-12-15 |
+| 4 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | 单 exe 官方 release（NSIS 解包，仅 x64） | 5.2.5 | 2026-12-13 | 2026-12-15 |
+| 5 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | portable zip fork release（固定名 NowSubB-portable.exe 保持便携判定，persist nowsub-data，与 nowsub 配置共存，仅 x64） | 0.2.33 | 2026-12-10 | 2026-12-10 |
+| 6 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | portable zip 官方 release（固定名 NowSub-portable.exe 保持便携判定，persist nowsub-data，仅 x64） | 0.2.29 | 2026-12-05 | 2026-12-10 |
+| 7 | [OpalDesk](https://github.com/lengsukq/OpalDesk) — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT） | `scoop install opaldesk` | 单 exe 官方 release（NSIS 解包，仅 x64） | 1.0.41 | 2026-12-05 | 2026-12-15 |
+| 8 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | portable zip 官方 release（仅 x64，bin raptim.exe） | 0.2.2 | 2026-12-03 | 2026-12-14 |
+| 9 | [VibeBar](https://github.com/NanmiCoder/VibeBar) — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT） | `scoop install vibebar` | 多架构 exe 官方 release（NSIS 解包，x64 / arm64） | 0.1.17 | 2026-12-02 | 2026-12-15 |
+| 10 | [IME Indicator](https://github.com/HaujetZhao/IME-Indicator) — Windows 输入法中英状态指示器（光标/鼠标处彩色小球实时提示中英状态，进入输入框自动切换；Rust 单文件 exe） | `scoop install imeindicator` | 单 exe 官方 release（仅 x64） | 1.1.6 | 2026-12-02 | 2026-12-14 |
+| 11 | [Komi Store](https://github.com/komi-store/komi-store) — 面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store，Apache-2.0） | `scoop install komistore` | portable zip 官方 release（仅 x64） | 1.9.4 | 2026-12-02 | 2026-12-02 |
+| 12 | [NcduWin](https://github.com/xiaodingfeng/ncdu-win-qt) — Windows 磁盘使用分析工具（Rust + Tauri 2：NTFS MFT 高速扫描、树图视图、垃圾/大文件/重复文件清理，MIT） | `scoop install ncduwin` | portable zip 官方 release（仅 x64） | 3.0.1 | 2026-11-30 | 2026-12-10 |
+| 13 | [译声实时翻译 (Yisheng)](https://github.com/kayson-39/yisheng-releases) — 免费开源的 Windows 多语种实时语音识别与字幕翻译工具（系统声音采集、本地离线识别，无需 API 密钥） | `scoop install yisheng` | Inno 安装包解包（内置离线模型，仅 x64） | 0.11.0 | 2026-11-29 | 2026-11-29 |
+| 14 | [zClip](https://github.com/zJay26/zClip) — 本地优先、离线、无订阅的 Windows 视频剪辑器（MIT） | `scoop install zclip` | NSIS 安装包解包（仅 x64） | 2.10.2 | 2026-11-29 | 2026-12-03 |
+| 15 | [Ely Office](https://github.com/ELY-Open-Source/ElyOffice) — 离线优先的 Rust + GPUI 办公套件（Doc / Mail / Mark / PDF / Show / Table / Tree 七个应用） | `scoop install elyoffice` | NSIS 解包（七应用套件，vbs 启动器自带 ELY_LOK_DIR + ico 图标，仅 x64） | 0.1.21 | 2026-11-29 | 2026-12-12 |
+| 16 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe 官方 release（仅 x64） | 0.13.1 | 2026-11-25 | 2026-12-15 |
+| 17 | [Nectarlink](https://github.com/thtbee/nectarlink) — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号） | `scoop install nectarlink` | 官方 release NSIS 安装包（解包，nightly 通道） | 0.1.7-nightly.11 | 2026-11-23 | 2026-12-13 |
+| 18 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | 官方 release 便携 zip | 0.6.0 | 2026-11-22 | 2026-12-15 |
+| 19 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | 官方 release 便携 zip（仅 x64） | 1.7.12-20261215 | 2026-11-22 | 2026-12-15 |
+| 20 | [Winc](https://winc.si) — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB） | `scoop install winc` | 官方 release 便携 zip（仅 x64） | 0.3.601 | 2026-11-22 | 2026-12-15 |
+| 21 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | 官方 release 便携 zip（自建构建仓库 w3c0929/MyKeymap） | 2.0-beta36 | 2026-10-10 | 2026-11-30 |
+| 22 | [Quiet.md](https://github.com/s1dashu/quiet-md) — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先 | `scoop install quietmd` | 官方 release Inno 安装包（解包为便携） | 0.2.12 | 2026-11-21 | 2026-12-14 |
+| 23 | [Atrium Desktop](https://github.com/wynter-yaxley/atrium-desktop) — Windows 11 原生玻璃质感桌面：浮动任务栏与桌面小组件，实时折射效果 | `scoop install atrium` | 官方 release 便携 zip（仅 x64） | 3.3.0 | 2026-11-20 | 2026-12-12 |
+| 24 | [MoJian3D](https://github.com/LingCore/MoJian3D-Downloads) — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型 | `scoop install mojian3d` | 官方 release 便携 zip（仅 x64） | 0.1.6 | 2026-11-20 | 2026-11-20 |
+| 25 | [清风输入法 (WindInput)](https://github.com/huanfeng/WindInput) — 轻量、快速、可定制的开源中文输入法，专为五笔和码表方案设计，支持全拼/双拼 | `scoop install windinput` | 官方 release 便携 zip（TSF 需 wind_portable -start 注册） | 0.136.0 | 2026-11-17 | 2026-12-04 |
+| 26 | [Argus](https://github.com/Ray-lea/Argus) — 现代 Windows 任务管理器（Rust + GPUI） | `scoop install argus` | 单 exe 官方 release（仅 x64） | 0.8.0 | 2026-11-12 | 2026-12-08 |
+| 27 | [Snow Shot](https://github.com/mg-chao/snow-shot) — 截图、标注、钉图、离线 OCR 与录屏工具 | `scoop install snowshot` | 多架构便携 zip 官方 release（x64 / arm64） | 1.8.7 | 2026-11-11 | 2026-12-15 |
+| 28 | [AltSnap](https://github.com/w3c0929/AltSnap) — 按住 Alt 拖动窗口（AltDrag 的维护延续版） | `scoop install altsnap` | 便携 zip 官方 release（仅 x64） | 1.68 | 2026-11-10 | 2026-11-10 |
+| 29 | [ELYTerminal](https://github.com/ELY-Open-Source/ELYTerminal) — 基于 GPUI 与 Ely 组件的终端 | `scoop install elyterminal` | 多架构便携 zip 官方 release（x64 / arm64） | 0.2.9 | 2026-11-09 | 2026-12-09 |
+| 30 | [WhoShitsonMyC](https://github.com/Kami958/WhoShitsonMyC) — 磁盘空间变化对比轻量小工具 | `scoop install whoshitsonmyc` | 单 exe 官方 release | 1.2.5 | 2026-11-09 | 2026-12-13 |
+| 31 | [VMware Workstation](https://github.com/201853910/VMwareWorkstation) — 官网 VMware Workstation 安装包镜像（Windows x64，手动安装） | `scoop install vmware` | 单 exe 官方 release（手动安装，仅 x64） | 26H1 | 2026-11-09 | 2026-11-09 |
+| 32 | [LiveZoom](https://github.com/w3c0929/live-screen-studio) — 直播用的屏幕平滑放大工具（Windows 版）：中键放大、平滑跟随 | `scoop install livezoom` | portable zip 官方 release（仅 x64） | 0.9.4 | 2026-11-08 | 2026-11-16 |
+| 33 | [TodoCue](https://github.com/NanmiCoder/TodoCue) — 本地优先的任务管理客户端：原生 UI + CLI + MCP，供 AI Agent 使用 | `scoop install todocue` | 多架构 NSIS 解包（x64 / arm64） | 0.10.3 | 2026-11-07 | 2026-11-13 |
+| 34 | [Win顺 (WinShun)](https://github.com/w3c0929/WinShun) — 文件、文件夹与内容即时搜索 | `scoop install winshun` | portable zip 官方 release（仅 x64） | 0.95.1 | 2026-11-07 | 2026-12-15 |
+| 35 | [LibreGet](https://github.com/OpenSelena/libreget)（原 OmniGet） — 开源下载管理器：课程（Udemy/Hotmart）、YouTube、音乐及 1800+ 站点（Tauri 2 + Rust + Svelte） | `scoop install omniget` | 单 exe 官方 release（仅 x64） | 1.0.1 | 2026-11-07 | 2026-12-15 |
+| 36 | [Foxmail](https://www.foxmail.com/) — 邮件客户端（myscoop 覆盖 extras 滞后清单） | `scoop install foxmail` | 单 exe 官方直链（7z 解包） | 7.2.25.600 | 2026-11-07 | 2026-12-02 |
+| 37 | [NOIR](https://github.com/Verlintas/NOIR) — 手机隐私审计：用 adb 扫出 Android 应用的权限、上报端点与数据流向，并给出可回滚的处置 | `scoop install noir` | portable zip 官方 release | 0.8.0 | 2026-11-05 | 2026-12-13 |
+| 38 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 官方 release（CLI 工具） | 0.15 | 2026-11-05 | 2026-11-29 |
+| 39 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 官方 release（手动安装） | 0.3.2 | 2026-11-05 | 2026-11-05 |
+| 40 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 官方 release（shim: rustfrpc/rustfrps；持久化 frpc.toml/frps.toml） | 0.7.11 | 2026-11-04 | 2026-12-03 |
+| 41 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 portable exe 官方 release | 0.1.6574 | 2026-11-03 | 2026-12-16 |
+| 42 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | 单 exe 官方 release（NSIS 解包） | 11.3.0 | 2026-10-31 | 2026-12-14 |
+| 43 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 portable zip 官方 release | 0.7.3 | 2026-10-31 | 2026-12-03 |
+| 44 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 官方 release（仅 x64） | 0.14.22 | 2026-10-30 | 2026-12-15 |
+| 45 | [微信 WeChat](https://github.com/cscnk52/wechat-windows-versions) — 腾讯社交聊天应用（版本镜像：cscnk52/wechat-windows-versions） | `scoop install wechat` | 单 exe 官方 release（7z 解包） | 4.2.1.53 | 2026-10-10 | 2026-12-14 |
+| 46 | [BrimDeck](https://github.com/MoFeng2223/BrimDeck) — Windows 11 灵动岛（AI 编程额度/用量、音乐控制等） | `scoop install brimdeck` | 多架构官方 release（x64 便携 zip / Setup） | 1.4.2 | 2026-10-29 | 2026-12-15 |
+| 47 | [Inno Setup](https://www.jrsoftware.org/isinfo.php) — Windows 安装程序制作工具（installer 静默安装，覆盖 extras 解包） | `scoop install inno-setup` | 单 exe 官方 release（installer 静默安装） | 7.1.1 | 2026-10-29 | 2026-10-31 |
+| 48 | [MiHome-Windows](https://github.com/huanyuejue/MiHome-Windows) — 米家设备 Windows 桌面控制端（扫码登录，本地查看/控制设备） | `scoop install mihome` | portable zip 官方 release | 0.5.0 | 2026-10-28 | 2026-11-02 |
+| 49 | [MiniDock](https://github.com/wang01116/MiniDock) — 极简 Windows dock 栏工具 | `scoop install minidock` | zip 官方 release（portable.zip，安装时重命名为固定 bin） | 2.9.7 | 2026-10-28 | 2026-12-12 |
+| 50 | [sdkm](https://github.com/borenchan/sdkmate) — 全栈开发者的跨平台 SDK 版本管理器：Java / Node.js / Python / Maven / Go 等 40+ 工具一键安装与切换（Rust 编写，约 4MB 单文件） | `scoop install sdkm` | zip 官方 release（自动执行 init，0.6.5 已修复 PATH 类型 bug） | 0.6.7 | 2026-10-24 | 2026-12-14 |
+| 51 | [网易UU远程](https://uuyc.163.com/) — 超低延迟的远程控制工具（Windows / macOS / iOS / Android / TV） | `scoop install uuyc` | NSIS 安装器安装（服务/驱动注册） | 4.51.0 | 2026-10-10 | 2026-12-12 |
+| 52 | [evanOCR](https://github.com/duyuanfu/evan-ocr) — C++ 写了一款比 Snipaste/PixPin 更爽的免费截贴图 OCR 神器 | `scoop install evanocr` | portable zip 官方 release | 1.2.1 | 2026-10-18 | 2026-11-26 |
+| 53 | [Sunpack](https://github.com/Qinjingxue/Sunpack) — Windows 全自动压缩包处理工具：后台监控文件夹、自动识别并解压、递归处理与崩溃恢复 | `scoop install sunpack` | 多架构 exe 官方 release（Inno Setup 解包） | 1.5.5 | 2026-10-15 | 2026-12-15 |
+| 54 | [SVCode](https://github.com/mnigc/SVCode) — 轻量的「编辑优先」文本与代码编辑器（内置预览，Windows 优先） | `scoop install svcode` | 单 exe 官方 release（Tauri 解包） | 0.3.2 | 2026-10-14 | 2026-10-14 |
+| 55 | [知语输入法](https://github.com/w3c0929/zhiyi_ime) — 知意输入法的自研进阶版（语音输入 / 划词翻译等，与知意输入法可共存）：自管理式安装器 script 形态装到 persist + 注册 IME | `scoop install zhiyuime` | 单 exe 官方 release（installer 注册） | 1.7.80 | 2026-10-14 | 2026-12-11 |
+| 56 | [StarPie](https://github.com/Star-Pie/StarPie) — 现代化 Windows 鼠标轮盘手势系统：按住键呼出轮盘、自定义手势动作与快捷键（Lightweight 便携版 zip） | `scoop install starpie` | zip 官方 release | 2.0.1 | 2026-10-13 | 2026-12-13 |
+| 57 | [Ludusavi](https://github.com/mtkennerly/ludusavi) — PC 游戏存档备份与恢复工具：自动扫描识别游戏、批量备份/还原存档、支持 6000+ 游戏清单与多存档槽位 | `scoop install ludusavi` | 多架构 zip 官方 release | 0.31.0 | 2026-10-13 | 2026-10-13 |
+| 58 | [Filee](https://github.com/w3c0929/Filee) — 免费开源文件转换器：拖拽即转 180+ 格式（图片 / PDF / Word / Excel / PPT / HWP / 视频 / 音频 / 电子书 / 压缩包），全程离线、无需上传 | `scoop install filee` | portable zip 官方 release | 2.5.9 | 2026-10-12 | 2026-11-17 |
+| 59 | [知意输入法](https://github.com/dd1000001000/zhiyi_ime) — 按上文推荐候选的拼音输入法（自管理式安装器：script 形态装到 persist + 注册 IME，自动跳过 bin） | `scoop install zhiyiime` | 单 exe 官方 release（installer 注册） | 1.8.2 | 2026-10-12 | 2026-12-13 |
+| 60 | [SwitchHosts](https://github.com/w3c0929/SwitchHosts) — Hosts 文件快速切换管理工具（自建构建仓库） | `scoop install switchhosts` | zip 官方 release（自建构建） | 5.1.12 | 2026-10-10 | 2026-12-03 |
+| 61 | [TaskbarPopup](https://github.com/DM74164/TaskbarPopup) — Windows 11 任务栏增强：最大化时隐藏任务栏让窗口铺满屏幕；长按 Win 弹出液态玻璃风格迷你任务栏（窗口缩略图 / 音量亮度 / 打字筛选） | `scoop install taskbarpopup` | 多架构 zip 官方 release（x64 / arm64） | 1.2.3 | 2026-10-12 | 2026-12-05 |
+| 62 | [FreeLLM API](https://github.com/tashfeenahmed/freellmapi) — 免费 LLM API 聚合网关：34 家免费提供商、635 个免费模型端点统一为一个 /v1 接口（智能路由 / 自动故障转移 / 密钥加密） | `scoop install freellmapi` | zip 官方 release | 0.16.72 | 2026-10-11 | 2026-12-12 |
+| 63 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 portable zip 官方 release | 4.0.56 | 2026-10-10 | 2026-12-16 |
+| 64 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | 单 exe 官方 release（NSIS 解包） | 1.2.0 | 2026-10-10 | 2026-12-13 |
+| 65 | [KeyCrash](https://github.com/Yuelioi/keycrash) — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector） | `scoop install keycrash` | zip 官方 release | 0.3.1 | 2026-10-10 | 2026-11-01 |
+| 66 | [SuMail](https://github.com/w3c0929/sumail-releases) — SuMail 桌面版（Windows 桌面版安装包与发布资产；源码仓库为私有） | `scoop install sumail` | zip 官方 release | 0.0.1 | 2026-10-10 | 2026-10-10 |
+| 67 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 exe 官方 release（Tauri 解包） | 0.8.0 | 2026-10-10 | 2026-11-26 |
+| 68 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 官方 release | 0.7.0 | 2026-10-10 | 2026-12-03 |
+| 69 | [RustMusic](https://github.com/LingyunStudio/RustMusic) — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器 | `scoop install rustmusic` | Inno Setup 官方 release（解包） | 0.9.3 | 2026-10-10 | 2026-12-15 |
+| 70 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 官方 release | 2.5.0 | 2026-10-10 | 2026-12-13 |
+| 71 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | 单 exe 官方 release（NSIS 解包） | 1.0.0 | 2026-10-10 | 2026-12-11 |
+| 72 | [OilGit](https://github.com/oil-oil/oil-git) — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS） | `scoop install oilgit` | 单 exe 官方 release（Tauri 解包） | 0.1.0-test.1 | 2026-10-10 | 2026-10-10 |
+| 73 | [AnClicker](https://github.com/714248411/AnClicker) — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护 | `scoop install anclicker` | zip 官方 release | 1.9.4 | 2026-10-10 | 2026-12-15 |
+| 74 | [Xtranslate](https://github.com/hopechen067/Xtranslate) — 中英互译输入法：热键呼出、打字即译、回车粘贴、口语化 | `scoop install xtranslate` | 单 exe 官方 release（NSIS 解包） | 0.1.6 | 2026-10-10 | 2026-10-10 |
+| 75 | [PawnIO](https://github.com/namazso/PawnIO.Setup) — Pawn 语言工具套件（官方安装器） | `scoop install pawnio` | 单 exe 官方 release | 2.2.0 | 2026-10-10 | 2026-10-10 |
+| 76 | [EcoPaste](https://github.com/EcoPasteHub/EcoPaste) — 跨平台剪贴板管理工具 | `scoop install ecopaste` | 多架构 exe 官方 release（NSIS 解包） | 1.1.1-nightly.20260813.1 | 2026-10-10 | 2026-12-15 |
+| 77 | [BongoCat](https://github.com/ayangweb/BongoCat) — 跨平台桌面宠物互动小工具（开源） | `scoop install bongocat` | 单 exe 官方 release（NSIS 解包） | 2.4.1 | 2026-10-10 | 2026-10-29 |
+| 78 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | 单 exe 官方 stable 直链（NSIS 解包） | 0.3.0-rc.2 | 2026-10-10 | 2026-12-14 |
+| 79 | [KVMem / NInfer](https://github.com/kvmem/kvmem-llama.cpp) — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天 | `scoop install kvninfer` | zip 官方 release（双后端统一版，固定 0.19.1；poly2 为 PolyStrata 专用版） | 0.19.1 | 2026-10-12 | 2026-12-04 |
+| 80 | [Rayburst](https://github.com/AnInsomniacy/rayburst) — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携） | `scoop install rayburst` | 多架构 exe 官方 release（NSIS 解包） | 4.1.3 | 2026-10-10 | 2026-11-28 |
+| 81 | [ZTools](https://github.com/ZToolsCenter/ZTools) — uTools 的开源实现，高性能可扩展的应用启动器与插件平台 | `scoop install ztools` | zip 官方 release | 3.3.0 | 2026-10-10 | 2026-12-01 |
+| 82 | [AI-Vault (updist)](https://github.com/ErgeAIA/updates-dist) — 本地优先的 AI 创作工作台：Skill/Prompt/MCP/工作流统一管理并分发 46+ Agent | `scoop install updist` | exe 官方 release（Tauri 解包） | 0.7.8 | 2026-10-10 | 2026-12-15 |
+| 83 | [llama.cpp Prism](https://github.com/PrismML-Eng/llama.cpp) — llama.cpp 分支（CUDA 主程序 + cudart 运行库配对合并，--more 收录） | `scoop install prllama` | 多架构 zip 官方 release | prism-b12368-cefef7c | 2026-10-10 | 2026-12-11 |
+| 84 | [图吧工具箱 CE](https://github.com/luolangaga/tubatools) — 图吧工具箱 TubaWinUI3 便携版，45+ 内置工具 | `scoop install tubatools` | zip 官方 release | 1.9.3 | 2026-10-10 | 2026-12-03 |
+| 85 | [Finch](https://github.com/finchtoys/finch-releases) — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络 | `scoop install finch` | 单 exe 官方 release | 1.8.3 | 2026-10-10 | 2026-12-08 |
+| 86 | [Magpiee (实验版)](https://github.com/SAOG0721/Magpie) — 游戏画面缩放/超分工具的非官方实验 fork（原 magpie 清单改名，与官方 Magpie 区分；shim: magpiee.exe） | `scoop install magpiee` | zip 官方直链 | 0.7.1-experimental | 2026-11-03 | 2026-12-04 |
+| 87 | [青简 Qingjian](https://github.com/qingjian-team/qingjian) — Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词 | `scoop install qingjian` | exe 官方 release（installer 注册） | 0.4.1 | 2026-10-10 | 2026-12-12 |
+| 88 | [Windows App SDK 运行时](https://learn.microsoft.com/windows/apps/windows-app-sdk/) — Microsoft Windows App Runtime (WindowsAppSDK) 2.7 运行时官方直链（安装时自动静默安装） | `scoop install winsdk` | 单 exe 官方直链（post_install 静默安装） | 2.7.2 | 2026-10-10 | 2026-12-09 |
+| 89 | [Netcatty](https://github.com/binaricat/Netcatty) — SSH 工作区、SFTP 与终端一体的跨平台客户端 | `scoop install netcatty` | NSIS 解包便携（Netcatty.exe，data 持久化） | 1.2.3 | 2026-10-10 | 2026-12-10 |
+| 90 | [Context Menu Manager Plus](https://github.com/PLFJY/ContextMenuMgr) — Windows 右键菜单管理工具 | `scoop install cmm-plus` | 多架构 self-contained portable exe（固定名 ContextMenuManagerPlus.exe） | 1.9.1 | 2026-10-10 | 2026-12-15 |
+| 91 | [Floral Notepaper](https://github.com/Achilng/floral-notepaper) — 花笺 Markdown 桌面便签 | `scoop install floral` | 多架构 exe 官方 release | 1.2.0 | 2026-10-10 | 2026-10-10 |
+| 92 | [Cherry Studio](https://github.com/CherryHQ/cherry-studio) — AI 智能助手，支持多种大模型 | `scoop install cherry` | 多架构 portable exe | 2.2.8 | 2026-10-10 | 2026-12-10 |
+| 93 | [embyToLocalPlayer](https://github.com/kjtsune/embyToLocalPlayer) — Emby/Jellyfin 调用外部播放器 | `scoop install etlp` | 多架构 zip 官方 release | 2026.07.18 | 2026-10-10 | 2026-12-12 |
+| 94 | [File Converter](https://github.com/Tichau/FileConverter) — 右键菜单文件转换压缩工具 | `scoop install fileconv` | MSI 官方 release | 2.2 | 2026-10-10 | 2026-10-10 |
+| 95 | [TOKENICODE DeepSeek Alpha](https://github.com/mistydew/tokenicode-deepseek-alpha) — DeepSeek/CC Switch TOKENICODE 分支 | `scoop install tokenicode` | 单 exe 官方 release | 1.0.8 | 2026-10-10 | 2026-10-10 |
+| 96 | [MSST-GUI](https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI) — 音乐源分离推理工具 | `scoop install msst-gui` | 单 exe 中文版 | 1.4.0 | 2026-10-10 | 2026-10-10 |
+| 97 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 portable zip 官方 release | 5.14.7 | 2026-10-10 | 2026-12-14 |
+| 98 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | portable zip 官方 release (CUDA 13.3) | 0.5.1 | 2026-10-10 | 2026-12-04 |
+| 99 | [baulk](https://github.com/baulk/baulk) — Minimal Package Manager for Windows | `scoop install baulk` | 多架构 portable zip | 6.1.0 | 2026-10-10 | 2026-10-10 |
+| 100 | [Keyviz](https://github.com/mulaRahul/keyviz) — 键盘/鼠标操作实时可视化 | `scoop install keyviz` | MSI 官方 release | 2.1.1 | 2026-10-10 | 2026-10-10 |
+| 101 | [Windows磁盘迁移工具](https://github.com/bjfwan/windows-disk-tool) — 智能扫描、批量迁移、符号链接 | `scoop install windisktool` | 单 exe 官方 release | 2.0 | 2026-10-10 | 2026-10-10 |
+| 102 | [QuickLook CAD 插件](https://github.com/emako/QuickLook.Plugin.CADImport) — 预览 CAD 文件格式 | `scoop install qlcad` | qlplugin 官方 release | 1 | 2026-10-10 | 2026-10-10 |
+| 103 | [QuickLook Office 插件](https://github.com/QL-Win/QuickLook.Plugin.OfficeViewer) — 预览 Word/Excel/PPT 文件 | `scoop install qloffice` | qlplugin 官方 release | 6 | 2026-10-10 | 2026-10-10 |
+| 104 | [QuickLook Git 插件](https://github.com/Chendaqian/QuickLook.Plugin.GitFolderViewer) — 预览 .git 文件夹信息 | `scoop install qlgit` | qlplugin 官方 release | 1.0.1 | 2026-10-10 | 2026-11-05 |
+| 105 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) — AI图像生成扩散模型GUI，支持NVIDIA GPU | `scoop install comfyui` | portable 7z 官方 release | 0.49.0 | 2026-10-10 | 2026-12-15 |
+| 106 | [Cinetry](https://github.com/gstory0404/Cinetry) — 多媒体播放器，支持多服务器聚合搜索 | `scoop install cinetry` | zip 官方 release | 0.8.6 | 2026-10-10 | 2026-12-02 |
+| 107 | [EServer](https://github.com/xianyunleo/EServer) — Nginx/PHP/MySQL/Redis 集成环境 | `scoop install eserver` | 多架构 zip 官方 release | 6.2.2 | 2026-10-10 | 2026-11-04 |
+| 108 | [Windows Terminal](https://github.com/microsoft/terminal) — 微软新一代命令行终端 | `scoop install terminal` | 多架构 portable zip | 1.25.3131.0 | 2026-10-10 | 2026-11-12 |
+| 109 | [cc-haha / Claude Code Haha](https://github.com/NanmiCoder/cc-haha) — 本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | `scoop install cc-haha` | 多架构 portable exe | 0.9.6 | 2026-10-10 | 2026-12-14 |
+| 110 | [Amcfy Music](https://github.com/amcfy-music/amcfy-music) — 跨平台音乐播放器 | `scoop install amcfy-music` | portable zip 官方 release | 1.2.15 | 2026-12-02 | 2026-12-02 |
+| 111 | [LiteMonitor](https://github.com/Diorser/LiteMonitor) — 桌面硬件性能监控 | `scoop install litemonitor` | portable zip 官方 release | 1.3.6 | 2026-10-10 | 2026-10-10 |
+| 112 | [PixPin](https://pixpin.cn/) — 截图标注工具（官方直链，Inno Setup） | `scoop install pixpin` | Inno Setup 官方直链 | 3.7.4.8 | 2026-10-10 | 2026-12-15 |
+| 113 | [WindowsClear](https://github.com/tanaer/WindowsClear) — C 盘清理工具 | `scoop install windowsclear` | 单 exe 直链 | 0.1.3 | 2026-10-10 | 2026-10-10 |
 
 ### 2.2 本地维护（自托管 Release）
 
-
-<table width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; table-layout:fixed; border-collapse:collapse; word-break:break-word; overflow-wrap:anywhere;">
-<colgroup><col width="4%"><col width="30%"><col width="14%"><col width="16%"><col width="11%"><col width="12.5%"><col width="12.5%"></colgroup>
-<thead>
-<tr><th>#</th><th>软件</th><th>安装命令</th><th>类型</th><th>版本</th><th>创建</th><th>更新</th></tr>
-</thead>
-<tbody>
-<tr><td>1</td><td><a href="https://www.google.com/chrome/">Google Chrome 109 (Win7)</a> — Windows 7 / 8.1 最后可用的 Chrome 版本（官方安装器，手动安装，与新版 Chrome 相互独立）</td><td><code>scoop install win7chrome</code></td><td>单 exe 自托管（官方安装器，自动启动、手动完成安装）</td><td>109.0.5414.120</td><td>2026-11-25</td><td>2026-11-25</td></tr>
-<tr><td>2</td><td>Windows 7 WMF 5.1 (KB3191566) — Windows 管理框架 5.1 更新包（解压即用，含 MSU 与 Install-WMF5.1.ps1）</td><td><code>scoop install win7wmf</code></td><td>zip 便携（自托管，解压即用）</td><td>5.1</td><td>2026-11-24</td><td>2026-11-24</td></tr>
-<tr><td>3</td><td><a href="https://www.inphic.com/">INPHIC HUB</a> — 英菲克外设设置工具</td><td><code>scoop install inphic</code></td><td>7z 便携解压即用（Inno Setup 解包）</td><td>1.0.1.24</td><td>2026-10-28</td><td>2026-10-28</td></tr>
-<tr><td>4</td><td>ego lite — AI Agent 浏览器（Chromium 内核，可导入 Chrome 数据；让 Claude Code / Codex 等在隔离 Space 执行网页自动化）</td><td><code>scoop install egolite</code></td><td>7z 便携（自托管：官方 Web 安装器目录打包）</td><td>0.6.5.30</td><td>2026-10-20</td><td>2026-12-13</td></tr>
-<tr><td>5</td><td><a href="https://github.com/w3c0929/myscoop">NInfer</a> — 三元推理引擎（Ternary-Bonsai 模型，CUDA 13.3 sm_89，自带运行库）</td><td><code>scoop install ninfer</code></td><td>zip 便携（单文件服务端 + 自带运行库）</td><td>1.2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>6</td><td><a href="https://github.com/xuanyuanzhifeng/easytshark">EasyTSHARK</a> — 网络抓包分析工具（基于 Tshark 内核）</td><td><code>scoop install easytshark</code></td><td>zip 便携解压即用</td><td>1.0.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>7</td><td>BT种子转磁力链工具 — BT种子转磁力链接</td><td><code>scoop install btseed</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>8</td><td>WPS Office — 办公套件（文字/表格/演示）</td><td><code>scoop install wps</code></td><td>单 exe 手动安装</td><td>26899</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>9</td><td>公众号排版器 — 微信公众号文章排版工具</td><td><code>scoop install gzh-formatter</code></td><td>单 exe 便携</td><td>3.7.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>10</td><td><a href="https://one.one.one.one/">Cloudflare WARP</a> — 网络加速与安全工具</td><td><code>scoop install cfwarp</code></td><td>MSI 手动安装（多版本自托管，固定 tag）</td><td>2026.8.2115.0</td><td>2026-10-10</td><td>2026-11-24</td></tr>
-<tr><td>11</td><td>HCSStudio — 汉化工具</td><td><code>scoop install hcsstudio</code></td><td>多版本自托管 exe（固定 tag + $version 模板）</td><td>1.9.261122</td><td>2026-10-10</td><td>2026-11-23</td></tr>
-<tr><td>12</td><td>卡卡字幕助手 VideoCaptioner — AI视频字幕生成工具</td><td><code>scoop install video-captioner</code></td><td>单 exe 手动安装</td><td>1.3.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>13</td><td>Athena-A 汉化版 — 软件本地化翻译工具</td><td><code>scoop install athena-loc</code></td><td>7z 便携解压即用</td><td>4.13</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>14</td><td>软媒PCMaster — 系统工具合集</td><td><code>scoop install pcmaster</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>15</td><td>MusicTag — 音乐标签编辑工具</td><td><code>scoop install musictag</code></td><td>7z 便携解压即用</td><td>1.0.9.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>16</td><td>miaomi — 喵咪客户端</td><td><code>scoop install miaomi</code></td><td>NSIS 解包便携（主程序 clash-verge.exe）</td><td>2.4.5</td><td>2026-10-10</td><td>2026-10-23</td></tr>
-<tr><td>17</td><td>Bandicam — 班班录屏，高性能屏幕录制</td><td><code>scoop install bandicam</code></td><td>7z 便携解压即用</td><td>8.2.2.2531</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>18</td><td>VP9 视频解码器 — Windows VP9 视频编解码扩展</td><td><code>scoop install vp9-video-extensions</code></td><td>Appx 手动安装</td><td>1.0.50481.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>19</td><td>Edge WebView2 运行时 — 现代 Windows 应用必备组件</td><td><code>scoop install webview2-runtime</code></td><td>单 exe 手动安装</td><td>1.3.213.7</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>20</td><td>HardLinkShellExt — Windows 软硬链接 Shell 扩展工具</td><td><code>scoop install hardlinkshellext</code></td><td>单 exe 手动安装</td><td>3.9.3.5</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>21</td><td>UltraISO Premium — 软碟通光盘映像制作编辑转换工具</td><td><code>scoop install ultraiso</code></td><td>单 exe 手动安装</td><td>9.7.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>22</td><td><a href="https://www.sordum.org/edge-blocker/">EdgeBlock</a> — Edge 浏览器禁用/启用工具</td><td><code>scoop install edgeblock</code></td><td>zip 便携解压即用</td><td>2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>23</td><td>DingTalk Downloader — 钉钉下载工具</td><td><code>scoop install dingtalk-downloader</code></td><td>单 exe 手动安装</td><td>1.0.0.10</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>24</td><td>HiPC — 电脑助手远程控制工具</td><td><code>scoop install hipc</code></td><td>多版本自托管 exe（固定 tag + $version 模板，手动安装）</td><td>6.0.9.231</td><td>2026-10-10</td><td>2026-11-28</td></tr>
-<tr><td>25</td><td>QQ — 腾讯即时通讯客户端</td><td><code>scoop install qq</code></td><td>单 exe 手动安装</td><td>9.9.31</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>26</td><td>企业微信 WeCom — 腾讯企业通讯平台</td><td><code>scoop install wecom</code></td><td>单 exe 手动安装</td><td>5.0.9.6029</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>27</td><td>waifu2x-caffe — 图片无损放大超分辨率工具</td><td><code>scoop install waifu2x-caffe</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>28</td><td>Visual Studio BuildTools — VS 2026 生成工具安装器</td><td><code>scoop install vs-buildtools</code></td><td>单 exe 手动安装</td><td>18.7.11925.98</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>29</td><td>GetDict — 字典转化工具，字典格式编码转换</td><td><code>scoop install getdict</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>30</td><td>ChromeSetup — Google Chrome 安装器</td><td><code>scoop install chromesetup</code></td><td>单 exe 手动安装</td><td>147.0.7703.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>31</td><td>WCAP — Windows 屏幕录制工具</td><td><code>scoop install wcap</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>32</td><td><a href="http://www.dropitproject.com/">DropIt</a> — 文件自动分类处理</td><td><code>scoop install dropit</code></td><td>portable zip</td><td>8.5.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>33</td><td><a href="https://www.gstarcad.net/">GstarCAD Pro 2022</a> — DWG 兼容 CAD</td><td><code>scoop install gstarcad</code></td><td>portable zip</td><td>2022</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>34</td><td>静音移除工具 — 音视频静音段自动删除</td><td><code>scoop install cutsilence</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>35</td><td><a href="https://www.apowersoft.cn/streaming-audio-recorder">录音精灵</a> — 声卡录音工具</td><td><code>scoop install audio-recorder</code></td><td>portable zip</td><td>4.2.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>36</td><td>HEU KMS Activator — Windows/Office 激活工具</td><td><code>scoop install heu-kms</code></td><td>单 exe 手动安装</td><td>42.3.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>37</td><td>VBA 运行库 — Visual Basic for Application 运行时</td><td><code>scoop install vba-runtime</code></td><td>单 exe 手动安装</td><td>7.0.1590</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>38</td><td>驱动精灵 — 驱动管理更新工具绿色版</td><td><code>scoop install driver-genius</code></td><td>单 exe 手动安装</td><td>9.70</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>39</td><td>360驱动大师 — 驱动管理工具绿色版</td><td><code>scoop install 360-driver-master</code></td><td>单 exe 手动安装</td><td>2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>40</td><td><a href="http://www.ipauly.com/">BOOTICE</a> — 启动扇区管理/BCD 编辑工具 x64</td><td><code>scoop install bootice</code></td><td>单 exe 手动安装</td><td>1.3.4.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>41</td><td>DNS 工具 DnsTools — 网络 DNS 诊断工具</td><td><code>scoop install dnstools</code></td><td>单 exe 手动安装</td><td>1.2.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>42</td><td>FPS Keeper — 游戏帧率保持工具</td><td><code>scoop install fps-keeper</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>43</td><td>PDF24 转换器 — 文档转换工具</td><td><code>scoop install pdf24-converter</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>44</td><td>PDF 合并及分割 — PDF 合并分割工具</td><td><code>scoop install pdf-merge-split</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>45</td><td>系统垃圾清理 — 系统垃圾清理工具</td><td><code>scoop install system-cleaner</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>46</td><td>Robocopy GUI — Windows 文件复制图形界面</td><td><code>scoop install robocopy-gui</code></td><td>单 exe 手动安装</td><td>1.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>47</td><td>WinHex 编译版 — 十六进制编辑器</td><td><code>scoop install winhex</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>48</td><td>搜狗五笔 — 中文五笔输入法</td><td><code>scoop install sogou-wubi</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>49</td><td>谷歌翻译检查器 — 翻译质量验证工具</td><td><code>scoop install google-translate-checker</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>50</td><td>数字键盘练习 — 数字键盘打字练习</td><td><code>scoop install numpad-practice</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>51</td><td>文件夹加密 — 文件夹/文件加密工具</td><td><code>scoop install folder-encrypt</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>52</td><td>GIF 工具 — GIF 制作工具</td><td><code>scoop install gif-tool</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>53</td><td>五金工具 — 五金计算工具</td><td><code>scoop install wujin</code></td><td>单 exe 手动安装</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>54</td><td><a href="https://github.com/goldendict/goldendict">GoldenDict</a> — 离线词典翻译工具</td><td><code>scoop install goldendict</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>55</td><td>PointerStick — 屏幕教鞭教学工具</td><td><code>scoop install pointerstick</code></td><td>zip 便携解压即用</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>56</td><td><a href="https://www.sublimetext.com/">Sublime Text</a> — 代码编辑器 x64</td><td><code>scoop install sublime-text@4200/@4207</code></td><td>zip 便携解压即用</td><td>4200 / 4207</td><td>2026-10-10</td><td>2026-11-23</td></tr>
-<tr><td>57</td><td>Epic Pen — 屏幕标注白板教学工具</td><td><code>scoop install epicpen</code></td><td>portable zip</td><td>3.7.31</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>58</td><td>Tickeys — 机械键盘打字音效</td><td><code>scoop install tickeys</code></td><td>MSI 手动安装</td><td>1.2.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>59</td><td><a href="https://anytxt.net/">Anytxt</a> — 图片文字搜索 OCR 工具</td><td><code>scoop install anytxt</code></td><td>单 exe 手动安装</td><td>1.3.1952</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>60</td><td>Studio One Pro 7.1 — 音乐制作 DAW</td><td><code>scoop install studio-one</code></td><td>portable zip</td><td>7.1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>61</td><td>VAM 翻译密钥 — Virt-A-Mate 翻译资源包</td><td><code>scoop install vam-resource</code></td><td>zip 资源包</td><td>1.22</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>62</td><td>BeatEdit Pr — Premiere 节拍编辑插件汉化版</td><td><code>scoop install beatedit</code></td><td>zip 插件包</td><td>2.1.003</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>63</td><td>MdxBuilder — 字典制作转换工具</td><td><code>scoop install mdxbuilder</code></td><td>zip 便携解压即用</td><td>3.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>64</td><td>禁用 Xbox GameBar — 弹窗禁用脚本</td><td><code>scoop install disable-gamebar</code></td><td>zip 脚本</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>65</td><td><a href="https://www.iobit.com/en/iobit-unlocker.php">IObit Unlocker</a> — 文件解锁删除</td><td><code>scoop install iobit</code></td><td>单 exe 手动安装</td><td>1.3.0.11</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>66</td><td><a href="https://www.hibitsoft.ir/Uninstaller.html">HiBit Uninstaller</a> — 强力卸载工具</td><td><code>scoop install hibituninstaller</code></td><td>单 exe 便携</td><td>4.0.10</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>67</td><td><a href="https://www.scootersoftware.com/">Beyond Compare 5</a> — 文件对比工具（汉化版）</td><td><code>scoop install bcompare</code></td><td>portable zip</td><td>5.2.5.32528</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>68</td><td><a href="https://termius.com/">Termius</a> — SSH 客户端汉化版</td><td><code>scoop install termius</code></td><td>portable zip</td><td>9.40.1</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>69</td><td><a href="https://www.internetdownloadmanager.com/">Internet Download Manager</a> — 下载加速器</td><td><code>scoop install idm</code></td><td>单 exe 手动安装</td><td>6.4.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>70</td><td><a href="https://www.bandisoft.com/bandizip/old/6/">Bandizip 6.18</a> — 压缩工具（最后无广告版）</td><td><code>scoop install bandizip6</code></td><td>单 exe 手动安装</td><td>6.18</td><td>2026-10-10</td><td>2026-11-09</td></tr>
-<tr><td>71</td><td><a href="https://pic.2345.cc/">2345看图王</a> — 图片查看编辑工具</td><td><code>scoop install 2345pic</code></td><td>portable zip（安装时注册图片关联）</td><td>10.8.0.9683</td><td>2026-10-10</td><td>2026-10-29</td></tr>
-<tr><td>72</td><td><a href="https://github.com/ClassicOldSong/Apollo">Apollo</a> — Sunshine 游戏串流服务端</td><td><code>scoop install apollo</code></td><td>单 exe 手动安装</td><td>0.4.6</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>73</td><td><a href="https://github.com/brookhong/KeyCastOW">KeyCastOW</a> — 屏幕按键显示工具</td><td><code>scoop install keycastow</code></td><td>zip 便携+自动启动</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>74</td><td><a href="https://pinyin.sogou.com/">搜狗拼音</a> — 中文拼音输入法去广告精简优化版</td><td><code>scoop install sougoupy</code></td><td>单 exe 手动安装</td><td>16.6.0.4385</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>75</td><td><a href="https://www.tinytask.net/">TinyTask</a> — 极简宏录制自动化</td><td><code>scoop install tinytask</code></td><td>单 exe 便携</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>76</td><td><a href="https://www.360.cn/">360宽带测速</a> — 网络测速工具</td><td><code>scoop install 360bwtest</code></td><td>单 exe 便携</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>77</td><td><a href="https://www.btsou.io/">BTSOU</a> — BT 搜索下载工具</td><td><code>scoop install btsou</code></td><td>zip 便携解压即用</td><td>26.08.26.01</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>78</td><td><a href="https://www.huorong.cn/">火绒系统诊断</a> — 安全分析与系统检查</td><td><code>scoop install sysdiag</code></td><td>单 exe 手动安装</td><td>6.0.11.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>79</td><td><a href="https://dotnet.microsoft.com/">.NET Desktop Runtime 8.0</a> — WPF/WinForms 运行时</td><td><code>scoop install dotnet-desktopruntime</code></td><td>单 exe 手动安装</td><td>8.0.28</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>80</td><td><a href="https://www.dianshishiguang.com/">电视时光</a> — 电视直播软件</td><td><code>scoop install dianshishiguang</code></td><td>单 exe 手动安装</td><td>2.1.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>81</td><td><a href="https://www.drive-image.com/">R-Drive Image</a> — 磁盘镜像备份工具</td><td><code>scoop install rdriveimage</code></td><td>zip 便携解压即用</td><td>7.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>82</td><td><a href="https://github.com/White-Tiger/WinMTR">WinMTR</a> — 网络诊断 Ping+Traceroute</td><td><code>scoop install winmtr</code></td><td>zip 便携解压即用</td><td>0.9.2</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>83</td><td>NetworkFixTool — 网络修复工具</td><td><code>scoop install networkfixtool</code></td><td>单 exe 便携</td><td>1.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>84</td><td>系统常用功能助手 — Windows 系统工具箱</td><td><code>scoop install syshelper</code></td><td>单 exe 便携</td><td>3.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>85</td><td><a href="https://github.com/yingDev/WGestures">WGestures</a> — 全局鼠标手势（上游已归档）</td><td><code>scoop install wgestures</code></td><td>portable zip</td><td>1.8.5.0</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-<tr><td>86</td><td><a href="https://www.crystalidea.com/uninstall-tool">Uninstall Tool</a> — 强力卸载工具</td><td><code>scoop install uninstalltool</code></td><td>portable zip</td><td>3.4.3</td><td>2026-10-10</td><td>2026-10-10</td></tr>
-</tbody>
-</table>
-
+| # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
+|--|------|---------|------|------|------|------|
+| 1 | [Google Chrome 109 (Win7)](https://www.google.com/chrome/) — Windows 7 / 8.1 最后可用的 Chrome 版本（官方安装器，手动安装，与新版 Chrome 相互独立） | `scoop install win7chrome` | 单 exe 自托管（官方安装器，自动启动、手动完成安装） | 109.0.5414.120 | 2026-11-25 | 2026-11-25 |
+| 2 | Windows 7 WMF 5.1 (KB3191566) — Windows 管理框架 5.1 更新包（解压即用，含 MSU 与 Install-WMF5.1.ps1） | `scoop install win7wmf` | zip 便携（自托管，解压即用） | 5.1 | 2026-11-24 | 2026-11-24 |
+| 3 | [INPHIC HUB](https://www.inphic.com/) — 英菲克外设设置工具 | `scoop install inphic` | 7z 便携解压即用（Inno Setup 解包） | 1.0.1.24 | 2026-10-28 | 2026-10-28 |
+| 4 | ego lite — AI Agent 浏览器（Chromium 内核，可导入 Chrome 数据；让 Claude Code / Codex 等在隔离 Space 执行网页自动化） | `scoop install egolite` | 7z 便携（自托管：官方 Web 安装器目录打包） | 0.6.5.30 | 2026-10-20 | 2026-12-13 |
+| 5 | [NInfer](https://github.com/w3c0929/myscoop) — 三元推理引擎（Ternary-Bonsai 模型，CUDA 13.3 sm_89，自带运行库） | `scoop install ninfer` | zip 便携（单文件服务端 + 自带运行库） | 1.2.0 | 2026-10-10 | 2026-10-10 |
+| 6 | [EasyTSHARK](https://github.com/xuanyuanzhifeng/easytshark) — 网络抓包分析工具（基于 Tshark 内核） | `scoop install easytshark` | zip 便携解压即用 | 1.0.2 | 2026-10-10 | 2026-10-10 |
+| 7 | BT种子转磁力链工具 — BT种子转磁力链接 | `scoop install btseed` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 8 | WPS Office — 办公套件（文字/表格/演示） | `scoop install wps` | 单 exe 手动安装 | 26899 | 2026-10-10 | 2026-10-10 |
+| 9 | 公众号排版器 — 微信公众号文章排版工具 | `scoop install gzh-formatter` | 单 exe 便携 | 3.7.3 | 2026-10-10 | 2026-10-10 |
+| 10 | [Cloudflare WARP](https://one.one.one.one/) — 网络加速与安全工具 | `scoop install cfwarp` | MSI 手动安装（多版本自托管，固定 tag） | 2026.8.2115.0 | 2026-10-10 | 2026-11-24 |
+| 11 | HCSStudio — 汉化工具 | `scoop install hcsstudio` | 多版本自托管 exe（固定 tag + $version 模板） | 1.9.261122 | 2026-10-10 | 2026-11-23 |
+| 12 | 卡卡字幕助手 VideoCaptioner — AI视频字幕生成工具 | `scoop install video-captioner` | 单 exe 手动安装 | 1.3.3 | 2026-10-10 | 2026-10-10 |
+| 13 | Athena-A 汉化版 — 软件本地化翻译工具 | `scoop install athena-loc` | 7z 便携解压即用 | 4.13 | 2026-10-10 | 2026-10-10 |
+| 14 | 软媒PCMaster — 系统工具合集 | `scoop install pcmaster` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 15 | MusicTag — 音乐标签编辑工具 | `scoop install musictag` | 7z 便携解压即用 | 1.0.9.0 | 2026-10-10 | 2026-10-10 |
+| 16 | miaomi — 喵咪客户端 | `scoop install miaomi` | NSIS 解包便携（主程序 clash-verge.exe） | 2.4.5 | 2026-10-10 | 2026-10-23 |
+| 17 | Bandicam — 班班录屏，高性能屏幕录制 | `scoop install bandicam` | 7z 便携解压即用 | 8.2.2.2531 | 2026-10-10 | 2026-10-10 |
+| 18 | VP9 视频解码器 — Windows VP9 视频编解码扩展 | `scoop install vp9-video-extensions` | Appx 手动安装 | 1.0.50481.0 | 2026-10-10 | 2026-10-10 |
+| 19 | Edge WebView2 运行时 — 现代 Windows 应用必备组件 | `scoop install webview2-runtime` | 单 exe 手动安装 | 1.3.213.7 | 2026-10-10 | 2026-10-10 |
+| 20 | HardLinkShellExt — Windows 软硬链接 Shell 扩展工具 | `scoop install hardlinkshellext` | 单 exe 手动安装 | 3.9.3.5 | 2026-10-10 | 2026-10-10 |
+| 21 | UltraISO Premium — 软碟通光盘映像制作编辑转换工具 | `scoop install ultraiso` | 单 exe 手动安装 | 9.7.0 | 2026-10-10 | 2026-10-10 |
+| 22 | [EdgeBlock](https://www.sordum.org/edge-blocker/) — Edge 浏览器禁用/启用工具 | `scoop install edgeblock` | zip 便携解压即用 | 2.0 | 2026-10-10 | 2026-10-10 |
+| 23 | DingTalk Downloader — 钉钉下载工具 | `scoop install dingtalk-downloader` | 单 exe 手动安装 | 1.0.0.10 | 2026-10-10 | 2026-10-10 |
+| 24 | HiPC — 电脑助手远程控制工具 | `scoop install hipc` | 多版本自托管 exe（固定 tag + $version 模板，手动安装） | 6.0.9.231 | 2026-10-10 | 2026-11-28 |
+| 25 | QQ — 腾讯即时通讯客户端 | `scoop install qq` | 单 exe 手动安装 | 9.9.31 | 2026-10-10 | 2026-10-10 |
+| 26 | 企业微信 WeCom — 腾讯企业通讯平台 | `scoop install wecom` | 单 exe 手动安装 | 5.0.9.6029 | 2026-10-10 | 2026-10-10 |
+| 27 | waifu2x-caffe — 图片无损放大超分辨率工具 | `scoop install waifu2x-caffe` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 28 | Visual Studio BuildTools — VS 2026 生成工具安装器 | `scoop install vs-buildtools` | 单 exe 手动安装 | 18.7.11925.98 | 2026-10-10 | 2026-10-10 |
+| 29 | GetDict — 字典转化工具，字典格式编码转换 | `scoop install getdict` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 30 | ChromeSetup — Google Chrome 安装器 | `scoop install chromesetup` | 单 exe 手动安装 | 147.0.7703.0 | 2026-10-10 | 2026-10-10 |
+| 31 | WCAP — Windows 屏幕录制工具 | `scoop install wcap` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 32 | [DropIt](http://www.dropitproject.com/) — 文件自动分类处理 | `scoop install dropit` | portable zip | 8.5.2 | 2026-10-10 | 2026-10-10 |
+| 33 | [GstarCAD Pro 2022](https://www.gstarcad.net/) — DWG 兼容 CAD | `scoop install gstarcad` | portable zip | 2022 | 2026-10-10 | 2026-10-10 |
+| 34 | 静音移除工具 — 音视频静音段自动删除 | `scoop install cutsilence` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 35 | [录音精灵](https://www.apowersoft.cn/streaming-audio-recorder) — 声卡录音工具 | `scoop install audio-recorder` | portable zip | 4.2.3 | 2026-10-10 | 2026-10-10 |
+| 36 | HEU KMS Activator — Windows/Office 激活工具 | `scoop install heu-kms` | 单 exe 手动安装 | 42.3.0 | 2026-10-10 | 2026-10-10 |
+| 37 | VBA 运行库 — Visual Basic for Application 运行时 | `scoop install vba-runtime` | 单 exe 手动安装 | 7.0.1590 | 2026-10-10 | 2026-10-10 |
+| 38 | 驱动精灵 — 驱动管理更新工具绿色版 | `scoop install driver-genius` | 单 exe 手动安装 | 9.70 | 2026-10-10 | 2026-10-10 |
+| 39 | 360驱动大师 — 驱动管理工具绿色版 | `scoop install 360-driver-master` | 单 exe 手动安装 | 2.0 | 2026-10-10 | 2026-10-10 |
+| 40 | [BOOTICE](http://www.ipauly.com/) — 启动扇区管理/BCD 编辑工具 x64 | `scoop install bootice` | 单 exe 手动安装 | 1.3.4.0 | 2026-10-10 | 2026-10-10 |
+| 41 | DNS 工具 DnsTools — 网络 DNS 诊断工具 | `scoop install dnstools` | 单 exe 手动安装 | 1.2.3 | 2026-10-10 | 2026-10-10 |
+| 42 | FPS Keeper — 游戏帧率保持工具 | `scoop install fps-keeper` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 43 | PDF24 转换器 — 文档转换工具 | `scoop install pdf24-converter` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 44 | PDF 合并及分割 — PDF 合并分割工具 | `scoop install pdf-merge-split` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 45 | 系统垃圾清理 — 系统垃圾清理工具 | `scoop install system-cleaner` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 46 | Robocopy GUI — Windows 文件复制图形界面 | `scoop install robocopy-gui` | 单 exe 手动安装 | 1.3 | 2026-10-10 | 2026-10-10 |
+| 47 | WinHex 编译版 — 十六进制编辑器 | `scoop install winhex` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 48 | 搜狗五笔 — 中文五笔输入法 | `scoop install sogou-wubi` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 49 | 谷歌翻译检查器 — 翻译质量验证工具 | `scoop install google-translate-checker` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 50 | 数字键盘练习 — 数字键盘打字练习 | `scoop install numpad-practice` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 51 | 文件夹加密 — 文件夹/文件加密工具 | `scoop install folder-encrypt` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 52 | GIF 工具 — GIF 制作工具 | `scoop install gif-tool` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 53 | 五金工具 — 五金计算工具 | `scoop install wujin` | 单 exe 手动安装 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 54 | [GoldenDict](https://github.com/goldendict/goldendict) — 离线词典翻译工具 | `scoop install goldendict` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 55 | PointerStick — 屏幕教鞭教学工具 | `scoop install pointerstick` | zip 便携解压即用 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 56 | [Sublime Text](https://www.sublimetext.com/) — 代码编辑器 x64 | `scoop install sublime-text@4200/@4207` | zip 便携解压即用 | 4200 / 4207 | 2026-10-10 | 2026-11-23 |
+| 57 | Epic Pen — 屏幕标注白板教学工具 | `scoop install epicpen` | portable zip | 3.7.31 | 2026-10-10 | 2026-10-10 |
+| 58 | Tickeys — 机械键盘打字音效 | `scoop install tickeys` | MSI 手动安装 | 1.2.0 | 2026-10-10 | 2026-10-10 |
+| 59 | [Anytxt](https://anytxt.net/) — 图片文字搜索 OCR 工具 | `scoop install anytxt` | 单 exe 手动安装 | 1.3.1952 | 2026-10-10 | 2026-10-10 |
+| 60 | Studio One Pro 7.1 — 音乐制作 DAW | `scoop install studio-one` | portable zip | 7.1 | 2026-10-10 | 2026-10-10 |
+| 61 | VAM 翻译密钥 — Virt-A-Mate 翻译资源包 | `scoop install vam-resource` | zip 资源包 | 1.22 | 2026-10-10 | 2026-10-10 |
+| 62 | BeatEdit Pr — Premiere 节拍编辑插件汉化版 | `scoop install beatedit` | zip 插件包 | 2.1.003 | 2026-10-10 | 2026-10-10 |
+| 63 | MdxBuilder — 字典制作转换工具 | `scoop install mdxbuilder` | zip 便携解压即用 | 3.0 | 2026-10-10 | 2026-10-10 |
+| 64 | 禁用 Xbox GameBar — 弹窗禁用脚本 | `scoop install disable-gamebar` | zip 脚本 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 65 | [IObit Unlocker](https://www.iobit.com/en/iobit-unlocker.php) — 文件解锁删除 | `scoop install iobit` | 单 exe 手动安装 | 1.3.0.11 | 2026-10-10 | 2026-10-10 |
+| 66 | [HiBit Uninstaller](https://www.hibitsoft.ir/Uninstaller.html) — 强力卸载工具 | `scoop install hibituninstaller` | 单 exe 便携 | 4.0.10 | 2026-10-10 | 2026-10-10 |
+| 67 | [Beyond Compare 5](https://www.scootersoftware.com/) — 文件对比工具（汉化版） | `scoop install bcompare` | portable zip | 5.2.5.32528 | 2026-10-10 | 2026-10-10 |
+| 68 | [Termius](https://termius.com/) — SSH 客户端汉化版 | `scoop install termius` | portable zip | 9.40.1 | 2026-10-10 | 2026-10-10 |
+| 69 | [Internet Download Manager](https://www.internetdownloadmanager.com/) — 下载加速器 | `scoop install idm` | 单 exe 手动安装 | 6.4.3 | 2026-10-10 | 2026-10-10 |
+| 70 | [Bandizip 6.18](https://www.bandisoft.com/bandizip/old/6/) — 压缩工具（最后无广告版） | `scoop install bandizip6` | 单 exe 手动安装 | 6.18 | 2026-10-10 | 2026-11-09 |
+| 71 | [2345看图王](https://pic.2345.cc/) — 图片查看编辑工具 | `scoop install 2345pic` | portable zip（安装时注册图片关联） | 10.8.0.9683 | 2026-10-10 | 2026-10-29 |
+| 72 | [Apollo](https://github.com/ClassicOldSong/Apollo) — Sunshine 游戏串流服务端 | `scoop install apollo` | 单 exe 手动安装 | 0.4.6 | 2026-10-10 | 2026-10-10 |
+| 73 | [KeyCastOW](https://github.com/brookhong/KeyCastOW) — 屏幕按键显示工具 | `scoop install keycastow` | zip 便携+自动启动 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 74 | [搜狗拼音](https://pinyin.sogou.com/) — 中文拼音输入法去广告精简优化版 | `scoop install sougoupy` | 单 exe 手动安装 | 16.6.0.4385 | 2026-10-10 | 2026-10-10 |
+| 75 | [TinyTask](https://www.tinytask.net/) — 极简宏录制自动化 | `scoop install tinytask` | 单 exe 便携 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 76 | [360宽带测速](https://www.360.cn/) — 网络测速工具 | `scoop install 360bwtest` | 单 exe 便携 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 77 | [BTSOU](https://www.btsou.io/) — BT 搜索下载工具 | `scoop install btsou` | zip 便携解压即用 | 26.08.26.01 | 2026-10-10 | 2026-10-10 |
+| 78 | [火绒系统诊断](https://www.huorong.cn/) — 安全分析与系统检查 | `scoop install sysdiag` | 单 exe 手动安装 | 6.0.11.0 | 2026-10-10 | 2026-10-10 |
+| 79 | [.NET Desktop Runtime 8.0](https://dotnet.microsoft.com/) — WPF/WinForms 运行时 | `scoop install dotnet-desktopruntime` | 单 exe 手动安装 | 8.0.28 | 2026-10-10 | 2026-10-10 |
+| 80 | [电视时光](https://www.dianshishiguang.com/) — 电视直播软件 | `scoop install dianshishiguang` | 单 exe 手动安装 | 2.1.2 | 2026-10-10 | 2026-10-10 |
+| 81 | [R-Drive Image](https://www.drive-image.com/) — 磁盘镜像备份工具 | `scoop install rdriveimage` | zip 便携解压即用 | 7.2 | 2026-10-10 | 2026-10-10 |
+| 82 | [WinMTR](https://github.com/White-Tiger/WinMTR) — 网络诊断 Ping+Traceroute | `scoop install winmtr` | zip 便携解压即用 | 0.9.2 | 2026-10-10 | 2026-10-10 |
+| 83 | NetworkFixTool — 网络修复工具 | `scoop install networkfixtool` | 单 exe 便携 | 1.0 | 2026-10-10 | 2026-10-10 |
+| 84 | 系统常用功能助手 — Windows 系统工具箱 | `scoop install syshelper` | 单 exe 便携 | 3.0 | 2026-10-10 | 2026-10-10 |
+| 85 | [WGestures](https://github.com/yingDev/WGestures) — 全局鼠标手势（上游已归档） | `scoop install wgestures` | portable zip | 1.8.5.0 | 2026-10-10 | 2026-10-10 |
+| 86 | [Uninstall Tool](https://www.crystalidea.com/uninstall-tool) — 强力卸载工具 | `scoop install uninstalltool` | portable zip | 3.4.3 | 2026-10-10 | 2026-10-10 |
 
 ---
 
