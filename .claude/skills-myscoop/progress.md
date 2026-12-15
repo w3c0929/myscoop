@@ -633,8 +633,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 944629f (HEAD -> main) 新增收录 letrecovery（LetRecovery 2026.11.14，7z 便携官方 release）
-* 42e9a99 (origin/main, origin/HEAD) progress.md 更新提交历史
+* d308440 (HEAD -> main) 同步 README 第三方版本与日期列
+* 4fea3de 自动更新第三方软件
+* fea66f9 (origin/main) winshun: Update to version 0.95.1
+* 157a97c progress.md 更新提交历史
+* 944629f 新增收录 letrecovery（LetRecovery 2026.11.14，7z 便携官方 release）
+* 42e9a99 progress.md 更新提交历史
 * ae264a4 cmm-plus 升级 1.9.1：解除 1.8.1 固定，修复 UAC 关闭环境启动问题
 * 1715193 progress.md 更新提交历史
 * 9bcfc50 同步 README 第三方版本与日期列
@@ -647,7 +651,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
+* 627ebd6 winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
