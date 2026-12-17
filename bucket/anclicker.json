@@ -1,13 +1,13 @@
 {
-    "version": "1.9.4",
+    "version": "1.9.5",
     "description": "Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护。",
     "homepage": "https://github.com/714248411/AnClicker",
     "license": "MulanPSL-2.0",
     "checkver": {
         "github": "https://github.com/714248411/AnClicker"
     },
-    "url": "https://github.com/YanYioo/AnClicker/releases/download/v1.9.4/AnClicker-v1.9.4-win-DaiMa.zip",
-    "hash": "sha256:b9dd9a45a6a4cfb37fb5a102b5d27f068ebfc32162cd3fc3edeb0853550b4d8a",
+    "url": "https://github.com/YanYioo/AnClicker/releases/download/v1.9.5/AnClicker-v1.9.5-win-DaiMa.zip",
+    "hash": "sha256:6ed21594861894d90484b04bf2c827dc75a249cb51890cafdee7679be3711675",
     "shortcuts": [
         [
             "AnClicker.exe",
