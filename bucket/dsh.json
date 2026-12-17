@@ -1,10 +1,10 @@
 {
-    "version": "0.3.0-rc.3",
+    "version": "0.3.0-rc.4",
     "description": "DeepSeek Harness desktop client (official direct download, NSIS installer 7z-unpack portable)",
     "homepage": "https://www.deepseek.com/en/harness/",
     "license": "MIT",
-    "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/stable/deepseek-harness-0.3.0-rc.3-win-x64.exe",
-    "hash": "sha256:c1aa5be8febe858da8ced39e400efe841e3b07e3db2d8858b8b181b5f2a10593",
+    "url": "https://download.deepseek.com/dsh-desk/bin/win-x64/stable/deepseek-harness-0.3.0-rc.4-win-x64.exe",
+    "hash": "sha256:3fecf421897df50603e2a559ca900212b5274d629ab2621dba8c64478a5d2e0f",
     "bin": "DeepSeek Harness.exe",
     "shortcuts": [
         [

@@ -1,16 +1,16 @@
 {
-    "version": "0.8.0",
+    "version": "0.9.0",
     "description": "现代 Windows 任务管理器 · A modern task manager for Windows, built with Rust and GPUI Kit.",
     "homepage": "https://argustask.com",
     "license": "AGPL-3.0",
     "checkver": {
         "github": "https://github.com/Ray-lea/Argus"
     },
-    "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe",
+    "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_x64.exe",
     "autoupdate": {
         "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe"
     },
-    "hash": "sha256:cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b",
+    "hash": "sha256:65a94ac27f35051c5f81bb4a95917b99935d23b8edb0b887614996208faa6ff9",
     "pre_install": [
         "Get-Service ArgusPrivileged -ErrorAction SilentlyContinue | Stop-Service -Force -ErrorAction SilentlyContinue",
         "Get-Process -ErrorAction SilentlyContinue | Where-Object { try { $_.Path -like 'C:\\Program Files\\Argus Privileged\\*' -or $_.Path -like 'C:\\Program Files\\Argus Runtime\\*' } catch { $false } } | Stop-Process -Force -ErrorAction SilentlyContinue",
