@@ -1,13 +1,13 @@
 {
-    "version": "1.7.13-20261217",
+    "version": "1.7.13-1-20261218",
     "description": "A lightweight, cross-platform remote desktop software with support for Web Client access | 一款支持 Web 客户端访问的轻量级跨平台远程桌面软件。",
     "homepage": "https://www.crossdesk.cn",
     "license": "NOASSERTION",
     "checkver": {
         "github": "https://github.com/kunkundi/crossdesk"
     },
-    "url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.13-20261217/crossdesk-win-x64-portable-v1.7.13-20261217.zip",
-    "hash": "sha256:f24f689198dd732bd234219d08972d82b512d72ba6c929986840b9bed158e44d",
+    "url": "https://github.com/kunkundi/crossdesk/releases/download/v1.7.13-1-20261218/crossdesk-win-x64-portable-v1.7.13-1-20261218.zip",
+    "hash": "sha256:84c0dc2d8f03993a78482669120f16f8814e74c9721a28d60e98eaeda699aec3",
     "autoupdate": {
         "url": "https://github.com/kunkundi/crossdesk/releases/download/v$version/crossdesk-win-x64-portable-v$version.zip"
     },
