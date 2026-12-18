@@ -118,7 +118,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 16 | [Arke](https://github.com/Koimsurai/Arke) — 快速美观的 Windows 文件资源管理器（Rust + GPUI 编写，无等待感） | `scoop install arke` | 单 exe | 0.13.2 | 2026-11-25 | 2026-12-16 |
 | 17 | [Nectarlink](https://github.com/thtbee/nectarlink) — Android 手机与 PC 协同一体（本地优先、端到端加密、无账号） | `scoop install nectarlink` | NSIS 解包 | 0.1.7-nightly.11 | 2026-11-23 | 2026-12-13 |
 | 18 | [MisterDownloadManager](https://github.com/anefzaoui/misterdownloadmanager) — 开源下载管理器（Rust 编写，跨平台，含 CLI/MCP 入口） | `scoop install mdm` | zip 便携 | 0.6.0 | 2026-11-22 | 2026-12-15 |
-| 19 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | zip 便携 | 1.7.13-20261217 | 2026-11-22 | 2026-12-17 |
+| 19 | [CrossDesk](https://github.com/kunkundi/crossdesk) — 轻量级跨平台远程桌面（支持 Web 客户端访问） | `scoop install crossdesk` | zip 便携 | 1.7.13-1-20261218 | 2026-11-22 | 2026-12-18 |
 | 20 | [Winc](https://winc.si) — Rust 编写的极速文本编辑器（自研渲染引擎：0.1 秒启动、10 万行仅 52MB） | `scoop install winc` | zip 便携 | 0.3.601 | 2026-11-22 | 2026-12-15 |
 | 21 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | zip 便携 | 2.0-beta36 | 2026-10-10 | 2026-11-30 |
 | 22 | [Quiet.md](https://github.com/s1dashu/quiet-md) — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先 | `scoop install quietmd` | Inno 解包 | 0.2.13 | 2026-11-21 | 2026-12-18 |
@@ -126,7 +126,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 24 | [MoJian3D](https://github.com/LingCore/MoJian3D-Downloads) — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型 | `scoop install mojian3d` | zip 便携 | 0.1.6 | 2026-11-20 | 2026-11-20 |
 | 25 | [清风输入法 (WindInput)](https://github.com/huanfeng/WindInput) — 轻量、快速、可定制的开源中文输入法，专为五笔和码表方案设计，支持全拼/双拼 | `scoop install windinput` | zip 便携 | 0.136.0 | 2026-11-17 | 2026-12-04 |
 | 26 | [Argus](https://github.com/Ray-lea/Argus) — 现代 Windows 任务管理器（Rust + GPUI） | `scoop install argus` | 单 exe | 0.9.1 | 2026-11-12 | 2026-12-18 |
-| 27 | [Snow Shot](https://github.com/mg-chao/snow-shot) — 截图、标注、钉图、离线 OCR 与录屏工具 | `scoop install snowshot` | 多架构 zip 便携 | 1.8.9 | 2026-11-11 | 2026-12-17 |
+| 27 | [Snow Shot](https://github.com/mg-chao/snow-shot) — 截图、标注、钉图、离线 OCR 与录屏工具 | `scoop install snowshot` | 多架构 zip 便携 | 1.9.0 | 2026-11-11 | 2026-12-18 |
 | 28 | [AltSnap](https://github.com/w3c0929/AltSnap) — 按住 Alt 拖动窗口（AltDrag 的维护延续版） | `scoop install altsnap` | zip 便携 | 1.68 | 2026-11-10 | 2026-11-10 |
 | 29 | [ELYTerminal](https://github.com/ELY-Open-Source/ELYTerminal) — 基于 GPUI 与 Ely 组件的终端 | `scoop install elyterminal` | 多架构 zip 便携 | 0.2.10 | 2026-11-09 | 2026-12-16 |
 | 30 | [WhoShitsonMyC](https://github.com/Kami958/WhoShitsonMyC) — 磁盘空间变化对比轻量小工具 | `scoop install whoshitsonmyc` | 单 exe | 1.2.5 | 2026-11-09 | 2026-12-13 |
@@ -163,7 +163,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 61 | [TaskbarPopup](https://github.com/DM74164/TaskbarPopup) — Windows 11 任务栏增强：最大化时隐藏任务栏让窗口铺满屏幕；长按 Win 弹出液态玻璃风格迷你任务栏（窗口缩略图 / 音量亮度 / 打字筛选） | `scoop install taskbarpopup` | 多架构 zip 便携 | 1.2.3 | 2026-10-12 | 2026-12-05 |
 | 62 | [FreeLLM API](https://github.com/tashfeenahmed/freellmapi) — 免费 LLM API 聚合网关：34 家免费提供商、635 个免费模型端点统一为一个 /v1 接口（智能路由 / 自动故障转移 / 密钥加密） | `scoop install freellmapi` | zip 便携 | 0.16.76 | 2026-10-11 | 2026-12-17 |
 | 63 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.57 | 2026-10-10 | 2026-12-18 |
-| 64 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | NSIS 解包 | 1.2.0 | 2026-10-10 | 2026-12-13 |
+| 64 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | NSIS 解包 | 1.2.1 | 2026-10-10 | 2026-12-18 |
 | 65 | [KeyCrash](https://github.com/Yuelioi/keycrash) — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector） | `scoop install keycrash` | zip 便携 | 0.3.1 | 2026-10-10 | 2026-11-01 |
 | 66 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 Tauri 解包 | 0.8.0 | 2026-10-10 | 2026-11-26 |
 | 67 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 便携 | 0.7.0 | 2026-10-10 | 2026-12-03 |
