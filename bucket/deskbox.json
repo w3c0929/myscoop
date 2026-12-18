@@ -1,0 +1,22 @@
+{
+    "version": "1.6.3",
+    "description": "A free, open-source Windows desktop organizer with native-feeling WinUI 3 widgets.",
+    "homepage": "https://deskbox.fun",
+    "license": "GPL-3.0",
+    "checkver": {
+        "github": "https://github.com/Tianyu199509/DeskBox"
+    },
+    "url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.3/DeskBox_Setup_1.6.3_x64.exe",
+    "autoupdate": {
+        "url": "https://github.com/Tianyu199509/DeskBox/releases/download/v$version/DeskBox_Setup_$version_x64.exe"
+    },
+    "hash": "sha256:0b2d5479394eed7fca915911868df1caef84f9bf97f750bf517da9dbc6fd7038",
+    "innosetup": true,
+    "bin": "DeskBox.exe",
+    "shortcuts": [
+        [
+            "DeskBox.exe",
+            "deskbox"
+        ]
+    ]
+}

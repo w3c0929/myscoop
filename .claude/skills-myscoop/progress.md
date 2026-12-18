@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-16）
+## 当前状态（截至 2026-12-18）
 
-- **收录软件总数**: 198 款
+- **收录软件总数**: 199 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 112 款
+- **第三方官方（引用原项目 Release）**: 113 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -343,6 +343,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **回退 HTML 表格 + 精简类型列为短标签（2026-12-16）**：用户反馈 HTML 表格无效 → `git revert cddf992` 恢复 README 原 Markdown 表格及 `_parse_readme_table` / `sync_readme_after_update` / CI 内联同步 / SKILL 原逻辑（本地 tools 同步恢复）。同时把两张清单表的「类型」列精简为统一短标签（88 种 → 27 种，最长字宽 118→17）：「单 exe 手动安装」→「单 exe 安装」、各 zip/portable zip 变体→「zip 便携」/「多架构 zip 便携」、解包类→「NSIS 解包」/「Inno 解包」/「Tauri 解包」/「多架构 … 解包」、「MSI 安装」「静默安装」「安装器注册」「自托管 exe」等；199 行中 196 行类型列变化，其余列逐字未动。`--check`、结构单测、`tools/sync_readme_versions.py --check` 均通过。
 
 - **移除 sumail（2026-12-16）**：作者已将 `w3c0929/sumail-releases` 设为私有（`gh api` 确认 private=true），公共用户无法 checkver/下载 → 按用户要求删除 `bucket/sumail.json`；README 第三方表移除该行并重编号 1..112，计数 199→198（第三方 113→112，本地 86 不变）。`--check` 一致。
+
+- **新增收录 deskbox（DeskBox 1.6.3）（2026-12-18）**：第三方官方 `Tianyu199509/DeskBox`（GPL-3.0，约 11.4k stars），免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun）。用户提供 `bucket/deskbox.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v1.6.3`（2026-12-17）为 latest 正式版；资产 `DeskBox_Setup_1.6.3_x64.exe`（41,543,336 字节）digest `sha256:0b2d5479…` 与清单 hash **逐字一致**（同 release 另有 arm64 版）；license GPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `DeskBox_Setup_$version_x64.exe` 与资产命名一致；字段齐全（`innosetup: true`，bin/shortcuts `DeskBox.exe`，仅 x64）。未下载/未安装。README 第三方表置顶 + 全表重编号（112→113），计数 198→199。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
