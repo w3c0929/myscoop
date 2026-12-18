@@ -135,7 +135,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 33 | [VMware Workstation](https://github.com/201853910/VMwareWorkstation) — 官网 VMware Workstation 安装包镜像（Windows x64，手动安装） | `scoop install vmware` | 单 exe 安装 | 26H1 | 2026-11-09 | 2026-11-09 |
 | 34 | [LiveZoom](https://github.com/w3c0929/live-screen-studio) — 直播用的屏幕平滑放大工具（Windows 版）：中键放大、平滑跟随 | `scoop install livezoom` | zip 便携 | 0.9.4 | 2026-11-08 | 2026-11-16 |
 | 35 | [TodoCue](https://github.com/NanmiCoder/TodoCue) — 本地优先的任务管理客户端：原生 UI + CLI + MCP，供 AI Agent 使用 | `scoop install todocue` | 多架构 NSIS 解包 | 0.10.3 | 2026-11-07 | 2026-11-13 |
-| 36 | [Win顺 (WinShun)](https://github.com/w3c0929/WinShun) — 文件、文件夹与内容即时搜索 | `scoop install winshun` | zip 便携 | 0.96.1 | 2026-11-07 | 2026-12-16 |
+| 36 | [Win顺 (WinShun)](https://github.com/w3c0929/WinShun) — 文件、文件夹与内容即时搜索 | `scoop install winshun` | zip 便携 | 0.98.3 | 2026-11-07 | 2026-12-18 |
 | 37 | [LibreGet](https://github.com/OpenSelena/libreget)（原 OmniGet） — 开源下载管理器：课程（Udemy/Hotmart）、YouTube、音乐及 1800+ 站点（Tauri 2 + Rust + Svelte） | `scoop install omniget` | 单 exe | 1.0.1 | 2026-11-07 | 2026-12-15 |
 | 38 | [Foxmail](https://www.foxmail.com/) — 邮件客户端（myscoop 覆盖 extras 滞后清单） | `scoop install foxmail` | 7z 便携 | 7.2.25.600 | 2026-11-07 | 2026-12-02 |
 | 39 | [NOIR](https://github.com/Verlintas/NOIR) — 手机隐私审计：用 adb 扫出 Android 应用的权限、上报端点与数据流向，并给出可回滚的处置 | `scoop install noir` | zip 便携 | 0.8.0 | 2026-11-05 | 2026-12-13 |
