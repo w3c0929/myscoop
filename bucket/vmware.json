@@ -1,20 +1,20 @@
 {
-    "version": "26H1",
+    "version": "26H2",
     "description": "手动上传官网的VMwareWorkstation安装包（Windows x64，手动安装）",
     "homepage": "https://github.com/201853910/VMwareWorkstation",
     "license": "unknown",
     "checkver": {
         "github": "https://github.com/201853910/VMwareWorkstation"
     },
-    "url": "https://github.com/201853910/VMwareWorkstation/releases/download/26H1/VMware-Workstation-Full-26H1u1-25688693.exe",
-    "hash": "sha256:3d775c3c2153600eef4642f95d519a514ba7e861400bda2598352bff792db473",
+    "url": "https://github.com/201853910/VMwareWorkstation/releases/download/26H2/VMware-Workstation-Full-26H2-25993741.exe",
+    "hash": "sha256:4ea3df5b039b0532ad1697c9deca5bb654ab1bde667f521f5ba9b86d62cd66fe",
     "post_install": "Start-Process (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName",
     "autoupdate": {
-        "url": "https://github.com/201853910/VMwareWorkstation/releases/download/$version/VMware-Workstation-Full-$versionu1-25688693.exe"
+        "url": "https://github.com/201853910/VMwareWorkstation/releases/download/$version/VMware-Workstation-Full-$version-25993741.exe"
     },
     "notes": [
         "官方只提供 Windows x64 安装器（VMware Workstation Windows 版没有 32 位/arm64 构建）；`.bundle` 是 Linux 安装包，已排除。",
         "此包只下载安装器，post_install 会自动启动，由你手动完成安装（与 Bandizip/IDM 同模式）。",
-        "同一 tag 下可能同时有基础版与 u1 更新版资产，清单已选用最新的 u1。"
+        "26H2 起资产命名改为 `VMware-Workstation-Full-<版本>-<构建号>.exe`（不再带 u1 后缀，构建号随版本变化）；autoupdate 模板按当前构建号 25993741 写，上游再换构建号时需同步模板。"
     ]
 }
