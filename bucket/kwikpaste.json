@@ -1,0 +1,27 @@
+{
+    "version": "2.1.1",
+    "description": "快贴 KwikPaste · A fast, local-first clipboard manager for macOS and Windows, written in pure Rust with a GPU-rendered native UI (GPUI). No WebView, tiny memory footprint.",
+    "homepage": "https://paste.fastthree.com",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/ManSanDADADA/KwikPaste"
+    },
+    "url": "https://github.com/ManSanDADADA/KwikPaste/releases/download/v2.1.1/KwikPaste_2.1.1_x64_portable.zip",
+    "hash": "sha256:d5c0d0864f9813889f5aa7c80bdc2ef7cde71f0762a72a6e9c0d511c0d5a92eb",
+    "autoupdate": {
+        "url": "https://github.com/ManSanDADADA/KwikPaste/releases/download/v$version/KwikPaste_$version_x64_portable.zip"
+    },
+    "extract_dir": "KwikPaste",
+    "persist": "data",
+    "bin": "KwikPaste.exe",
+    "shortcuts": [
+        [
+            "KwikPaste.exe",
+            "kwikpaste"
+        ]
+    ],
+    "notes": [
+        "便携模式：上游 portable.txt 使历史记录、设置和日志保存在程序旁的 data 目录；已通过 Scoop persist 持久化到 persist\\kwikpaste\\data，升级不丢失。",
+        "不要删除程序目录中的 portable.txt，否则会改用 %LOCALAPPDATA% 目录。"
+    ]
+}

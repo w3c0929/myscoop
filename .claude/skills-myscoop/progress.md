@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-18）
 
-- **收录软件总数**: 199 款
+- **收录软件总数**: 200 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 113 款
+- **第三方官方（引用原项目 Release）**: 114 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -345,6 +345,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **移除 sumail（2026-12-16）**：作者已将 `w3c0929/sumail-releases` 设为私有（`gh api` 确认 private=true），公共用户无法 checkver/下载 → 按用户要求删除 `bucket/sumail.json`；README 第三方表移除该行并重编号 1..112，计数 199→198（第三方 113→112，本地 86 不变）。`--check` 一致。
 
 - **新增收录 deskbox（DeskBox 1.6.3）（2026-12-18）**：第三方官方 `Tianyu199509/DeskBox`（GPL-3.0，约 11.4k stars），免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun）。用户提供 `bucket/deskbox.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v1.6.3`（2026-12-17）为 latest 正式版；资产 `DeskBox_Setup_1.6.3_x64.exe`（41,543,336 字节）digest `sha256:0b2d5479…` 与清单 hash **逐字一致**（同 release 另有 arm64 版）；license GPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `DeskBox_Setup_$version_x64.exe` 与资产命名一致；字段齐全（`innosetup: true`，bin/shortcuts `DeskBox.exe`，仅 x64）。未下载/未安装。README 第三方表置顶 + 全表重编号（112→113），计数 198→199。
+
+- **新增收录 kwikpaste（快贴 KwikPaste 2.1.1）（2026-12-18）**：第三方官方 `ManSanDADADA/KwikPaste`（Apache-2.0，约 87 stars），本地优先的跨平台剪贴板管理器（Rust + GPUI 原生 UI，无 WebView；官网 paste.fastthree.com）。用户此前已安装并确认验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.1.1`（2026-12-17）为 latest 正式版；资产 `KwikPaste_2.1.1_x64_portable.zip`（9,503,120 字节）digest `sha256:d5c0d086…` 与清单 hash **逐字一致**（另有 arm64 便携 zip 未收录）；license Apache-2.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `KwikPaste_$version_x64_portable.zip` 与资产命名一致；extract_dir `KwikPaste`、bin/shortcuts `KwikPaste.exe` 与本机安装一致。**修正**：补 `"persist": "data"`（上游 portable.txt 使历史/设置/日志存于程序旁 data，原先落在版本目录升级会丢）并加 notes；本机先复制 `apps\kwikpaste\current\data` → `persist\kwikpaste\data` 再卸载重装，`current\data` 已为指向 persist 的 Junction、原有数据（logs/prod）保留。README 第三方表置顶 + 全表重编号（113→114），计数 199→200。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
