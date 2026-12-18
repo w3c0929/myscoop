@@ -641,8 +641,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 9c72676 (HEAD -> main) 新增收录 deskbox（DeskBox 1.6.3，Inno 解包）
-* 47683b3 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 1101594 (HEAD -> main) 新增收录 kwikpaste（KwikPaste 2.1.1，补 persist data）
+* a004fcd (origin/main, origin/HEAD) progress.md 更新提交历史
+* 9c72676 新增收录 deskbox（DeskBox 1.6.3，Inno 解包）
+* 47683b3 progress.md 更新提交历史
 * dd7c965 同步 README 第三方版本与日期列
 * 7682d4a 自动更新第三方软件
 * dc8e6bd progress.md 更新提交历史
