@@ -103,7 +103,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 1 | [RecompLauncher](https://github.com/elripalda/RecompLauncher) — PC recomps 启动器：一站式查找、安装、更新并启动 PC 重编译游戏（GPL-3.0） | `scoop install recomplauncher` | NSIS 解包 | 0.95.0-beta.2 | 2026-12-19 | 2026-12-19 |
 | 2 | [MameKeyNote](https://github.com/Mamekokwai/MameKeyNote) — 可视化键盘快捷键整理工具（交互式键盘图，支持 Obsidian 插件 / 桌面端 Tauri v2 / Web；MIT） | `scoop install mamekeynote` | NSIS 解包 | 0.2.7 | 2026-12-19 | 2026-12-19 |
 | 3 | [MyPic](https://github.com/hippo-yf/MyPic) — 面向 Windows 11 x64 的便携图片查看器（GPL-3.0） | `scoop install mypic` | zip 便携 | 1.0.4 | 2026-12-19 | 2026-12-19 |
-| 4 | [TailRemote](https://github.com/LewisOrton/tailremote) — 极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；AGPL-3.0） | `scoop install tailremote` | zip 便携 | 2.3.1 | 2026-12-19 | 2026-12-19 |
+| 4 | [TailRemote](https://github.com/LewisOrton/tailremote) — 极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；AGPL-3.0） | `scoop install tailremote` | zip 便携 | 2.3.2 | 2026-12-19 | 2026-12-20 |
 | 5 | [快贴 KwikPaste](https://github.com/ManSanDADADA/KwikPaste) — 本地优先的跨平台剪贴板管理器（Rust + GPUI 原生界面，无 WebView；Apache-2.0） | `scoop install kwikpaste` | zip 便携 | 2.1.1 | 2026-12-18 | 2026-12-18 |
 | 6 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.3 | 2026-12-18 | 2026-12-18 |
 | 7 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
@@ -114,7 +114,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 12 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | zip 便携 | 0.2.29 | 2026-12-05 | 2026-12-10 |
 | 13 | [OpalDesk](https://github.com/lengsukq/OpalDesk) — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT） | `scoop install opaldesk` | NSIS 解包 | 1.0.44 | 2026-12-05 | 2026-12-19 |
 | 14 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | zip 便携 | 0.2.3 | 2026-12-03 | 2026-12-17 |
-| 15 | [VibeBar](https://github.com/NanmiCoder/VibeBar) — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT） | `scoop install vibebar` | 多架构 NSIS 解包 | 0.1.18 | 2026-12-02 | 2026-12-18 |
+| 15 | [VibeBar](https://github.com/NanmiCoder/VibeBar) — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT） | `scoop install vibebar` | 多架构 NSIS 解包 | 0.1.19 | 2026-12-02 | 2026-12-20 |
 | 16 | [IME Indicator](https://github.com/HaujetZhao/IME-Indicator) — Windows 输入法中英状态指示器（光标/鼠标处彩色小球实时提示中英状态，进入输入框自动切换；Rust 单文件 exe） | `scoop install imeindicator` | 单 exe | 1.1.6 | 2026-12-02 | 2026-12-14 |
 | 17 | [Komi Store](https://github.com/komi-store/komi-store) — 面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store，Apache-2.0） | `scoop install komistore` | zip 便携 | 1.9.4 | 2026-12-02 | 2026-12-02 |
 | 18 | [NcduWin](https://github.com/xiaodingfeng/ncdu-win-qt) — Windows 磁盘使用分析工具（Rust + Tauri 2：NTFS MFT 高速扫描、树图视图、垃圾/大文件/重复文件清理，MIT） | `scoop install ncduwin` | zip 便携 | 3.0.1 | 2026-11-30 | 2026-12-10 |
@@ -146,7 +146,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 44 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 便携 | 0.15 | 2026-11-05 | 2026-11-29 |
 | 45 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 安装 | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 46 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 便携 | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 47 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.6774 | 2026-11-03 | 2026-12-19 |
+| 47 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.6799 | 2026-11-03 | 2026-12-20 |
 | 48 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | NSIS 解包 | 11.4.1 | 2026-10-31 | 2026-12-19 |
 | 49 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 zip 便携 | 0.7.4 | 2026-10-31 | 2026-12-19 |
 | 50 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 便携 | 0.14.25 | 2026-10-30 | 2026-12-19 |
@@ -168,7 +168,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 66 | [SwitchHosts](https://github.com/w3c0929/SwitchHosts) — Hosts 文件快速切换管理工具（自建构建仓库） | `scoop install switchhosts` | zip 便携 | 5.1.12 | 2026-10-10 | 2026-12-03 |
 | 67 | [TaskbarPopup](https://github.com/DM74164/TaskbarPopup) — Windows 11 任务栏增强：最大化时隐藏任务栏让窗口铺满屏幕；长按 Win 弹出液态玻璃风格迷你任务栏（窗口缩略图 / 音量亮度 / 打字筛选） | `scoop install taskbarpopup` | 多架构 zip 便携 | 1.2.3 | 2026-10-12 | 2026-12-05 |
 | 68 | [FreeLLM API](https://github.com/tashfeenahmed/freellmapi) — 免费 LLM API 聚合网关：34 家免费提供商、635 个免费模型端点统一为一个 /v1 接口（智能路由 / 自动故障转移 / 密钥加密） | `scoop install freellmapi` | zip 便携 | 0.16.78 | 2026-10-11 | 2026-12-19 |
-| 69 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.58 | 2026-10-10 | 2026-12-19 |
+| 69 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.59 | 2026-10-10 | 2026-12-20 |
 | 70 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | NSIS 解包 | 1.2.2 | 2026-10-10 | 2026-12-18 |
 | 71 | [KeyCrash](https://github.com/Yuelioi/keycrash) — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector） | `scoop install keycrash` | zip 便携 | 0.3.1 | 2026-10-10 | 2026-11-01 |
 | 72 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 Tauri 解包 | 0.8.0 | 2026-10-10 | 2026-11-26 |
@@ -202,7 +202,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 100 | [TOKENICODE DeepSeek Alpha](https://github.com/mistydew/tokenicode-deepseek-alpha) — DeepSeek/CC Switch TOKENICODE 分支 | `scoop install tokenicode` | 单 exe | 1.0.8 | 2026-10-10 | 2026-10-10 |
 | 101 | [MSST-GUI](https://github.com/AliceNavigator/Music-Source-Separation-Training-GUI) — 音乐源分离推理工具 | `scoop install msst-gui` | 单 exe | 1.4.0 | 2026-10-10 | 2026-10-10 |
 | 102 | [Lertaro](https://github.com/Lertaro/Lertaro) — 本地文件搜索与生产力工具（Everything/Listary 替代品，C# WPF + NT 服务，NTFS MFT 解析与实时 USN 监控） | `scoop install lertaro` | 多架构 zip 便携 | 5.14.9 | 2026-10-10 | 2026-12-17 |
-| 103 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | zip 便携 | 0.5.1 | 2026-10-10 | 2026-12-04 |
+| 103 | [BeeLlama](https://github.com/Anbeeld/beellama.cpp) — llama.cpp 分支，KV 缓存精度优化，更长上下文同显存更高精度（Windows CUDA 13.3） | `scoop install beellama-cpp` | zip 便携 | 0.5.2 | 2026-10-10 | 2026-12-20 |
 | 104 | [baulk](https://github.com/baulk/baulk) — Minimal Package Manager for Windows | `scoop install baulk` | 多架构 zip 便携 | 6.1.0 | 2026-10-10 | 2026-10-10 |
 | 105 | [Keyviz](https://github.com/mulaRahul/keyviz) — 键盘/鼠标操作实时可视化 | `scoop install keyviz` | MSI 安装 | 2.1.1 | 2026-10-10 | 2026-10-10 |
 | 106 | [Windows磁盘迁移工具](https://github.com/bjfwan/windows-disk-tool) — 智能扫描、批量迁移、符号链接 | `scoop install windisktool` | 单 exe | 2.0 | 2026-10-10 | 2026-10-10 |
