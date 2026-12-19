@@ -1,5 +1,5 @@
 {
-    "version": "1.0.43",
+    "version": "1.0.44",
     "description": "Root-free Android multi-display desktop workstation (LocalDeX, native macOS streaming & Type-C external display) with Liquid Glass window engine.",
     "homepage": "https://github.com/lengsukq/OpalDesk",
     "license": "MIT",
@@ -7,11 +7,11 @@
         "github": "https://github.com/lengsukq/OpalDesk",
         "tag_regex": "^v([\\d.]+)$"
     },
-    "url": "https://github.com/lengsukq/OpalDesk/releases/download/v1.0.43/OpalCast_v1.0.43-windows-x64-setup.exe",
+    "url": "https://github.com/lengsukq/OpalDesk/releases/download/v1.0.44/OpalCast_v1.0.44-windows-x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/lengsukq/OpalDesk/releases/download/v$version/OpalCast_v$version-windows-x64-setup.exe"
     },
-    "hash": "sha256:e34655c744b28a1c53d21b1fb42d745be3c194e58d97c7ac0f5ea0dba5a94a1a",
+    "hash": "sha256:f96b43c6ef450cf594f5feaee07ea02bf3c8313f46811d80961017034bb941cd",
     "bin": "opaldesk-windows.exe",
     "shortcuts": [
         [
