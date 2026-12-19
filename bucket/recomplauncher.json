@@ -1,0 +1,26 @@
+{
+    "version": "0.95.0-beta.2",
+    "description": "PC recomps, all in one place. Find, install, update and play PC recomps from one launcher.",
+    "homepage": "https://github.com/elripalda/RecompLauncher",
+    "license": "GPL-3.0",
+    "checkver": {
+        "github": "https://github.com/elripalda/RecompLauncher"
+    },
+    "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_x64-setup.exe",
+    "autoupdate": {
+        "url": "https://github.com/elripalda/RecompLauncher/releases/download/v$version/RecompLauncher_$version_x64-setup.exe"
+    },
+    "hash": "sha256:e0942b4ed4bde9838bf9282f6949a685719ad17d950207b8e46dd5c214d07e3d",
+    "bin": "recomplauncher.exe",
+    "shortcuts": [
+        [
+            "recomplauncher.exe",
+            "recomplauncher"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ]
+}

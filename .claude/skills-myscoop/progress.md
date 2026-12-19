@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-19）
 
-- **收录软件总数**: 203 款
+- **收录软件总数**: 204 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 117 款
+- **第三方官方（引用原项目 Release）**: 118 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -357,6 +357,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **新增收录 mypic（MyPic 1.0.4）（2026-12-19）**：第三方官方 `hippo-yf/MyPic`（GPL-3.0，约 30 stars），面向 Windows 11 x64 的便携图片查看器。用户提供 `bucket/mypic.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `1.0.4`（2026-12-18）为 latest 正式版（tag 无 v 前缀）；资产 `MyPic-1.0.4-Windows-x64-Portable.zip`（1,542,333 字节）digest `sha256:c504df84…` 与清单 hash **逐字一致**；license GPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `$version/MyPic-$version-Windows-x64-Portable.zip` 与资产命名一致；字段齐全（bin/shortcuts `MyPic.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（115→116），计数 201→202。
 
 - **资产过滤修复（.js/.css）+ 新增收录 mamekeynote（MameKeyNote 0.2.7）（2026-12-19）**：用户运行 `--add` 时选择列表里 `main.js`（0 分）、`styles.css`（0 分）排在真正的 `MameKeyNote_0.2.7_x64-setup.exe`（-8 分）前。根因：`is_windows_asset` 未排除网页源码后缀。修复：排除 `.js .mjs .cjs .jsx .ts .tsx .css .scss .sass .less .vue .svelte .htm .php`，`score_asset` 防御性兜底同步 -100；本地 `tools/test_guards.py` 补用例，模拟 MameKeyNote 资产只剩 setup exe。随后用户生成的 `bucket/mamekeynote.json` 收录（用户确认已验证，规则 28 仅静态检查）：release `0.2.7`（2026-12-17）latest 正式版（tag 无 v 前缀）；资产 `MameKeyNote_0.2.7_x64-setup.exe`（3,365,364 字节）digest `sha256:37e019c8…` 与清单 hash **逐字一致**；license MIT 与仓库一致；autoupdate 模板 `$version/MameKeyNote_$version_x64-setup.exe` 匹配；`bin: mamekeynote-desktop.exe` 与上游 `apps/desktop/src-tauri/Cargo.toml` 包名 `mamekeynote-desktop` 一致；pre_install 解包 NSIS（app-*.7z / 外层 7z）；description 由占位文字改为实际简介。README 第三方表置顶 + 全表重编号（116→117），计数 202→203。
+
+- **新增收录 recomplauncher（RecompLauncher 0.95.0-beta.2）（2026-12-19）**：第三方官方 `elripalda/RecompLauncher`（GPL-3.0，约 6.4k stars），PC recomps 启动器：一站式查找、安装、更新并启动 PC 重编译游戏。用户提供 `bucket/recomplauncher.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.95.0-beta.2`（2026-12-12）为最新（Pre-release；仓库只发 prerelease，`/releases/latest` 404，脚本 `get_latest_release` 已有 prerelease 回退兼容，`--dry-run` 0 更新）；资产 `RecompLauncher_0.95.0-beta.2_x64-setup.exe`（15,444,720 字节）digest `sha256:e0942b4e…` 与清单 hash **逐字一致**；license GPL-3.0 与仓库一致；autoupdate 模板 `v$version/RecompLauncher_$version_x64-setup.exe` 匹配（tag 带 v）；字段齐全（pre_install 解包 NSIS 的 app-*.7z / 外层 7z，bin/shortcuts `recomplauncher.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（117→118），计数 203→204。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
