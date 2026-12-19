@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-19）
 
-- **收录软件总数**: 201 款
+- **收录软件总数**: 202 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 115 款
+- **第三方官方（引用原项目 Release）**: 116 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -353,6 +353,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **egolite 升级 0.6.5.30 → 0.6.5.36（2026-12-18）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期（上游新版，自托管资产未生成）。触发「打包 egolite」workflow（run 50224361492，`gh run watch` 等待完成，success）→ 上传 `egolite-0.6.5.36.7z`（171,215,110 字节，sha256 `0449c5e5…`，workflow 日志与 release API digest 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（2026-12-18）同步。未本地安装实测。
 
 - **新增收录 tailremote（TailRemote 2.2.0）（2026-12-19）**：第三方官方 `LewisOrton/tailremote`（AGPL-3.0，约 11.2k stars），极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；官网 tailremote.com）。用户提供 `bucket/tailremote.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.2.0`（2026-12-16）为 latest 正式版；资产 `TailRemote-2.2.0-windows-x64.zip`（633,528 字节）digest `sha256:8660e1db…` 与清单 hash **逐字一致**；license AGPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `TailRemote-$version-windows-x64.zip` 与资产命名一致；字段齐全（extract_dir `TailRemote`，bin/shortcuts `TailRemote.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（114→115），计数 200→201。
+
+- **新增收录 mypic（MyPic 1.0.4）（2026-12-19）**：第三方官方 `hippo-yf/MyPic`（GPL-3.0，约 30 stars），面向 Windows 11 x64 的便携图片查看器。用户提供 `bucket/mypic.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `1.0.4`（2026-12-18）为 latest 正式版（tag 无 v 前缀）；资产 `MyPic-1.0.4-Windows-x64-Portable.zip`（1,542,333 字节）digest `sha256:c504df84…` 与清单 hash **逐字一致**；license GPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `$version/MyPic-$version-Windows-x64-Portable.zip` 与资产命名一致；字段齐全（bin/shortcuts `MyPic.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（115→116），计数 201→202。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
