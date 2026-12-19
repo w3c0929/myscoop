@@ -1,16 +1,16 @@
 {
-    "version": "0.8.5",
+    "version": "0.8.6",
     "description": "Windows shell replacement in Rust: taskbar, file manager, NTFS search, task manager, disk cleaner. One installer exe.",
     "homepage": "https://github.com/Lemxy/WinRust",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/Lemxy/WinRust"
     },
-    "url": "https://github.com/Lemxy/WinRust/releases/download/v0.8.5/WinRust.exe",
+    "url": "https://github.com/Lemxy/WinRust/releases/download/v0.8.6/WinRust.exe",
     "autoupdate": {
         "url": "https://github.com/Lemxy/WinRust/releases/download/v$version/WinRust.exe"
     },
-    "hash": "sha256:dadd94058e1aac81637b295ee0c5946b2c378df50b4203563f55595b71cc651e",
+    "hash": "sha256:a372413cd3b9fe3e65be920173b0e1e2bb43535abdabb11f49171e5316f70194",
     "bin": "WinRust.exe",
     "shortcuts": [
         [
