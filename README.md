@@ -109,7 +109,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 7 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
 | 8 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.1.1 | 2026-12-15 | 2026-12-15 |
 | 9 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.8.7 | 2026-12-14 | 2026-12-19 |
-| 10 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | NSIS 解包 | 5.2.6 | 2026-12-13 | 2026-12-18 |
+| 10 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | NSIS 解包 | 5.2.7 | 2026-12-13 | 2026-12-20 |
 | 11 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | zip 便携 | 0.2.33 | 2026-12-10 | 2026-12-10 |
 | 12 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | zip 便携 | 0.2.29 | 2026-12-05 | 2026-12-10 |
 | 13 | [OpalDesk](https://github.com/lengsukq/OpalDesk) — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT） | `scoop install opaldesk` | NSIS 解包 | 1.0.44 | 2026-12-05 | 2026-12-19 |
@@ -146,7 +146,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 44 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 便携 | 0.15 | 2026-11-05 | 2026-11-29 |
 | 45 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 安装 | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 46 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 便携 | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 47 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.6799 | 2026-11-03 | 2026-12-20 |
+| 47 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.6809 | 2026-11-03 | 2026-12-20 |
 | 48 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | NSIS 解包 | 11.4.1 | 2026-10-31 | 2026-12-19 |
 | 49 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 zip 便携 | 0.7.4 | 2026-10-31 | 2026-12-19 |
 | 50 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 便携 | 0.14.25 | 2026-10-30 | 2026-12-19 |
