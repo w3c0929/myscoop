@@ -1,0 +1,26 @@
+{
+    "version": "0.2.7",
+    "description": "MameKeyNote — 可视化键盘快捷键整理工具（交互式键盘图输入，支持 Obsidian 插件 / 桌面端 Tauri v2 / Web）",
+    "homepage": "https://github.com/Mamekokwai/MameKeyNote",
+    "license": "MIT",
+    "checkver": {
+        "github": "https://github.com/Mamekokwai/MameKeyNote"
+    },
+    "url": "https://github.com/Mamekokwai/MameKeyNote/releases/download/0.2.7/MameKeyNote_0.2.7_x64-setup.exe",
+    "autoupdate": {
+        "url": "https://github.com/Mamekokwai/MameKeyNote/releases/download/$version/MameKeyNote_$version_x64-setup.exe"
+    },
+    "hash": "sha256:37e019c8a31c7f9aa33335f1766b6540140b3d352589cf9ebe2105bee5f34ba7",
+    "bin": "mamekeynote-desktop.exe",
+    "shortcuts": [
+        [
+            "mamekeynote-desktop.exe",
+            "mamekeynote"
+        ]
+    ],
+    "pre_install": [
+        "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
+        "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
+        "if ($__app7z) { Expand-7zipArchive $__app7z.FullName \"$dir\"; Remove-Item \"$dir\\_extract\" -Recurse -Force } else { Move-Item \"$dir\\_extract\\*\" \"$dir\" -Force; Remove-Item \"$dir\\_extract\" -Recurse -Force }"
+    ]
+}

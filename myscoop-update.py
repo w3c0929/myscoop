@@ -711,11 +711,15 @@ def is_windows_asset(name):
     #   教训：vtracer 的 VTracer_1.0.0-alpha.4_x64.SHA256SUMS）
     if re.search(r"(?i)\.(?:sha\d{0,3}sums?|md5sums?|checksums?|digests?|sums?)$", base):
         return False
-    # 排除源码包（-source / -src 独立段）与脚本文件——都不是可安装的 Windows 包
-    # （教训：kvmem-llama.cpp 的 -source.zip 曾被当 Windows 资产兜底进 32bit/arm64）
+    # 排除源码包（-source / -src 独立段）与脚本/网页源码文件——都不是可安装的 Windows 包
+    # （教训：kvmem-llama.cpp 的 -source.zip 曾被当 Windows 资产兜底进 32bit/arm64；
+    #   教训：MameKeyNote 的 release 附带 main.js / styles.css（0 分），曾把真正的
+    #   MameKeyNote_0.2.7_x64-setup.exe（-8 分）挤到后面）
     if re.search(r"(?:^|[-_.])(?:src|source)(?:[-_.]|$)", base):
         return False
-    if base.endswith((".ps1", ".psm1", ".sh", ".bash", ".bat", ".cmd", ".py", ".rb", ".pl")):
+    if base.endswith((".ps1", ".psm1", ".sh", ".bash", ".bat", ".cmd", ".py", ".rb", ".pl",
+                      ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".css", ".scss", ".sass",
+                      ".less", ".vue", ".svelte", ".htm", ".php")):
         return False
     # 跨平台编译的裸二进制后缀（Go/Rust 等无 .exe 平台产物，如 ttyd.arm / ttyd.x86_64 / ttyd.i686）
     if base.endswith((".arm", ".armhf", ".i686", ".i386", ".i586", ".x86_64", ".amd64",
@@ -923,7 +927,8 @@ def score_asset(name):
     # is_windows_asset 已排除这些后缀，此处防止规则漏网时靠 "x64" 加分反超真正的安装包。
     if re.search(r'(?i)\.(?:minisig|sig|asc|sha\d*|sums?|sbom|pem|crt|attestation|intoto|'
                  r'pdb|zsync|nupkg|snupkg|snap|flatpak|ipa|debug|dwarf|map|'
-                 r'png|jpg|jpeg|gif|ico|svg|webp|bmp|bin|xz|zst|gz|bz2|dat|db|sqlite|xpi|crx)$', lower):
+                 r'png|jpg|jpeg|gif|ico|svg|webp|bmp|bin|xz|zst|gz|bz2|dat|db|sqlite|xpi|crx|'
+                 r'js|mjs|cjs|jsx|ts|tsx|css|scss|sass|less|vue|svelte|htm|html|php)$', lower):
         score -= 100
     if re.search(r'(?i)(?:^|[-_.])symbols?(?:[-_.]|$)', lower) or 'chrome-web-store' in lower:
         score -= 100
