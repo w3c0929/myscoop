@@ -309,6 +309,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 84 | 系统常用功能助手 — Windows 系统工具箱 | `scoop install syshelper` | 单 exe | 3.0 | 2026-10-10 | 2026-10-10 |
 | 85 | [WGestures](https://github.com/yingDev/WGestures) — 全局鼠标手势（上游已归档） | `scoop install wgestures` | zip 便携 | 1.8.5.0 | 2026-10-10 | 2026-10-10 |
 | 86 | [Uninstall Tool](https://www.crystalidea.com/uninstall-tool) — 强力卸载工具 | `scoop install uninstalltool` | zip 便携 | 3.4.3 | 2026-10-10 | 2026-10-10 |
+| [ReMynd](https://remyndai.com) | 为你的 Mac 和 AI Agent 打造的本地照相记忆桌面应用。 | - | Productivity | - | - | - |
 
 ---
 
