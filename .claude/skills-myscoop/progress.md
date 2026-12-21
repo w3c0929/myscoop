@@ -653,9 +653,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* f69e3dc (HEAD -> main) 同步 README 第三方版本与日期列
+* e52c63b (HEAD -> main) 同步 README 第三方版本与日期列
+* 0d26069 自动更新第三方软件
+* 9f62387 (origin/main) progress.md 更新提交历史
+* f69e3dc 同步 README 第三方版本与日期列
 * f29de27 自动更新第三方软件
-* d452cb2 (origin/main) progress.md 更新提交历史
+* d452cb2 progress.md 更新提交历史
 * e7082c9 同步 README 第三方版本与日期列
 * 4fc17f8 自动更新第三方软件
 * 2063605 progress.md 更新提交历史
