@@ -2667,6 +2667,42 @@ def find_7z():
     return None
 
 
+def list_archive_files(path):
+    """列出压缩包内文件（相对路径，/ 分隔，不含目录）。zip 用 zipfile，7z 用 7z CLI（-slt -ba）。"""
+    p = Path(path)
+    if str(p).lower().endswith(".7z"):
+        import subprocess
+        z = find_7z()
+        if not z:
+            raise RuntimeError("未找到 7z（请先 scoop install 7zip，或把 7z 加入 PATH）")
+        r = subprocess.run([z, "l", "-slt", "-ba", "-sccUTF-8", str(p)],
+                           capture_output=True, timeout=180)
+        if r.returncode != 0:
+            msg = (r.stderr or r.stdout).decode("utf-8", "replace").strip().splitlines()
+            raise RuntimeError("7z 列表失败: " + (msg[-1] if msg else f"exit {r.returncode}"))
+        out = r.stdout.decode("utf-8", "replace")
+        names = []
+        for block in re.split(r"\r?\n\r?\n", out):
+            fields = {}
+            for line in block.splitlines():
+                if " = " in line:
+                    k, v = line.split(" = ", 1)
+                    fields[k.strip()] = v.strip()
+            nm = fields.get("Path")
+            if not nm:
+                continue
+            attrs = fields.get("Attributes", "")
+            if fields.get("Folder") == "+" or "D" in attrs:
+                continue
+            nm = nm.replace("\\", "/")
+            if nm and not nm.endswith("/"):
+                names.append(nm)
+        return names
+    import zipfile
+    with zipfile.ZipFile(p) as zf:
+        return [n for n in zf.namelist() if not n.endswith("/")]
+
+
 NSIS_PRE_INSTALL = [
     "Expand-7zipArchive (Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1).FullName \"$dir\\_extract\"",
     "$__app7z = Get-ChildItem \"$dir\\_extract\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
@@ -3298,17 +3334,15 @@ def finalize_direct_manifest(template, out_dir, app_name, drop=(), assume_digest
             size = tmp.stat().st_size
             digest = sha256_hex(tmp)
             print(f"[下载完成] {size / 1048576:.1f}MB  sha256:{digest[:16]}...")
-        # zip 探测：顶层 exe 提示 + 单顶层目录自动扁平化（版本无关，--no-flatten 禁用）
-        if url.lower().endswith(".zip"):
+        # 压缩包探测（zip/7z）：顶层 exe 提示 + 单顶层目录自动扁平化（版本无关，--no-flatten 禁用）
+        if url.lower().split("#")[0].endswith((".zip", ".7z")):
             try:
-                import zipfile
-                with zipfile.ZipFile(tmp) as z:
-                    names = z.namelist()
+                names = list_archive_files(tmp)
                 if not template.get("bin"):
                     exes = sorted({n for n in names if n.lower().endswith(".exe")
                                    and "/" not in n and "\\" not in n})
                     if exes:
-                        print(f"[zip探测] 顶层 exe: {', '.join(exes[:6])}"
+                        print(f"[压缩包探测] 顶层 exe: {', '.join(exes[:6])}"
                               f"{'...' if len(exes) > 6 else ''}")
                         print(f"          如需补 bin/shortcuts，可用 --exe-name {exes[0]} 重新生成，或手动添加")
                 if (template.get("bin") and "pre_install" not in template
@@ -3323,7 +3357,7 @@ def finalize_direct_manifest(template, out_dir, app_name, drop=(), assume_digest
                             # --unzip：无条件解压拍平（不检测 exe，内部层级保留），
                             # 自动从 zip 定位 exe 子路径补全 bin/shortcuts
                             template["pre_install"] = [UNZIP_PRE_INSTALL]
-                            tip = (f"[zip探测] 单层打包目录「{tops[0]}」：已按 --unzip 添加无条件解压拍平 "
+                            tip = (f"[压缩包探测] 单层打包目录「{tops[0]}」：已按 --unzip 添加无条件解压拍平 "
                                    f"pre_install（不检测 exe，内部层级保留）")
                             if "--flatten" in sys.argv[1:]:
                                 tip += "；--flatten 被忽略（--unzip 优先）"
@@ -3339,7 +3373,7 @@ def finalize_direct_manifest(template, out_dir, app_name, drop=(), assume_digest
                                     template["shortcuts"][0][0] = newbin
                         else:
                             template["pre_install"] = [FLATTEN_PRE_INSTALL]
-                            print(f"[zip探测] 单层打包目录「{tops[0]}」：已自动添加扁平化 pre_install"
+                            print(f"[压缩包探测] 单层打包目录「{tops[0]}」：已自动添加扁平化 pre_install"
                                   f"（bin 直接落在 $dir 根，版本升级免维护；--no-flatten 可禁用）")
             except Exception:
                 pass
@@ -3566,8 +3600,8 @@ def fill_bin_manifest(tpath, out_dir, app_name=None, select=None):
     _warn_if_prerelease(template.get("version") or version_from_link(url), "（--fill-bin）", arg_value("--name") or Path(tpath).stem)
     if multi_arch:
         print(f"[探测] 多架构清单：下载 64bit 主架构资产探测（bin/extract_dir 各架构通用）")
-    if not url.lower().endswith(".zip"):
-        print("[错误] --fill-bin 仅支持 zip 类清单（exe 直链请用 --exe-name 重新 --add）")
+    if not url.lower().split("#")[0].endswith((".zip", ".7z")):
+        print("[错误] --fill-bin 仅支持 zip/7z 类清单（exe 直链请用 --exe-name 重新 --add）")
         return None
     if not app_name:
         app_name = arg_value("--name") or Path(tpath).stem
@@ -3594,12 +3628,10 @@ def fill_bin_manifest(tpath, out_dir, app_name=None, select=None):
             return None
         digest = sha256_hex(tmp)
     try:
-        import zipfile
-        with zipfile.ZipFile(tmp) as z:
-            names = [n for n in z.namelist() if not n.endswith("/")]
+        names = list_archive_files(tmp)
     except Exception as e:
         tmp.unlink(missing_ok=True)
-        print(f"[错误] 无法读取 zip: {e}")
+        print(f"[错误] 无法读取压缩包: {e}")
         return None
     if tmpl_digest and tmpl_digest != digest:
         print(f"[警告] 实测 hash 与清单不一致（{digest[:16]}...），将按实测值更新")
@@ -3608,12 +3640,17 @@ def fill_bin_manifest(tpath, out_dir, app_name=None, select=None):
 
     # 列出全部 exe（顶层优先 + 名称排序）
     exes = [n for n in names if n.lower().endswith(".exe")]
-    exes.sort(key=lambda n: (("/" in n), n.lower()))
+    # 过滤助手 exe（updater/uninstall/7z 等），全被过滤时保留原列表；短文件名优先
+    # （教训：DotIsle 便携包内 DotIsle.Updater.exe 按字母序排第 1，主程序是 LyricIsland.exe）
+    _non_helper = [n for n in exes if not _is_helper_exe(Path(n).name)]
+    exes.sort(key=lambda n: (("/" in n), len(Path(n).name), n.lower()))
+    if _non_helper:
+        exes = sorted(_non_helper, key=lambda n: (("/" in n), len(Path(n).name), n.lower()))
     if not exes:
         tmp.unlink(missing_ok=True)
-        print(f"[提示] {app_name}: zip 内未发现 exe（可能是脚本类应用），无法自动补 bin")
+        print(f"[提示] {app_name}: 压缩包内未发现 exe（可能是脚本类应用），无法自动补 bin")
         return None
-    print(f"[探测] zip 内可执行文件（共 {len(exes)} 个）:")
+    print(f"[探测] 压缩包内可执行文件（共 {len(exes)} 个）:")
     for i, e in enumerate(exes, 1):
         print(f"    {i}: {e}")
 
@@ -3686,7 +3723,7 @@ def fill_bin_manifest(tpath, out_dir, app_name=None, select=None):
                 print(f"[extract_dir] {top}（已设置模板: {au.get('extract_dir', top)}）")
             bin_name = choice.split("/", 1)[1]
         else:
-            print(f"[警告] zip 结构较复杂（多目录/顶层散文件），未自动设置 extract_dir，"
+            print(f"[警告] 压缩包结构较复杂（多目录/顶层散文件），未自动设置 extract_dir，"
                   f"bin 将使用完整相对路径 {choice}")
     template["bin"] = bin_name
     template["shortcuts"] = [[bin_name, arg_value("--shortcut-name") or app_name]]
@@ -3764,22 +3801,24 @@ def _fill_bin_from_url(url, out_dir, app_name=None, select=None):
             print(f"[错误] 下载失败: {e}")
             return None
     try:
-        import zipfile
-        with zipfile.ZipFile(tmp) as z:
-            names = [n for n in z.namelist() if not n.endswith("/")]
+        names = list_archive_files(tmp)
     except Exception as e:
         tmp.unlink(missing_ok=True)
-        print(f"[错误] 无法读取 zip: {e}")
+        print(f"[错误] 无法读取压缩包: {e}")
         return None
     digest = sha256_hex(tmp)
     template["hash"] = "sha256:" + digest
     print(f"[hash] sha256:{digest[:16]}...")
 
     exes = sorted({n for n in names if n.lower().endswith(".exe")}, key=lambda n: n.lower())
+    # 过滤助手 exe（updater/uninstall/7z 等），全被过滤时保留原列表；短文件名优先
+    _non_helper = [n for n in exes if not _is_helper_exe(Path(n).name)]
+    if _non_helper:
+        exes = sorted(_non_helper, key=lambda n: (("/" in n), len(Path(n).name), n.lower()))
     if not exes:
-        print(f"[提示] {app_name}: zip 内未发现 exe（可能是脚本类应用），无法自动补 bin")
+        print(f"[提示] {app_name}: 压缩包内未发现 exe（可能是脚本类应用），无法自动补 bin")
         return None
-    print(f"[探测] zip 内可执行文件（共 {len(exes)} 个）:")
+    print(f"[探测] 压缩包内可执行文件（共 {len(exes)} 个）:")
     for i, e in enumerate(exes, 1):
         print(f"    {i}: {e}")
 
@@ -3876,7 +3915,7 @@ def _fill_bin_from_url(url, out_dir, app_name=None, select=None):
                     au["extract_dir"] = tpl
                 print(f"[extract_dir] {top}（已设置模板: {au.get('extract_dir', top)}）")
             else:
-                print(f"[警告] zip 结构较复杂（多目录/顶层散文件），未自动设置 extract_dir，"
+                print(f"[警告] 压缩包结构较复杂（多目录/顶层散文件），未自动设置 extract_dir，"
                       f"bin 将使用完整相对路径 {choice}")
     template["bin"] = bin_name
     template["shortcuts"] = [[bin_name, arg_value("--shortcut-name") or app_name]]
