@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-21）
 
-- **收录软件总数**: 208 款
+- **收录软件总数**: 209 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 122 款
+- **第三方官方（引用原项目 Release）**: 123 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -369,6 +369,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **新增收录 reimsgo（Reims-Go 0.3.1-alpha.5）（2026-12-21）**：第三方官方 `Nwflower/Reims-Go`（Apache-2.0，约 5.1k stars），在 x86 Windows 上运行带 GPU 图形加速的 macOS 虚拟机启动器（官网 reims.dev）。用户提供 `bucket/reimsgo.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.3.1-alpha.5`（2026-12-20，Pre-release）资产 `reims-go-v0.3.1-alpha.5-windows-amd64.zip`（10,324,114 字节）digest `sha256:26eb9b75…` 与清单 hash **逐字一致**；license Apache-2.0 与仓库一致。**修正**：① 默认 `github` checkver 取「最新正式版」= v0.3.0（2026-12-12），会把清单从 alpha.5 降级 → `checkver.tag_regex: "^v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)$"`（含 alpha 预发布、排除 `dev` / `arm-preview-*` 等非版本 tag；`--dry-run` 0 更新）；② `bin`/快捷方式原为带版本号 `reims-go-v0.3.1-alpha.5-windows-amd64.exe`，升级后会失配 → `pre_install` 通配重命名为固定 `reims-go.exe`，bin/shortcuts 同步；③ homepage 补 `https://`。README 第三方表置顶 + 全表重编号（120→121），计数 206→207。
 
 - **新增收录 concat（Concat 0.2.14）（2026-12-21）**：第三方官方 `jub0t/Concat`（AGPL-3.0，约 28.9k stars），开源版 CapCut 替代：视频剪辑（带 MCP；官网 concatapp.com）。用户提供 `bucket/concat.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.2.14`（2026-12-09）为 latest 正式版；资产 `Concat-0.2.14-windows-x86_64-setup.exe`（107,713,401 字节）digest `sha256:a176fe87…` 与清单 hash **逐字一致**（同 release 另有 windows msi 与多平台包）；license AGPL-3.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/Concat-$version-windows-x86_64-setup.exe` 与资产命名一致；字段齐全（`innosetup: true`，bin/shortcuts `concat.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（121→122），计数 207→208。
+
+- **新增收录 framerust（Frame Rust 2.3.3）（2026-12-21）**：第三方官方 `aliumutidiz/frame-rust`（license NOASSERTION，约 1.1k stars），轻量级 Windows 10/11 动态壁纸引擎（Rust 编写：支持 Wallpaper Engine 场景、Live2D Cubism 3/4/5、视频、网页与应用）。用户提供 `bucket/framerust.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v2.3.3`（2026-12-21）为 latest 正式版；资产 `frame-rust-v2.3.3-win64-portable.zip`（52,202,293 字节）digest `sha256:f7cb0ebd…` 与清单 hash **逐字一致**（同 release 另有 win64-setup.msi）；license NOASSERTION 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/frame-rust-v$version-win64-portable.zip` 与资产命名一致；字段齐全（bin/shortcuts `frame-rust.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（122→123），计数 208→209。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
