@@ -1,0 +1,23 @@
+{
+    "version": "0.3.1-alpha.5",
+    "description": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
+    "homepage": "https://reims.dev",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/Nwflower/Reims-Go",
+        "tag_regex": "^v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)$"
+    },
+    "url": "https://github.com/Nwflower/Reims-Go/releases/download/v0.3.1-alpha.5/reims-go-v0.3.1-alpha.5-windows-amd64.zip",
+    "hash": "sha256:26eb9b751028601be73bfe3cc391201b0819f43cdd3c0df03473f38558cd11d7",
+    "autoupdate": {
+        "url": "https://github.com/Nwflower/Reims-Go/releases/download/v$version/reims-go-v$version-windows-amd64.zip"
+    },
+    "pre_install": "$e = Get-ChildItem \"$dir\" -Filter 'reims-go-*-windows-amd64.exe' | Select-Object -First 1; if ($e -and $e.Name -ne 'reims-go.exe') { Rename-Item -Path $e.FullName -NewName 'reims-go.exe' -Force }",
+    "bin": "reims-go.exe",
+    "shortcuts": [
+        [
+            "reims-go.exe",
+            "reimsgo"
+        ]
+    ]
+}
