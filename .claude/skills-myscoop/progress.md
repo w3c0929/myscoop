@@ -659,9 +659,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* ad1b907 (HEAD -> main) 同步 README 第三方版本与日期列
+* 42261d2 (HEAD -> main) 同步 README 第三方版本与日期列
+* 9f2f298 自动更新第三方软件
+* 440b7b2 (origin/main) progress.md 更新提交历史
+* ad1b907 同步 README 第三方版本与日期列
 * 03aea81 自动更新第三方软件
-* 254e92f (origin/main) progress.md 更新提交历史
+* 254e92f progress.md 更新提交历史
 * 172ead0 新增收录 dotisle（DotIsle 点屿 5.6.2，7z 便携）
 * 951cf34 progress.md 更新提交历史
 * 27707b8 --fill-bin/--dl 支持 7z 探测补全；exe 候选过滤助手并短名优先
