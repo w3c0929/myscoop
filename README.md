@@ -113,7 +113,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 11 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.4 | 2026-12-18 | 2026-12-22 |
 | 12 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
 | 13 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.1.1 | 2026-12-15 | 2026-12-15 |
-| 14 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.8.7 | 2026-12-14 | 2026-12-19 |
+| 14 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.8.8 | 2026-12-14 | 2026-12-22 |
 | 15 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | NSIS 解包 | 5.2.7 | 2026-12-13 | 2026-12-20 |
 | 16 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | zip 便携 | 0.2.33 | 2026-12-10 | 2026-12-10 |
 | 17 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | zip 便携 | 0.2.29 | 2026-12-05 | 2026-12-10 |
