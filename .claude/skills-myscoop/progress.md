@@ -12,9 +12,9 @@ GitHub: https://github.com/w3c0929/myscoop
 
 ## 当前状态（截至 2026-12-21）
 
-- **收录软件总数**: 205 款
+- **收录软件总数**: 206 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 119 款
+- **第三方官方（引用原项目 Release）**: 120 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -363,6 +363,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **新增收录 obscura（Obscura 0.2.9）（2026-12-21）**：第三方官方 `h4ckf0r0day/obscura`（Apache-2.0，约 42.2k stars），面向 AI Agent 与网页抓取的无头浏览器（官网 obscura.sh）。用户提供 `bucket/obscura.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；release `v0.2.9`（2026-12-10）为 latest 正式版；资产 `obscura-x86_64-windows-stealth.zip`（77,485,831 字节）digest `sha256:be01f311…` 与清单 hash **逐字一致**（同 release 另有 windows/no-render/stealth 变体与多平台包）；license Apache-2.0 与仓库一致；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/obscura-x86_64-windows-stealth.zip` 与资产命名一致；字段齐全（bin/shortcuts `obscura.exe`）。未下载/未安装。README 第三方表置顶 + 全表重编号（118→119），计数 204→205。
 
 - **--fill-bin/--dl 支持 7z 探测补全（2026-12-21）**：用户 `--add ... --dl` 选到 `DotIsle-5.6.2-Portable.7z` 时报「--fill-bin 仅支持 zip 类清单」。新增 `list_archive_files()`：zip 用 zipfile，7z 用 `7z l -slt -ba -sccUTF-8`（`find_7z()` 定位 7z；`Attributes` 含 D 判目录，路径归一 `/`）；`fill_bin_manifest` / `_fill_bin_from_url` / `finalize_direct_manifest` 的压缩包探测统一改用它，7z 与 zip 走同一套 exe 选择 / extract_dir / autoupdate 模板逻辑。exe 候选过滤 `_is_helper_exe`（updater/uninstall/7z 等）并按文件名长度排序（DotIsle 包内 `DotIsle.Updater.exe` 按字母序排第 1，主程序是 `LyricIsland.exe`）。实测 DotIsle 7z：清单模式与 URL 模式均成功，候选为 `LyricIsland.exe`、`LyricIsland.Center.exe`；`bucket/dotisle.json` 已补全（extract_dir `DotIsle-5.6.2`、autoupdate extract_dir `DotIsle-$version`、bin/shortcuts `LyricIsland.exe`）待用户安装验证。本地 `tools/test_fill_bin.py` 补 7z 列表/助手 exe 用例，与 `test_guards.py` 全过。
+
+- **新增收录 dotisle（DotIsle 点屿 5.6.2）（2026-12-21）**：第三方官方 `Heiamer/DotIsle`（MIT，约 146 stars），点屿：Windows 桌面歌词、音乐控制与通知提醒（原生 C++23 灵动岛/桌搭伴侣）。用户 `--add ... --dl` 生成 `bucket/dotisle.json` 并确认已验证（规则 28 仅静态检查）：release `v5.6.2`（2026-12-17，latest 正式版）；资产 `DotIsle-5.6.2-Portable.7z`（19,224,124 字节）digest `sha256:63473159…` 与清单 hash **逐字一致**（`--fill-bin` 下载实测同 hash）；license MIT 与仓库一致；autoupdate 模板 `v$version/DotIsle-$version-Portable.7z` 匹配；7z 探测补全：`extract_dir: DotIsle-5.6.2`（模板 `DotIsle-$version`）、主程序 `LyricIsland.exe`（过滤 `DotIsle.Updater.exe` 助手，上游 README 确认双击 LyricIsland.exe 运行），bin/shortcuts `LyricIsland.exe`。README 第三方表置顶 + 全表重编号（119→120），计数 205→206。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
