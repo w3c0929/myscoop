@@ -1,5 +1,5 @@
 {
-    "version": "1.9.1",
+    "version": "1.9.2",
     "description": "Snow Shot is free, open-source screenshot software and a screen recording tool for Windows and macOS, with annotation, scrolling screenshots, offline OCR and image pinning. 免费开源截图软件，支持截图标注、滚动长截图、离线 OCR、贴图与录屏。",
     "homepage": "https://snowshot.top",
     "license": "NOASSERTION",
@@ -9,12 +9,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mg-chao/snow-shot/releases/download/v1.9.1_snow-shot/snow-shot-1.9.1-windows-x64-portable.zip",
-            "hash": "sha256:906bb182db01f6e58fb4c1c2dc4348f7235be849af33dd8b7d27adff3f1e2405"
+            "url": "https://github.com/mg-chao/snow-shot/releases/download/v1.9.2_snow-shot/snow-shot-1.9.2-windows-x64-portable.zip",
+            "hash": "sha256:4d1890e575ae300a4d3fbcf19ed77be83f280ae9db7770ed90180511a259e698"
         },
         "arm64": {
-            "url": "https://github.com/mg-chao/snow-shot/releases/download/v1.9.1_snow-shot/snow-shot-1.9.1-windows-arm64-portable.zip",
-            "hash": "sha256:744ca6c9bab751362e6bb25f2ec988fc092a00135057ab26a5626843e5a2b794"
+            "url": "https://github.com/mg-chao/snow-shot/releases/download/v1.9.2_snow-shot/snow-shot-1.9.2-windows-arm64-portable.zip",
+            "hash": "sha256:1f819b15f0fa72ed5741e4f32dbc61c5f95709a9f90eab27bc74bcb2615626f9"
         }
     },
     "autoupdate": {
