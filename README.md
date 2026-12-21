@@ -108,9 +108,9 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 6 | [RecompLauncher](https://github.com/elripalda/RecompLauncher) — PC recomps 启动器：一站式查找、安装、更新并启动 PC 重编译游戏（GPL-3.0） | `scoop install recomplauncher` | NSIS 解包 | 0.95.0-beta.2 | 2026-12-19 | 2026-12-19 |
 | 7 | [MameKeyNote](https://github.com/Mamekokwai/MameKeyNote) — 可视化键盘快捷键整理工具（交互式键盘图，支持 Obsidian 插件 / 桌面端 Tauri v2 / Web；MIT） | `scoop install mamekeynote` | NSIS 解包 | 0.2.7 | 2026-12-19 | 2026-12-19 |
 | 8 | [MyPic](https://github.com/hippo-yf/MyPic) — 面向 Windows 11 x64 的便携图片查看器（GPL-3.0） | `scoop install mypic` | zip 便携 | 1.0.4 | 2026-12-19 | 2026-12-19 |
-| 9 | [TailRemote](https://github.com/LewisOrton/tailremote) — 极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；AGPL-3.0） | `scoop install tailremote` | zip 便携 | 2.3.2 | 2026-12-19 | 2026-12-20 |
+| 9 | [TailRemote](https://github.com/LewisOrton/tailremote) — 极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；AGPL-3.0） | `scoop install tailremote` | zip 便携 | 2.4.0 | 2026-12-19 | 2026-12-22 |
 | 10 | [快贴 KwikPaste](https://github.com/ManSanDADADA/KwikPaste) — 本地优先的跨平台剪贴板管理器（Rust + GPUI 原生界面，无 WebView；Apache-2.0） | `scoop install kwikpaste` | zip 便携 | 2.1.1 | 2026-12-18 | 2026-12-18 |
-| 11 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.3 | 2026-12-18 | 2026-12-18 |
+| 11 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.4 | 2026-12-18 | 2026-12-22 |
 | 12 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
 | 13 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.1.1 | 2026-12-15 | 2026-12-15 |
 | 14 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.8.7 | 2026-12-14 | 2026-12-19 |
@@ -118,7 +118,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 16 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | zip 便携 | 0.2.33 | 2026-12-10 | 2026-12-10 |
 | 17 | [NowSub](https://github.com/itorr/nowsub) — Windows 本机实时字幕（系统音频采集、声核 FX；Apache-2.0） | `scoop install nowsub` | zip 便携 | 0.2.29 | 2026-12-05 | 2026-12-10 |
 | 18 | [OpalDesk](https://github.com/lengsukq/OpalDesk) — 免 Root 的 Android 多屏桌面工作站（LocalDeX、macOS 串流、Type-C 外接屏；Liquid Glass 窗口引擎，MIT） | `scoop install opaldesk` | NSIS 解包 | 1.0.44 | 2026-12-05 | 2026-12-19 |
-| 19 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | zip 便携 | 0.3.1 | 2026-12-03 | 2026-12-21 |
+| 19 | [Raptim](https://github.com/KHWLGH/Raptim) — 轻量级 Windows 本地快速启动器（Rust + Slint + SQLite WAL，GPL-3.0） | `scoop install raptim` | zip 便携 | 0.3.2 | 2026-12-03 | 2026-12-22 |
 | 20 | [VibeBar](https://github.com/NanmiCoder/VibeBar) — 轻量零 OAuth 的桌面托盘监控（Antigravity / OpenAI Codex / Claude Code 配额与离线本地 token 用量；Rust + Tauri v2，MIT） | `scoop install vibebar` | 多架构 NSIS 解包 | 0.1.19 | 2026-12-02 | 2026-12-20 |
 | 21 | [IME Indicator](https://github.com/HaujetZhao/IME-Indicator) — Windows 输入法中英状态指示器（光标/鼠标处彩色小球实时提示中英状态，进入输入框自动切换；Rust 单文件 exe） | `scoop install imeindicator` | 单 exe | 1.1.6 | 2026-12-02 | 2026-12-14 |
 | 22 | [Komi Store](https://github.com/komi-store/komi-store) — 面向开发者发布物的开源应用商店（GitHub / Codeberg / Forgejo，一键浏览与安装；原 GitHub Store，Apache-2.0） | `scoop install komistore` | zip 便携 | 1.9.4 | 2026-12-02 | 2026-12-02 |
@@ -173,13 +173,13 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 71 | [SwitchHosts](https://github.com/w3c0929/SwitchHosts) — Hosts 文件快速切换管理工具（自建构建仓库） | `scoop install switchhosts` | zip 便携 | 5.1.12 | 2026-10-10 | 2026-12-03 |
 | 72 | [TaskbarPopup](https://github.com/DM74164/TaskbarPopup) — Windows 11 任务栏增强：最大化时隐藏任务栏让窗口铺满屏幕；长按 Win 弹出液态玻璃风格迷你任务栏（窗口缩略图 / 音量亮度 / 打字筛选） | `scoop install taskbarpopup` | 多架构 zip 便携 | 1.2.3 | 2026-10-12 | 2026-12-05 |
 | 73 | [FreeLLM API](https://github.com/tashfeenahmed/freellmapi) — 免费 LLM API 聚合网关：34 家免费提供商、635 个免费模型端点统一为一个 /v1 接口（智能路由 / 自动故障转移 / 密钥加密） | `scoop install freellmapi` | zip 便携 | 0.16.80 | 2026-10-11 | 2026-12-21 |
-| 74 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.59 | 2026-10-10 | 2026-12-20 |
+| 74 | [CC Switch](https://github.com/farion1231/cc-switch) — 多 AI 编程助手（Claude Code / Codex / OpenCode 等）的桌面配置切换器（跨平台 All-in-One） | `scoop install cc-switch` | 多架构 zip 便携 | 4.0.60 | 2026-10-10 | 2026-12-22 |
 | 75 | [BDL](https://github.com/Yuelioi/bdl) — Bilibili 下载器（Rust 编写；4K、UP 主空间、批量、字幕等） | `scoop install bdl` | NSIS 解包 | 1.2.3 | 2026-10-10 | 2026-12-21 |
 | 76 | [KeyCrash](https://github.com/Yuelioi/keycrash) — Windows 快捷键冲突检测工具（一按，找到快捷键冲突 / A Windows shortcut conflict detector） | `scoop install keycrash` | zip 便携 | 0.3.1 | 2026-10-10 | 2026-11-01 |
 | 77 | [DiskButler](https://github.com/YGTQ3/disk-butler) — C 盘管家：给普通人的 Windows 磁盘与内存维护助手（Tauri 2 + React） | `scoop install diskbutler` | 多架构 Tauri 解包 | 0.8.0 | 2026-10-10 | 2026-11-26 |
 | 78 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 便携 | 0.7.0 | 2026-10-10 | 2026-12-03 |
 | 79 | [RustMusic](https://github.com/LingyunStudio/RustMusic) — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器 | `scoop install rustmusic` | Inno 解包 | 0.9.3 | 2026-10-10 | 2026-12-15 |
-| 80 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 便携 | 2.5.0 | 2026-10-10 | 2026-12-13 |
+| 80 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 便携 | 2.5.1 | 2026-10-10 | 2026-12-22 |
 | 81 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | NSIS 解包 | 1.0.0 | 2026-10-10 | 2026-12-11 |
 | 82 | [OilGit](https://github.com/oil-oil/oil-git) — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS） | `scoop install oilgit` | Tauri 解包 | 0.1.0-test.1 | 2026-10-10 | 2026-10-10 |
 | 83 | [AnClicker](https://github.com/714248411/AnClicker) — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护 | `scoop install anclicker` | zip 便携 | 1.9.5 | 2026-10-10 | 2026-12-17 |
@@ -194,7 +194,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 92 | [AI-Vault (updist)](https://github.com/ErgeAIA/updates-dist) — 本地优先的 AI 创作工作台：Skill/Prompt/MCP/工作流统一管理并分发 46+ Agent | `scoop install updist` | Tauri 解包 | 0.7.9 | 2026-10-10 | 2026-12-21 |
 | 93 | [llama.cpp Prism](https://github.com/PrismML-Eng/llama.cpp) — llama.cpp 分支（CUDA 主程序 + cudart 运行库配对合并，--more 收录） | `scoop install prllama` | 多架构 zip 便携 | prism-b12387-38ae4ab | 2026-10-10 | 2026-12-21 |
 | 94 | [图吧工具箱 CE](https://github.com/luolangaga/tubatools) — 图吧工具箱 TubaWinUI3 便携版，45+ 内置工具 | `scoop install tubatools` | zip 便携 | 2.0.0 | 2026-10-10 | 2026-12-19 |
-| 95 | [Finch](https://github.com/finchtoys/finch-releases) — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络 | `scoop install finch` | 单 exe | 1.8.3 | 2026-10-10 | 2026-12-08 |
+| 95 | [Finch](https://github.com/finchtoys/finch-releases) — 桌面 AI 社区中心，停在你桌面上的小灵雀，帮你衔来线索、织成脉络 | `scoop install finch` | 单 exe | 1.9.0 | 2026-10-10 | 2026-12-22 |
 | 96 | [Magpiee (实验版)](https://github.com/SAOG0721/Magpie) — 游戏画面缩放/超分工具的非官方实验 fork（原 magpie 清单改名，与官方 Magpie 区分；shim: magpiee.exe） | `scoop install magpiee` | zip 便携 | 0.7.1-experimental | 2026-11-03 | 2026-12-04 |
 | 97 | [青简 Qingjian](https://github.com/qingjian-team/qingjian) — Rust 写的拼音输入法，候选词旁多一条正在学的语言的译词 | `scoop install qingjian` | 安装器注册 | 0.4.1 | 2026-10-10 | 2026-12-12 |
 | 98 | [Windows App SDK 运行时](https://learn.microsoft.com/windows/apps/windows-app-sdk/) — Microsoft Windows App Runtime (WindowsAppSDK) 2.7 运行时官方直链（安装时自动静默安装） | `scoop install winsdk` | 静默安装 | 2.7.2 | 2026-10-10 | 2026-12-09 |
