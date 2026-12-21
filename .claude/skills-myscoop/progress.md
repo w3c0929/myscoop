@@ -663,8 +663,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* aef35da (HEAD -> main) 新增收录 reimsgo（Reims-Go 0.3.1-alpha.5，zip 便携；修 tag_regex 防降级与固定 bin）
-* 7a98a9e (origin/main, origin/HEAD) progress.md 更新提交历史
+* ea4fe64 (HEAD -> main) 新增收录 concat（Concat 0.2.14，Inno 解包）
+* 7c40c2d (origin/main, origin/HEAD) progress.md 更新提交历史
+* aef35da 新增收录 reimsgo（Reims-Go 0.3.1-alpha.5，zip 便携；修 tag_regex 防降级与固定 bin）
+* 7a98a9e progress.md 更新提交历史
 * 42261d2 同步 README 第三方版本与日期列
 * 9f2f298 自动更新第三方软件
 * 440b7b2 progress.md 更新提交历史
