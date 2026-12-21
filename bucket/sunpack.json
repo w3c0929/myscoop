@@ -1,5 +1,5 @@
 {
-    "version": "1.5.5",
+    "version": "1.5.6",
     "description": "Windows 全自动压缩包处理工具：后台监控、识别、解压、递归处理与崩溃恢复。 Automated archive processing for Windows — watch folders, detect, extract, verify and recursively process archives in the background.",
     "homepage": "https://github.com/Qinjingxue/Sunpack",
     "license": "MIT",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Qinjingxue/Sunpack/releases/download/v1.5.5/sunpack-windows-x64-v1.5.5-setup.exe",
-            "hash": "sha256:7acde32dfa5586503ceca3df5d324526dc376e72b6fe26fe5e17dd844f3f30ce"
+            "url": "https://github.com/Qinjingxue/Sunpack/releases/download/v1.5.6/sunpack-windows-x64-v1.5.6-setup.exe",
+            "hash": "sha256:d0c483dcf437cb52d5043899427ff91e720a4f31c6306b9edfd6da0f6b620c41"
         },
         "arm64": {
-            "url": "https://github.com/Qinjingxue/Sunpack/releases/download/v1.5.5/sunpack-windows-arm64-v1.5.5-setup.exe",
-            "hash": "sha256:fc2d29de61c67b22e7f2a6cfee314b33aa6429ecbb36a00d97dc08e74dd8beca"
+            "url": "https://github.com/Qinjingxue/Sunpack/releases/download/v1.5.6/sunpack-windows-arm64-v1.5.6-setup.exe",
+            "hash": "sha256:37b1077793fd736a603c996b7b8e43314322b5028f92e93ad4e3534a7f667598"
         }
     },
     "autoupdate": {
