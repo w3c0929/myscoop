@@ -671,9 +671,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 96cda72 (HEAD -> main) 同步 README 第三方版本与日期列
+* 6d6a724 (HEAD -> main) 同步 README 第三方版本与日期列
+* 0530241 自动更新第三方软件
+* 8907a86 (origin/main) progress.md 更新提交历史
+* 96cda72 同步 README 第三方版本与日期列
 * cf23903 自动更新第三方软件
-* 34ef823 (origin/main) progress.md 更新提交历史
+* 34ef823 progress.md 更新提交历史
 * 21e4b48 修复 ecopaste 2.1.0 资产改名；cinetry 加 tag_regex 升 0.9.0.4；egolite 升 0.6.5.39
 * ec0177b progress.md 更新提交历史
 * 3e2ae8e 同步 README 第三方版本与日期列
