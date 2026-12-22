@@ -1,5 +1,5 @@
 {
-    "version": "prism-b12387-38ae4ab",
+    "version": "prism-b12389-d9963a7",
     "description": "LLM inference in C/C++",
     "homepage": "https://github.com/PrismML-Eng/llama.cpp",
     "license": "MIT",
@@ -9,21 +9,21 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12387-38ae4ab/llama-prism-b12387-38ae4ab-bin-win-cuda-13.3-x64.zip",
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12387-38ae4ab/cudart-llama-bin-win-cuda-13.3-x64.zip"
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12389-d9963a7/llama-prism-b12389-d9963a7-bin-win-cuda-13.3-x64.zip",
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12389-d9963a7/cudart-llama-bin-win-cuda-13.3-x64.zip"
             ],
             "hash": [
-                "sha256:6c435b14561eb0c7e4ebe3d85eef52b171f1a89ad6c82127749b36de8861aa20",
+                "sha256:6cc23a6456a7f82bfa3aaa06554f04a827ef4bdf548a7410e2cfe11db0f7cd8d",
                 "sha256:1462a050eb4c684921ba51dcc4cc488a036674c3e73e9945ee705b854808d03e"
             ]
         },
         "arm64": {
             "url": [
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12387-38ae4ab/llama-prism-b12387-38ae4ab-bin-win-cuda-13.4-arm64.zip",
-                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12387-38ae4ab/cudart-llama-bin-win-cuda-13.4-arm64.zip"
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12389-d9963a7/llama-prism-b12389-d9963a7-bin-win-cuda-13.4-arm64.zip",
+                "https://github.com/PrismML-Eng/llama.cpp/releases/download/prism-b12389-d9963a7/cudart-llama-bin-win-cuda-13.4-arm64.zip"
             ],
             "hash": [
-                "sha256:f9192751557c7ddc8036cb0315d0557f4b5c32504d46c9e05c8a21defc47cc1a",
+                "sha256:3c9a5774ac95e19f10df6bbb09109d3f20507ba0459f7190f4f70236553dedc2",
                 "sha256:642dcde8805b3e3165ca710a5443b3b4044b27d96bd3ee3132473988c9bcb774"
             ]
         }
