@@ -1,5 +1,5 @@
 {
-    "version": "0.2.10",
+    "version": "0.2.11",
     "description": "A terminal on GPUI and Ely components",
     "homepage": "https://github.com/ELY-Open-Source/ELYTerminal",
     "license": "MIT",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.10/ELYTerminal-windows-x86_64.zip",
-            "hash": "sha256:3edb21e559cfe7d5dd9d8efb142920efa06f4e5fa4531776395b0a7b2475540f"
+            "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.11/ELYTerminal-windows-x86_64.zip",
+            "hash": "sha256:0ad17a426c16751109a2db7a276cc64a64911715db1ce8872870cb3fec5093cb"
         },
         "arm64": {
-            "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.10/ELYTerminal-0.2.10-windows-aarch64.zip",
-            "hash": "sha256:33934823ddb0345b8f0f87656096b5f3ff9612117d15c10050f61fa2ef7130b6"
+            "url": "https://github.com/ELY-Open-Source/ELYTerminal/releases/download/v0.2.11/ELYTerminal-0.2.11-windows-aarch64.zip",
+            "hash": "sha256:62d584e03aeee8cac46db0e1b17165c7cddc369c55412b2467fe5ddd4fd98926"
         }
     },
     "autoupdate": {

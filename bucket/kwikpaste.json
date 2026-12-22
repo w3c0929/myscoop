@@ -1,13 +1,13 @@
 {
-    "version": "2.1.2",
+    "version": "2.1.3",
     "description": "快贴 KwikPaste · A fast, local-first clipboard manager for macOS and Windows, written in pure Rust with a GPU-rendered native UI (GPUI). No WebView, tiny memory footprint.",
     "homepage": "https://paste.fastthree.com",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/ManSanDADADA/KwikPaste"
     },
-    "url": "https://github.com/ManSanDADADA/KwikPaste/releases/download/v2.1.2/KwikPaste_2.1.2_x64_portable.zip",
-    "hash": "sha256:c3e072d8bafd640d14c116fefb01b1e82835861d060748378971789c969ec42d",
+    "url": "https://github.com/ManSanDADADA/KwikPaste/releases/download/v2.1.3/KwikPaste_2.1.3_x64_portable.zip",
+    "hash": "sha256:a532934604c0898548d88322a2b367f4e9d72a81d5e2c000f3686676b46d086e",
     "autoupdate": {
         "url": "https://github.com/ManSanDADADA/KwikPaste/releases/download/v$version/KwikPaste_$version_x64_portable.zip"
     },
