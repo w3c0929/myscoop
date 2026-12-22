@@ -1,18 +1,18 @@
 {
-    "version": "5.6.3",
+    "version": "5.6.4",
     "description": "DotIsle点屿：Windows 桌面歌词、音乐控制与通知提醒。",
     "homepage": "https://github.com/Heiamer/DotIsle",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/Heiamer/DotIsle"
     },
-    "url": "https://github.com/Heiamer/DotIsle/releases/download/v5.6.3/DotIsle-5.6.3-Portable.7z",
-    "hash": "sha256:27385d7aff68d27c0047a48f7355edad22731ce876b1dd0ceeea4edfef8b76db",
+    "url": "https://github.com/Heiamer/DotIsle/releases/download/v5.6.4/DotIsle-5.6.4-Portable.7z",
+    "hash": "sha256:26a5b2d4e9d958a0e2a08863a4632a85d376479af45fcfa779a19a31049501ed",
     "autoupdate": {
         "url": "https://github.com/Heiamer/DotIsle/releases/download/v$version/DotIsle-$version-Portable.7z",
         "extract_dir": "DotIsle-$version"
     },
-    "extract_dir": "DotIsle-5.6.3",
+    "extract_dir": "DotIsle-5.6.4",
     "bin": "LyricIsland.exe",
     "shortcuts": [
         [

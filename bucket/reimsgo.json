@@ -1,5 +1,5 @@
 {
-    "version": "0.3.1-alpha.5",
+    "version": "0.3.1",
     "description": "Portable GPU-accelerated macOS VM launcher for Windows. 在X86 Windows 平台上运行带图形加速的 macOS 虚拟机",
     "homepage": "https://reims.dev",
     "license": "Apache-2.0",
@@ -7,8 +7,8 @@
         "github": "https://github.com/Nwflower/Reims-Go",
         "tag_regex": "^v(\\d+\\.\\d+\\.\\d+(?:-[0-9A-Za-z.-]+)?)$"
     },
-    "url": "https://github.com/Nwflower/Reims-Go/releases/download/v0.3.1-alpha.5/reims-go-v0.3.1-alpha.5-windows-amd64.zip",
-    "hash": "sha256:26eb9b751028601be73bfe3cc391201b0819f43cdd3c0df03473f38558cd11d7",
+    "url": "https://github.com/Nwflower/Reims-Go/releases/download/v0.3.1/reims-go-v0.3.1-windows-amd64.zip",
+    "hash": "sha256:eff0f6e059240b8e3bf612b64ade88f52fa2545d950bde4daa593fc45d96c9fe",
     "autoupdate": {
         "url": "https://github.com/Nwflower/Reims-Go/releases/download/v$version/reims-go-v$version-windows-amd64.zip"
     },
