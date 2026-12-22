@@ -1,13 +1,13 @@
 {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "description": "Lightweight Windows 10/11 live wallpaper engine in Rust — supports Wallpaper Engine scenes, Live2D (Cubism 3/4/5), video, web & apps with low RAM/GPU usage.",
     "homepage": "https://github.com/aliumutidiz/frame-rust",
     "license": "NOASSERTION",
     "checkver": {
         "github": "https://github.com/aliumutidiz/frame-rust"
     },
-    "url": "https://github.com/aliumutidiz/frame-rust/releases/download/v2.4.0/frame-rust-v2.4.0-win64-portable.zip",
-    "hash": "sha256:b4cd45587b31c7acad61cf6aa0db770c90a1c7619b7c616bc1d57eccda7e0c41",
+    "url": "https://github.com/aliumutidiz/frame-rust/releases/download/v2.5.0/frame-rust-v2.5.0-win64-portable.zip",
+    "hash": "sha256:bcfea743a26df12b4f1aa9a34d30d9fb08a5c89801b0cab9a5d87e61c3a6e8bf",
     "autoupdate": {
         "url": "https://github.com/aliumutidiz/frame-rust/releases/download/v$version/frame-rust-v$version-win64-portable.zip"
     },
