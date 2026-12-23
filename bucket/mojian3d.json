@@ -1,14 +1,14 @@
 {
-    "version": "0.1.9",
+    "version": "0.1.10",
     "description": "MoJian3D - 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过 skills/mojian3d-control 检查并控制当前打开的模型",
     "homepage": "https://github.com/LingCore/MoJian3D-Downloads",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/LingCore/MoJian3D-Downloads"
     },
-    "url": "https://github.com/LingCore/Calip-Downloads/releases/download/v0.1.9/Calip-0.1.9-windows-x64.zip",
-    "hash": "sha256:d4833abeccc117e3892cdef15197971d33a8176795581a9722a99269c4036281",
-    "extract_dir": "Calip-0.1.9-windows-x64",
+    "url": "https://github.com/LingCore/Calip-Downloads/releases/download/v0.1.10/Calip-0.1.10-windows-x64.zip",
+    "hash": "sha256:ac7e08a69afd58f3d640a774ee1084b6cb98b1eaea711bad438c7f77d8cde52a",
+    "extract_dir": "Calip-0.1.10-windows-x64",
     "bin": [
         [
             "MoJian3D.exe",
