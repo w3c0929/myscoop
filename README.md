@@ -110,7 +110,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 8 | [MyPic](https://github.com/hippo-yf/MyPic) — 面向 Windows 11 x64 的便携图片查看器（GPL-3.0） | `scoop install mypic` | zip 便携 | 1.0.4 | 2026-12-19 | 2026-12-19 |
 | 9 | [TailRemote](https://github.com/LewisOrton/tailremote) — 极速远程桌面（约 0.5 MB 原生宿主，超低延迟，基于 Tailscale & 局域网；AGPL-3.0） | `scoop install tailremote` | zip 便携 | 2.4.0 | 2026-12-19 | 2026-12-22 |
 | 10 | [快贴 KwikPaste](https://github.com/ManSanDADADA/KwikPaste) — 本地优先的跨平台剪贴板管理器（Rust + GPUI 原生界面，无 WebView；Apache-2.0） | `scoop install kwikpaste` | zip 便携 | 2.1.3 | 2026-12-18 | 2026-12-23 |
-| 11 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.4 | 2026-12-18 | 2026-12-22 |
+| 11 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.5 | 2026-12-18 | 2026-12-23 |
 | 12 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
 | 13 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.1.1 | 2026-12-15 | 2026-12-15 |
 | 14 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.8.8 | 2026-12-14 | 2026-12-22 |
@@ -134,7 +134,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 32 | [MyKeymap](https://github.com/w3c0929/MyKeymap) — 键盘映射效率工具（AutoHotkey） | `scoop install mykeymap` | zip 便携 | 2.0-beta36 | 2026-10-10 | 2026-11-30 |
 | 33 | [Quiet.md](https://github.com/s1dashu/quiet-md) — 极速原生笔记与富文本编辑器（Rust + GPUI），本地优先 | `scoop install quietmd` | Inno 解包 | 0.2.16 | 2026-11-21 | 2026-12-22 |
 | 34 | [Atrium Desktop](https://github.com/wynter-yaxley/atrium-desktop) — Windows 11 原生玻璃质感桌面：浮动任务栏与桌面小组件，实时折射效果 | `scoop install atrium` | zip 便携 | 3.3.0 | 2026-11-20 | 2026-12-12 |
-| 35 | [MoJian3D](https://github.com/LingCore/MoJian3D-Downloads) — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型 | `scoop install mojian3d` | zip 便携 | 0.1.7 | 2026-11-20 | 2026-12-22 |
+| 35 | [MoJian3D](https://github.com/LingCore/MoJian3D-Downloads) — 3D 模型查看器（Qt 桌面应用）：支持 AI Agent 通过内置 mojian3d-control 技能检查并控制当前模型 | `scoop install mojian3d` | zip 便携 | 0.1.9 | 2026-11-20 | 2026-12-23 |
 | 36 | [清风输入法 (WindInput)](https://github.com/huanfeng/WindInput) — 轻量、快速、可定制的开源中文输入法，专为五笔和码表方案设计，支持全拼/双拼 | `scoop install windinput` | zip 便携 | 0.136.0 | 2026-11-17 | 2026-12-04 |
 | 37 | [Argus](https://github.com/Ray-lea/Argus) — 现代 Windows 任务管理器（Rust + GPUI） | `scoop install argus` | 单 exe | 0.9.2 | 2026-11-12 | 2026-12-22 |
 | 38 | [Snow Shot](https://github.com/mg-chao/snow-shot) — 截图、标注、钉图、离线 OCR 与录屏工具 | `scoop install snowshot` | 多架构 zip 便携 | 1.9.4 | 2026-11-11 | 2026-12-23 |
@@ -146,12 +146,12 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 44 | [TodoCue](https://github.com/NanmiCoder/TodoCue) — 本地优先的任务管理客户端：原生 UI + CLI + MCP，供 AI Agent 使用 | `scoop install todocue` | 多架构 NSIS 解包 | 0.10.3 | 2026-11-07 | 2026-11-13 |
 | 45 | [Win顺 (WinShun)](https://github.com/w3c0929/WinShun) — 文件、文件夹与内容即时搜索 | `scoop install winshun` | zip 便携 | 0.98.3 | 2026-11-07 | 2026-12-18 |
 | 46 | [LibreGet](https://github.com/OpenSelena/libreget)（原 OmniGet） — 开源下载管理器：课程（Udemy/Hotmart）、YouTube、音乐及 1800+ 站点（Tauri 2 + Rust + Svelte） | `scoop install omniget` | 单 exe | 1.0.1 | 2026-11-07 | 2026-12-15 |
-| 47 | [Foxmail](https://www.foxmail.com/) — 邮件客户端（myscoop 覆盖 extras 滞后清单） | `scoop install foxmail` | 7z 便携 | 7.2.25.600 | 2026-11-07 | 2026-12-02 |
+| 47 | [Foxmail](https://www.foxmail.com/) — 邮件客户端（myscoop 覆盖 extras 滞后清单） | `scoop install foxmail` | 7z 便携 | 7.2.25.621 | 2026-11-07 | 2026-12-23 |
 | 48 | [NOIR](https://github.com/Verlintas/NOIR) — 手机隐私审计：用 adb 扫出 Android 应用的权限、上报端点与数据流向，并给出可回滚的处置 | `scoop install noir` | zip 便携 | 0.8.0 | 2026-11-05 | 2026-12-13 |
 | 49 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 便携 | 0.15 | 2026-11-05 | 2026-11-29 |
 | 50 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 安装 | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 51 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 便携 | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 52 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.7148 | 2026-11-03 | 2026-12-23 |
+| 52 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.7177 | 2026-11-03 | 2026-12-23 |
 | 53 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | NSIS 解包 | 11.4.2 | 2026-10-31 | 2026-12-21 |
 | 54 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 zip 便携 | 0.7.4 | 2026-10-31 | 2026-12-19 |
 | 55 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 便携 | 0.14.26 | 2026-10-30 | 2026-12-21 |
