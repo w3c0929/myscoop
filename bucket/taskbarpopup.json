@@ -1,5 +1,5 @@
 {
-    "version": "1.2.3",
+    "version": "1.2.4",
     "description": "TaskbarPopup - from github",
     "homepage": "https://github.com/DM74164/TaskbarPopup",
     "license": "AGPL-3.0",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/DM74164/TaskbarPopup/releases/download/v1.2.3/TaskbarPopup_v1.2.3.zip",
-            "hash": "sha256:e172372d6d07e46591b9194fe045e95108306fccfd174164814bc060e1d947a7"
+            "url": "https://github.com/DM74164/TaskbarPopup/releases/download/v1.2.4/TaskbarPopup_v1.2.4.zip",
+            "hash": "sha256:929a08c40fad45e60babb7f1f0a18500f2a045804ed7dd3923155cd7551b7075"
         },
         "arm64": {
-            "url": "https://github.com/DM74164/TaskbarPopup/releases/download/v1.2.3/TaskbarPopup-arm64_v1.2.3.zip",
-            "hash": "sha256:b9288fd164821ea48f63d036c4e8c4c2547961d8d45f211d926dc40ada9111be"
+            "url": "https://github.com/DM74164/TaskbarPopup/releases/download/v1.2.4/TaskbarPopup-arm64_v1.2.4.zip",
+            "hash": "sha256:d1d7d7bf8fd4e17f1e23d9ce9d26c07c44671c6751eb2350c8702080021d4e16"
         }
     },
     "extract_dir": "TaskbarPopup",
