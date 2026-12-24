@@ -673,8 +673,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 87aa152 (HEAD -> main) 修复 minidock 4.0.0 改名：单 exe 资产 MiniDock-4.0.0.exe
-* f3d5a83 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 2ba8ae2 (HEAD -> main) 同步 README 第三方版本与日期列
+* 968219f 自动更新第三方软件
+* 58bbab2 (origin/main) progress.md 更新提交历史
+* 87aa152 修复 minidock 4.0.0 改名：单 exe 资产 MiniDock-4.0.0.exe
+* f3d5a83 progress.md 更新提交历史
 * cced8f2 同步 README 第三方版本与日期列
 * 3ed6b7e 自动更新第三方软件
 * 3296e1c progress.md 更新提交历史
@@ -920,7 +923,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
+* 627ebd6 winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
