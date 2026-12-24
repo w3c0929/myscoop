@@ -1,5 +1,5 @@
 {
-    "version": "2.0.0",
+    "version": "2.0.1",
     "description": "图吧工具箱 CE",
     "homepage": "https://tubawinui3.cn/",
     "license": "GPL-3.0",
@@ -8,16 +8,16 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.0/Tools.zip",
-            "hash": "sha256:f37ef3318f8137af2a3281ec303662b7c241698d7705d9996d1423e3be270d24"
+            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.1/Tools.zip",
+            "hash": "sha256:f06570b7c60d494d85ac3044d7b6265a596a1a37bafb11dfd6b8b1ec0a7cec14"
         },
         "64bit": {
-            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.0/TubaWinUi3_Portable_2.0.0_x64.zip",
-            "hash": "sha256:1e0d65959657056abcc678bffbcb646062a0cdd22ef618f3d96ce4fbc4c26bb7"
+            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.1/TubaWinUi3_Portable_2.0.1_x64.zip",
+            "hash": "sha256:c8da1dae18a76e4b1dea28eb111d25d650997aae8c6bfb142935f05e3298b616"
         },
         "arm64": {
-            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.0/TubaWinUi3_Portable_2.0.0_arm64.zip",
-            "hash": "sha256:4a622100ff39c93905d1b0aee61b3419fa2b6f202c0968f37a7c873621154d98"
+            "url": "https://github.com/luolangaga/tubatools/releases/download/v2.0.1/TubaWinUi3_Portable_2.0.1_arm64.zip",
+            "hash": "sha256:1950f7382ab7a31f780f4992c5a5cac17f5b2053138a2c896469132352607527"
         }
     },
     "autoupdate": {
