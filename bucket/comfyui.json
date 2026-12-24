@@ -1,13 +1,13 @@
 {
-    "version": "0.49.0",
+    "version": "0.50.0",
     "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface.",
     "homepage": "https://www.comfy.org/",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/Comfy-Org/ComfyUI"
     },
-    "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.49.0/ComfyUI_windows_portable_nvidia.7z",
-    "hash": "sha256:e9b0c0ca2cb171082f814489e106e377aaa20034aa3a9acb3ffd32667e95405d",
+    "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v0.50.0/ComfyUI_windows_portable_nvidia.7z",
+    "hash": "sha256:ee186ed7678eba4ce4afde6c1d4c0ff8eff708043fa7bf926c2bdb28e7b59f1d",
     "autoupdate": {
         "url": "https://github.com/Comfy-Org/ComfyUI/releases/download/v$version/ComfyUI_windows_portable_nvidia.7z",
         "extract_dir": "ComfyUI_windows_portable"
