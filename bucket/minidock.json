@@ -1,5 +1,5 @@
 {
-    "version": "3.0.0",
+    "version": "4.0.0",
     "description": "极简dock栏，专注于Windows端dock的软件",
     "homepage": "https://github.com/wang01116/MiniDock",
     "license": "unknown",
@@ -7,10 +7,10 @@
         "github": "https://github.com/wang01116/MiniDock",
         "tag_regex": "^v([\\d.]+)$"
     },
-    "url": "https://github.com/wang01116/MiniDock/releases/download/v3.0.0/MiniDock-3.0.0-portable.zip",
-    "hash": "sha256:fa23b5df5081d25aa3ebfa59774a8dcae662c4c1073593e382275a70cbde8e5c",
+    "url": "https://github.com/wang01116/MiniDock/releases/download/v4.0.0/MiniDock-4.0.0.exe",
+    "hash": "sha256:1bb56c9a2fef4d39cd3bd3e9300ecde7d9727cf1870b63704fa922df0c8e45f4",
     "autoupdate": {
-        "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version-portable.zip"
+        "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version.exe"
     },
     "pre_install": "$e = Get-ChildItem \"$dir\\MiniDock*.exe\" | Select-Object -First 1; if ($e -and $e.Name -ne 'MiniDock.exe') { Rename-Item -Path $e.FullName -NewName 'MiniDock.exe' -Force }",
     "bin": "MiniDock.exe",
@@ -21,8 +21,8 @@
         ]
     ],
     "notes": [
-        "2.9.0 起主资产改为 portable.zip（内含 MiniDock-<版本>.exe 与 minidock_tap.dll）；pre_install 将 exe 重命名为固定 MiniDock.exe，bin/shortcuts 不随版本漂移。",
-        "上游资产命名不稳定（2.8.2 固定资产名 MiniDock.exe → 2.8.8 带版本 exe → 2.9.0 portable.zip），每次改名 CI 会报「无法匹配」并跳过，需人工更新模板。",
-        "同 release 的 *-source.zip 是源码包；*-UPX.zip 为 UPX 压缩版（体积更小，易被杀软误报），本清单取未压缩 portable 版。"
+        "4.0.0 起主资产改为单 exe `MiniDock-<版本>.exe`（不再打包 portable.zip 与独立 dll）；pre_install 将带版本号的 exe 重命名为固定 MiniDock.exe，bin/shortcuts 不随版本漂移。",
+        "上游资产命名不稳定（2.8.2 固定资产名 MiniDock.exe → 2.8.8 带版本 exe → 2.9.0 portable.zip → 4.0.0 带版本单 exe），每次改名 CI 会报「无法匹配」并跳过，需人工更新模板。",
+        "同 release 的 *-source.zip 是源码包；*-UPX.zip 为 UPX 压缩版（体积更小，易被杀软误报），本清单取未压缩 exe。"
     ]
 }

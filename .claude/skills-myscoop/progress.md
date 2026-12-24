@@ -10,7 +10,7 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-21）
+## 当前状态（截至 2026-12-24）
 
 - **收录软件总数**: 209 款
 - **本地维护（自托管 Release）**: 86 款
@@ -377,6 +377,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **cinetry 不自动更新排查与修复（2026-12-22）**：用户反馈未更新到最新版。根因：上游 0.9.0.3 / 0.9.0.4 均标记 Pre-release，GitHub `/releases/latest` 仍返回正式版 0.8.6，默认 `github` checkver 认为无更新（CI 无任何报错）。修复：`checkver.tag_regex: "^(\\d+(?:\\.\\d+)+)$"` 纳入预发布数字 tag；升级到 0.9.0.4（资产 `Cinetry_0.9.0.4+53_windows.zip`，54,903,358 字节，digest `sha256:80ec02f8…`），autoupdate 模板构建号 +50 → +53；已模拟 0.9.0.5+54 可被数字归一化匹配。`--dry-run` 0 更新。README 行版本/更新列同步（0.9.0.4 / 2026-12-22）。
 
 - **egolite 升级 0.6.5.36 → 0.6.5.39（2026-12-22）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期；触发「打包 egolite」workflow（run 51041189472，success）→ 上传 `egolite-0.6.5.39.7z`（171,201,808 字节，sha256 `95740f54…`，workflow 日志与 release API digest 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（2026-12-22）同步。未本地安装实测。
+
+- **修复 minidock 4.0.0 改名（单 exe 资产）（2026-12-24）**：CI 告警 `[警告] minidock.json: 无法匹配（资产名与模板/旧名/前缀/后缀均不匹配）`。上游 v4.0.0（2026-12-23）资产再次改版：`MiniDock-4.0.0-portable.zip` → 单 exe `MiniDock-4.0.0.exe`（1,037,312 字节，digest `sha256:1bb56c9a…`）；同 release 另有 `-source.zip` 与 `-UPX.zip`（不取）。处理：url/autoupdate 改为 `MiniDock-$version.exe`，hash 按 API digest；`pre_install` 通配重命名继续适用（`MiniDock*.exe` → 固定 `MiniDock.exe`），bin/shortcuts 不变；notes 更新。README 类型（zip 便携 → 单 exe）/版本（4.0.0）/更新列（2026-12-24）同步。未下载/未安装。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
