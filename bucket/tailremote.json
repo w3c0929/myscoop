@@ -1,13 +1,13 @@
 {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "description": "The fastest remote desktop. 0.5 MB native host (macOS · Windows · Omarchy), ultra-low-latency, butter smooth, over Tailscale & LAN.",
     "homepage": "https://tailremote.com",
     "license": "AGPL-3.0",
     "checkver": {
         "github": "https://github.com/LewisOrton/tailremote"
     },
-    "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.4.0/TailRemote-2.4.0-windows-x64.zip",
-    "hash": "sha256:867fedf89a83e7e9f906d4d49406c1862885c2a6c01bf905266729f38850b4b7",
+    "url": "https://github.com/LewisOrton/tailremote/releases/download/v2.5.0/TailRemote-2.5.0-windows-x64.zip",
+    "hash": "sha256:cae8de1ccee9ae942b6e8afbb7ccf5254681bc0fcaa1e451b923489a1ac6e8d5",
     "autoupdate": {
         "url": "https://github.com/LewisOrton/tailremote/releases/download/v$version/TailRemote-$version-windows-x64.zip"
     },

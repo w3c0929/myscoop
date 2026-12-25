@@ -10,7 +10,7 @@
     "autoupdate": {
         "url": "https://github.com/visioncortex/vtracer/releases/download/$version/VTracer_$version_x64-setup.exe"
     },
-    "hash": "sha256:eeb8c4c3a9df4158a662c83a0db508c08cd108979b430cb0ff806c7bca8ed4d9",
+    "hash": "sha256:cd639f658c7a8f173299ec4f47bacb2de1c34f2bb8e26bb0a11c5abb0b3a209c",
     "bin": "vtracer.exe",
     "shortcuts": [
         [
