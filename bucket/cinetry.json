@@ -1,10 +1,10 @@
 {
-    "version": "0.9.0.5",
+    "version": "1.0.0",
     "description": "Cinetry多媒体播放器，Jellyfin、Emby、CMS、IPTV、Webdav、Alist、Openlist、Subsonic、Navidrom、GD音乐台、audiobookshelf、道理鱼、飞牛影视数据导入，服务器一键切换，多服务器数据聚合搜索，支持Andorid、iOS、Windows、macOS、Linux、TV，纯本地客户端，不扫库，不会收集、存储或传输任何个人信息或服务器数据",
     "homepage": "https://cinetry.gstory.cn",
     "license": "unknown",
-    "url": "https://github.com/gstory0404/Cinetry/releases/download/0.9.0.5/Cinetry_0.9.0.5%2B54_windows.zip",
-    "hash": "sha256:6d744e02a5fb88fe13e4727c79b9b4d1ff730c712fee4bcf9f02a46a7368a46c",
+    "url": "https://github.com/gstory0404/Cinetry/releases/download/1.0.0/Cinetry_1.0.0%2B55_windows.zip",
+    "hash": "sha256:230e666b197a7c02d58692cf811be01b823522851700d40c443fc4c35fbae047",
     "checkver": {
         "github": "https://github.com/gstory0404/Cinetry",
         "tag_regex": "^(\\d+(?:\\.\\d+)+)$"
@@ -20,6 +20,6 @@
         ]
     ],
     "autoupdate": {
-        "url": "https://github.com/gstory0404/Cinetry/releases/download/$version/Cinetry_$version+54_windows.zip"
+        "url": "https://github.com/gstory0404/Cinetry/releases/download/$version/Cinetry_$version+55_windows.zip"
     }
 }

@@ -1,16 +1,16 @@
 {
-    "version": "0.3.6",
+    "version": "0.3.7",
     "description": "轻量级 Windows 本地快速启动器 —— Rust + Slint 1.18 + SQLite WAL",
     "homepage": "https://github.com/KHWLGH/Raptim",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/KHWLGH/Raptim"
     },
-    "url": "https://github.com/KHWLGH/Raptim/releases/download/v0.3.6/Raptim-0.3.6-windows-x64.zip",
+    "url": "https://github.com/KHWLGH/Raptim/releases/download/v0.3.7/Raptim-0.3.7-windows-x64.zip",
     "autoupdate": {
         "url": "https://github.com/KHWLGH/Raptim/releases/download/v$version/Raptim-$version-windows-x64.zip"
     },
-    "hash": "sha256:fdcf8c2c1b91237e1bdd1caef53909b23ba9a3177019f4fa18d9b3f268294077",
+    "hash": "sha256:73e5e19257cd6cc6958d6c49c2c614a3bdcd13253e9fd7a353992e308bc26fc2",
     "bin": "raptim.exe",
     "shortcuts": [
         [

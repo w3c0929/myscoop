@@ -1,16 +1,16 @@
 {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Raster to Vector Graphics Converter",
     "homepage": "https://www.visioncortex.org/vtracer/",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/visioncortex/vtracer"
     },
-    "url": "https://github.com/visioncortex/vtracer/releases/download/1.0.0/VTracer_1.0.0_x64-setup.exe",
+    "url": "https://github.com/visioncortex/vtracer/releases/download/1.1.0/VTracer_1.1.0_x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/visioncortex/vtracer/releases/download/$version/VTracer_$version_x64-setup.exe"
     },
-    "hash": "sha256:91f6c52503065b29883522e4d191b173940680750f227674050acdca49743c97",
+    "hash": "sha256:eeb8c4c3a9df4158a662c83a0db508c08cd108979b430cb0ff806c7bca8ed4d9",
     "bin": "vtracer.exe",
     "shortcuts": [
         [
