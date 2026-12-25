@@ -1,5 +1,5 @@
 {
-    "version": "0.31.0",
+    "version": "0.32.1",
     "description": "Backup tool for PC game saves",
     "homepage": "https://github.com/mtkennerly/ludusavi",
     "license": "MIT",
@@ -8,16 +8,16 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-legal.zip",
-            "hash": "sha256:9fce11fc44942efdd5969928d89b106c229f9a041d7a713c424a6da981660ebf"
+            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.32.1/ludusavi-v0.32.1-legal.zip",
+            "hash": "sha256:468be158811fe75da629217c15b21e5d581838ef7979e931012fe525d5d5b6ac"
         },
         "64bit": {
-            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-win64.zip",
-            "hash": "sha256:f47a8ad8c708f01d2eb124704973beffab205e292f5287a10fc4a101f8d68706"
+            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.32.1/ludusavi-v0.32.1-win64.zip",
+            "hash": "sha256:54d7f2d086f42cb6713d5910f7596e57c26f7276d74efe5580fc1445f9c7998c"
         },
         "arm64": {
-            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.31.0/ludusavi-v0.31.0-legal.zip",
-            "hash": "sha256:9fce11fc44942efdd5969928d89b106c229f9a041d7a713c424a6da981660ebf"
+            "url": "https://github.com/mtkennerly/ludusavi/releases/download/v0.32.1/ludusavi-v0.32.1-legal.zip",
+            "hash": "sha256:468be158811fe75da629217c15b21e5d581838ef7979e931012fe525d5d5b6ac"
         }
     },
     "autoupdate": {
