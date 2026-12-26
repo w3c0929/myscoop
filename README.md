@@ -101,7 +101,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
 | 1 | [Moli](https://github.com/lexmount/moli) — 面向 AI Agent 的无头浏览器（Rust 编写，轻量、快速、高兼容；官网 browser.lexmount.com；Apache-2.0） | `scoop install moli` | zip 便携 | 1.1.36 | 2026-12-24 | 2026-12-25 |
-| 2 | [Frame Rust](https://github.com/aliumutidiz/frame-rust) — 轻量级 Windows 10/11 动态壁纸引擎（Rust 编写：Wallpaper Engine 场景、Live2D Cubism 3/4/5、视频、网页与应用，低内存/GPU 占用） | `scoop install framerust` | zip 便携 | 3.3.0 | 2026-12-21 | 2026-12-26 |
+| 2 | [Frame Rust](https://github.com/aliumutidiz/frame-rust) — 轻量级 Windows 10/11 动态壁纸引擎（Rust 编写：Wallpaper Engine 场景、Live2D Cubism 3/4/5、视频、网页与应用，低内存/GPU 占用） | `scoop install framerust` | zip 便携 | 3.4.0 | 2026-12-21 | 2026-12-27 |
 | 3 | [Concat](https://github.com/jub0t/Concat) — 开源版 CapCut 替代：视频剪辑（带 MCP；官网 concatapp.com；AGPL-3.0） | `scoop install concat` | Inno 解包 | 0.2.14 | 2026-12-21 | 2026-12-21 |
 | 4 | [Reims-Go](https://github.com/Nwflower/Reims-Go) — 在 x86 Windows 上运行带 GPU 图形加速的 macOS 虚拟机启动器（便携版；Apache-2.0） | `scoop install reimsgo` | zip 便携 | 0.3.1 | 2026-12-21 | 2026-12-23 |
 | 5 | [DotIsle](https://github.com/Heiamer/DotIsle) — 点屿：Windows 桌面歌词、音乐控制与通知提醒（原生 C++23 灵动岛/桌搭伴侣；MIT） | `scoop install dotisle` | 7z 便携 | 5.6.4 | 2026-12-21 | 2026-12-23 |
@@ -152,7 +152,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 50 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 便携 | 0.15 | 2026-11-05 | 2026-11-29 |
 | 51 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 安装 | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 52 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 便携 | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 53 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.7767 | 2026-11-03 | 2026-12-27 |
+| 53 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.7773 | 2026-11-03 | 2026-12-27 |
 | 54 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | NSIS 解包 | 11.5.2 | 2026-10-31 | 2026-12-26 |
 | 55 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 zip 便携 | 0.7.4 | 2026-10-31 | 2026-12-19 |
 | 56 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 便携 | 0.14.26 | 2026-10-30 | 2026-12-21 |
@@ -188,7 +188,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 86 | [PawnIO](https://github.com/namazso/PawnIO.Setup) — Pawn 语言工具套件（官方安装器） | `scoop install pawnio` | 单 exe | 2.2.0 | 2026-10-10 | 2026-10-10 |
 | 87 | [EcoPaste](https://github.com/EcoPasteHub/EcoPaste) — 跨平台剪贴板管理工具 | `scoop install ecopaste` | 多架构 NSIS 解包 | 2.4.0 | 2026-10-10 | 2026-12-27 |
 | 88 | [BongoCat](https://github.com/ayangweb/BongoCat) — 跨平台桌面宠物互动小工具（开源） | `scoop install bongocat` | NSIS 解包 | 2.4.1 | 2026-10-10 | 2026-10-29 |
-| 89 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | NSIS 解包 | 0.3.0-rc.5 | 2026-10-10 | 2026-12-23 |
+| 89 | [DeepSeek Harness](https://www.deepseek.com/en/harness/) — DeepSeek 桌面客户端（官方直链，NSIS 安装器 7z 解包便携） | `scoop install dsh` | NSIS 解包 | 0.4.0-rc.1 | 2026-10-10 | 2026-12-27 |
 | 90 | [KVMem / NInfer](https://github.com/kvmem/kvmem-llama.cpp) — 统一版：NInfer + PolyStrata 双后端（.ninfer 三元模型 / GGUF），RTX 40 预编译包，内嵌控制台/聊天 | `scoop install kvninfer` | zip 便携 | 0.19.1 | 2026-10-12 | 2026-12-04 |
 | 91 | [Rayburst](https://github.com/AnInsomniacy/rayburst) — 开源下载管理器（基于 Aria2 Next 引擎，NSIS 安装器解包便携） | `scoop install rayburst` | 多架构 NSIS 解包 | 4.1.4 | 2026-10-10 | 2026-12-17 |
 | 92 | [ZTools](https://github.com/ZToolsCenter/ZTools) — uTools 的开源实现，高性能可扩展的应用启动器与插件平台 | `scoop install ztools` | zip 便携 | 3.3.0 | 2026-10-10 | 2026-12-01 |
