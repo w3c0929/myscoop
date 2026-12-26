@@ -683,9 +683,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 6f54758 (HEAD -> main) 同步 README 第三方版本与日期列
+* ef0f5b5 (HEAD -> main) 同步 README 第三方版本与日期列
+* 8edba9e 自动更新第三方软件
+* 41319c4 (origin/main) progress.md 更新提交历史
+* 6f54758 同步 README 第三方版本与日期列
 * ed7a7b2 自动更新第三方软件
-* 4dc2775 (origin/main) progress.md 更新提交历史
+* 4dc2775 progress.md 更新提交历史
 * 270cdcf handy: 新增 VMware Workstation 一键汉化脚本 v1.2.4（用户自放），README 目录树同步
 * 4278ab2 progress.md 更新提交历史
 * 85adc08 新建 handy/ 收纳个人随手工具：10 个脚本从根目录迁入，README 同步（symlink.bat 只扫根目录不受影响）
