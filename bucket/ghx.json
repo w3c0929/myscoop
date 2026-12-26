@@ -11,7 +11,6 @@
     "autoupdate": {
         "url": "https://github.com/zsh-cn/ghx/releases/download/v$version/ghx.zip"
     },
-    "extract_dir": "ghx",
     "bin": "ghx.exe",
     "shortcuts": [
         [
