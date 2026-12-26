@@ -550,7 +550,8 @@ myscoop/
 │   ├── win11右键菜单转win10菜单.bat  ← Win11 右键菜单切换（Git Bash 右键菜单用 Git 自带 reg）
 │   ├── Install-FontSystemWide.ps1  ← 用户级字体提升为系统级
 │   ├── cd-comfyui.bat / cd-models.bat ← ComfyUI 启动 / models 目录快捷跳转
-│   └── down-node.bat / down-node.py ← ComfyUI 插件批量安装器
+│   ├── down-node.bat / down-node.py ← ComfyUI 插件批量安装器
+│   └── VMwareWorkstation-OneClick-ZH-v1.2.4.bat ← VMware Workstation 一键汉化工具 v1.2.4（内嵌汉化包，双击即用）
 └── README.md                       ← 此文件
 ```
 
