@@ -681,8 +681,10 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 27087ff (HEAD -> main) ghx: 修复 2.3.1 解压失败（上游 zip 改为扁平结构，删除 extract_dir）
-* a500b57 (origin/main, origin/HEAD) progress.md 更新提交历史
+* 85adc08 (HEAD -> main) 新建 handy/ 收纳个人随手工具：10 个脚本从根目录迁入，README 同步（symlink.bat 只扫根目录不受影响）
+* 65012bd (origin/main, origin/HEAD) progress.md 更新提交历史
+* 27087ff ghx: 修复 2.3.1 解压失败（上游 zip 改为扁平结构，删除 extract_dir）
+* a500b57 progress.md 更新提交历史
 * 23d3cc1 winshun: 修复卸载卡在 pre_uninstall（Start-Process -Wait 会等重启后的 explorer，改 -PassThru + WaitForExit）
 * ab2d685 winshun: update to 0.99.28
 * 3daafe9 progress.md 更新提交历史
