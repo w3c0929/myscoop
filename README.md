@@ -412,13 +412,13 @@ git config --global --add safe.directory D:/scoop/buckets/*
 | `download.ps1` | `D:\scoop\apps\scoop\current\lib\download.ps1` | GitHub Release 下载走加速镜像 |
 | `config.json` | `%USERPROFILE%\.config\scoop\config.json` | `bucketlist` 控制仓库优先级 |
 
-**部署方式**：运行仓库根目录的 `symlink.bat`——管理员身份为**软链接**部署（`git pull` 后立即生效），普通权限自动降级为**拷贝**部署（Scoop 自更新或仓库脚本变动后需重跑）；`config.json` 始终以**镜像拷贝**部署（Scoop 自身会重写该文件，故每次重跑同步）；同时把仓库 `*.bat` 链接到 `D:\scoop\shims`。路径自动解析（不写死盘符/用户名），支持 `--no-pause`（恢复脚本自动调用用）。
+**部署方式**：运行仓库根目录的 `symlink.bat`——管理员身份为**软链接**部署（`git pull` 后立即生效），普通权限自动降级为**拷贝**部署（Scoop 自更新或仓库脚本变动后需重跑）；`config.json` 始终以**镜像拷贝**部署（Scoop 自身会重写该文件，故每次重跑同步）；同时把仓库根目录 `*.bat` 链接到 `D:\scoop\shims`（`handy/` 子目录不参与）。路径自动解析（不写死盘符/用户名），支持 `--no-pause`（恢复脚本自动调用用）。
 
 补丁按 Scoop 版本自动分发（根 = 最新基线，`patches\<版本>\` = 冻结补丁）；升级维护流程与镜像测速细节见 `.claude/skills-myscoop/progress.md`「Scoop 库补丁与版本分发」。
 
-### 6.1 sync-chrome-to-ego.bat（Chrome → ego lite 一键同步）
+### 6.1 handy/sync-chrome-to-ego.bat（Chrome → ego lite 一键同步）
 
-双击运行，按顺序完成：**① 数据同步**（书签 / Cookie / 历史 / 密码 / 表单）→ **② 扩展同步**（复制 + 重建链接）→ **③ 启动 ego 并加载全部扩展**。
+双击 `handy\sync-chrome-to-ego.bat` 运行，按顺序完成：**① 数据同步**（书签 / Cookie / 历史 / 密码 / 表单）→ **② 扩展同步**（复制 + 重建链接）→ **③ 启动 ego 并加载全部扩展**。
 
 - **数据同步需要 Chrome 已关闭**；Chrome 正在运行时会自动跳过数据、只做扩展 + 启动（并提示）
 - 自动备份 ego 数据到 `User Data.bak-<时间戳>`（默认保留最近 3 个），出问题可回滚
@@ -445,7 +445,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 3. **等待打印过程完成**，脚本分两段执行：
    - **【1/3】Scoop 库文件软链接**：先按 Scoop 版本选择补丁来源（`git describe` 取版本：版本==基线用仓库根，`patches\<版本>` 存在用专用补丁，否则根+警告，并打印所选来源），再依次处理 `manifest.ps1` / `download.ps1`——链接模式先删旧文件再 `mklink`；拷贝模式改为**先复制到 `.new` 临时文件、成功后再 `move` 覆盖**（避免删除后复制失败把 Scoop 弄坏），失败会置位并在结尾以非零退出码结束；每个文件打印 `处理文件：xxx`，成功显示 `[成功]`，源文件缺失显示 `跳过`，失败显示 `[失败]`；
    - **【2/3】config.json 镜像拷贝**：源（仓库 `config.json`）为权威，删除目标旧文件后 `copy /Y` 覆盖为**真实文件**（避免 Scoop 重写配置时破坏软链接），成功显示 `[成功] … 镜像拷贝完成`；
-   - **【3/3】仓库 .bat → shims 链接**：把仓库根目录所有 `*.bat` 链接到 `D:\scoop\shims`（供 `cd-comfyui`、`cd-models`、`myscoop-update` 等全局命令直接调用）；
+   - **【3/3】仓库 .bat → shims 链接**：把仓库根目录所有 `*.bat` 链接到 `D:\scoop\shims`（现仅 `myscoop-update.bat` 一个全局命令；`handy/` 子目录不参与，不会被链接或拷贝）；
    - 结尾打印 `所有任务完成`。
 4. **验证**：两个 `.ps1` 目标位置带链接标识即成功（命令行 `dir /A:L` 可列出 `<SYMLINK>`）；`config.json` 为普通文件（无链接标识），其内容应与仓库副本一致（`fc` 或哈希比对）。
 
@@ -461,11 +461,11 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 ## 七、右键菜单工具（可选）
 
-仓库根目录保留一个右键菜单小工具，与本仓库 Scoop 功能无关，按需取用：
+`handy/` 目录保留一个右键菜单小工具，与本仓库 Scoop 功能无关，按需取用（不在仓库根目录、不再被 `symlink.bat` 链接到 shims，直接双击）：
 
 | 文件 | 作用 | 使用方法 |
 |------|------|----------|
-| `win11右键菜单转win10菜单.bat` | **Win11 右键菜单切换工具**：1 = 转 Win10 经典右键菜单；2 = 恢复 Win11 默认菜单；0 = 退出 | 双击运行，按提示输入数字，自动重启资源管理器生效 |
+| `handy/win11右键菜单转win10菜单.bat` | **Win11 右键菜单切换工具**：1 = 转 Win10 经典右键菜单；2 = 恢复 Win11 默认菜单；0 = 退出 | 双击运行，按提示输入数字，自动重启资源管理器生效 |
 
 **Git Bash 右键菜单（使用 Git 自带脚本）**
 
@@ -483,7 +483,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 ## 八、获取所有权（可选）
 
-`获取所有权.ps1` 是 Windows 全盘权限体检修复工具（源自《智能模式Scoop.ps1》的 `.ssh` 权限体检功能改造），处理旧机器/旧账号迁移数据盘遗留的权限垃圾：
+`handy/获取所有权.ps1` 是 Windows 全盘权限体检修复工具（源自《智能模式Scoop.ps1》的 `.ssh` 权限体检功能改造），处理旧机器/旧账号迁移数据盘遗留的权限垃圾：
 
 | 问题 | 处理 |
 |---|---|
@@ -497,7 +497,7 @@ git config --global --add safe.directory D:/scoop/buckets/*
 
 **安全机制**：只清无法解析的孤儿 SID、不砍继承链（不做 `/inheritance:r`）、跳过 junction/符号链接/`$RECYCLE.BIN`/`System Volume Information`、修复前 Y/N 双重确认、修复后逐项复核（0 失败时跳过全盘复扫，有失败项自动复扫兜底定位残留）、非管理员拒绝修复模式。
 
-完整使用手册见 `获取所有权.ps1使用说明.md`。
+完整使用手册见 `handy/获取所有权.ps1使用说明.md`。
 
 ---
 
@@ -541,13 +541,16 @@ myscoop/
 ├── patches/                        ← Scoop 库补丁（按版本分发：baseline.txt + v0.5.3/）
 ├── manifest.ps1 / download.ps1     ← Scoop 库补丁（最新基线）
 ├── config.json                     ← Scoop 配置（bucketlist 优先级）
-├── symlink.bat                     ← 一键部署补丁与 shim
+├── symlink.bat                     ← 一键部署补丁与 shim（只扫根目录，不碰 handy/）
 ├── 智能模式Scoop(3).ps1            ← Scoop 工具箱（文件名预选）
-├── 获取所有权.ps1                  ← Windows 权限体检修复（附使用说明.md）
 ├── myscoop-update.bat              ← 更新脚本的快捷入口（chcp 65001）
-├── sync-chrome-to-ego.bat/.ps1     ← Chrome 数据/扩展到 ego lite 同步
-├── 右键菜单/字体/ComfyUI 辅助脚本    ← win11右键菜单转win10菜单.bat、Install-FontSystemWide.ps1、
-│                                     cd-comfyui.bat 等，按需取用（Git Bash 右键菜单用 Git 自带 reg）
+├── handy/                          ← 个人随手工具（独立于仓库机制，不参与 symlink.bat，按需双击取用）
+│   ├── 获取所有权.ps1               ← Windows 权限体检修复（附使用说明.md）
+│   ├── sync-chrome-to-ego.bat/.ps1 ← Chrome 数据/扩展到 ego lite 同步
+│   ├── win11右键菜单转win10菜单.bat  ← Win11 右键菜单切换（Git Bash 右键菜单用 Git 自带 reg）
+│   ├── Install-FontSystemWide.ps1  ← 用户级字体提升为系统级
+│   ├── cd-comfyui.bat / cd-models.bat ← ComfyUI 启动 / models 目录快捷跳转
+│   └── down-node.bat / down-node.py ← ComfyUI 插件批量安装器
 └── README.md                       ← 此文件
 ```
 
