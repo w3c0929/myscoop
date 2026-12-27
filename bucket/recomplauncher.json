@@ -1,16 +1,16 @@
 {
-    "version": "0.95.0-beta.2",
+    "version": "0.95.0-beta.3",
     "description": "PC recomps, all in one place. Find, install, update and play PC recomps from one launcher.",
     "homepage": "https://github.com/elripalda/RecompLauncher",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/elripalda/RecompLauncher"
     },
-    "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.2/RecompLauncher_0.95.0-beta.2_x64-setup.exe",
+    "url": "https://github.com/elripalda/RecompLauncher/releases/download/v0.95.0-beta.3/RecompLauncher_0.95.0-beta.3_x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/elripalda/RecompLauncher/releases/download/v$version/RecompLauncher_$version_x64-setup.exe"
     },
-    "hash": "sha256:e0942b4ed4bde9838bf9282f6949a685719ad17d950207b8e46dd5c214d07e3d",
+    "hash": "sha256:5f94ebc707315a0035e92ef6fe913d58d1a5e84bbdeb7fa684fe378f10632983",
     "bin": "recomplauncher.exe",
     "shortcuts": [
         [
