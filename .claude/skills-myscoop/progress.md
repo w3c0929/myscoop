@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-24）
+## 当前状态（截至 2026-12-27）
 
-- **收录软件总数**: 210 款
+- **收录软件总数**: 211 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 124 款
+- **第三方官方（引用原项目 Release）**: 125 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -393,6 +393,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **egolite 升级 0.6.5.39 → 0.6.6.28（2026-12-27）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期（上游发新版本，自托管资产未生成）。下载官方安装器读取 FileVersion 确认上游 `0.6.6.28`；触发「打包 egolite」workflow（run 52057580799，success，pack 6m36s）→ 上传 `egolite-0.6.6.28.7z`（239,805,950 字节，sha256 `0a0bf83e…`，workflow 日志与 release API digest 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（0.6.6.28 / 2026-12-27）同步。未本地安装实测。
 
 - **修复 ghx 2.3.2 资产改名（2026-12-27）**：CI 告警 `[警告] ghx.json: 无法匹配（资产名与模板/旧名/前缀/后缀均不匹配）`。上游 v2.3.2（2026-12-26）Windows 资产改名：`ghx.zip`（2.3.1）→ `ghx-v2.3.2.zip`（14,686,332 字节，digest `sha256:7d630ddf…`）。处理：url/autoupdate 模板改为 `ghx-$version.zip`，hash 按 API digest（本地下载实测 sha256 一致）；zip 仍为扁平结构（根 `ghx.exe` + `_internal/`，共 950 项，与 2.3.1 相同），保持无 `extract_dir`；bin/shortcuts 不变。README 行版本/更新列同步（2.3.2 / 2026-12-27）。未本地安装实测。
+
+- **新增收录 javsub（jav-sub 1.1.9，fork 修改版）（2026-12-27）**：第三方官方 `sexlyf/jav-sub`（Apache-2.0，上游为 jaykwok/jav-sub），为日语视频一键生成日文/中文/双语 SRT 字幕的桌面工具（NVIDIA GPU 本地识别/翻译；清单描述为「基于官方jav-sub修改部分功能后的版本」）。用户提供 `bucket/javsub.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；仓库非 fork、非 archived、license Apache-2.0 与清单一致；release `v1.1.9`（2026-12-27）为 latest 正式版；资产 `jav-sub-windows-x64.zip`（144,054,101 字节）digest `sha256:77f69ee8…` 与清单 hash **逐字一致**（同 release 另有 `jav-sub-update.zip` 更新包、`.sha256` 校验文件与 `release-manifest.json`，未选）；checkver `github` 取 latest 不会被改坏；autoupdate 模板 `v$version/jav-sub-windows-x64.zip` 与资产命名一致；`extract_dir: jav-sub`、bin/shortcuts `jav-sub.exe` 按用户已验证保留。未下载/未安装。README 第三方表置顶 + 全表重编号（124→125），计数 210→211。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 

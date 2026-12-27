@@ -1,0 +1,22 @@
+{
+    "version": "1.1.9",
+    "description": "基于官方jav-sub修改部分功能后的版本",
+    "homepage": "https://github.com/sexlyf/jav-sub",
+    "license": "Apache-2.0",
+    "checkver": {
+        "github": "https://github.com/sexlyf/jav-sub"
+    },
+    "url": "https://github.com/sexlyf/jav-sub/releases/download/v1.1.9/jav-sub-windows-x64.zip",
+    "hash": "sha256:77f69ee86fb5f17c0c7d41ca81962a7975d318571f53e3fdfc1d1388fd9c4870",
+    "autoupdate": {
+        "url": "https://github.com/sexlyf/jav-sub/releases/download/v$version/jav-sub-windows-x64.zip"
+    },
+    "extract_dir": "jav-sub",
+    "bin": "jav-sub.exe",
+    "shortcuts": [
+        [
+            "jav-sub.exe",
+            "javsub"
+        ]
+    ]
+}
