@@ -1,14 +1,14 @@
 {
-    "version": "0.7.11",
+    "version": "0.7.12",
     "description": "二哥免费软件及资源更新",
     "homepage": "https://ergeaia.github.io/",
     "license": "unknown",
-    "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.11/AI-Vault_0.7.11_x64-setup.exe",
+    "url": "https://github.com/ErgeAIA/updates-dist/releases/download/aivault-v0.7.12/AI-Vault_0.7.12_x64-setup.exe",
     "checkver": {
         "github": "https://github.com/ErgeAIA/updates-dist",
         "tag_regex": "^aivault-v([\\d.]+)$"
     },
-    "hash": "sha256:be6e711de7db8d214c41c6c9d6af67bff842fa7005bdbd66546e6f218ff1c13d",
+    "hash": "sha256:ce2480fa82bc6292bd2e5194e25fca555464dfbd7a1983e87dd8277e422c0242",
     "bin": "ai-vault.exe",
     "shortcuts": [
         [
