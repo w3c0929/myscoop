@@ -18,5 +18,11 @@
             "jav-sub.exe",
             "javsub"
         ]
+    ],
+    "persist": [
+        "config",
+        "models",
+        "outputs",
+        "cache"
     ]
 }
