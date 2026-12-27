@@ -113,7 +113,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 11 | [快贴 KwikPaste](https://github.com/ManSanDADADA/KwikPaste) — 本地优先的跨平台剪贴板管理器（Rust + GPUI 原生界面，无 WebView；Apache-2.0） | `scoop install kwikpaste` | zip 便携 | 2.1.3 | 2026-12-18 | 2026-12-23 |
 | 12 | [DeskBox](https://github.com/Tianyu199509/DeskBox) — 免费开源的 Windows 桌面整理工具（WinUI 3 原生风格小组件，官网 deskbox.fun） | `scoop install deskbox` | Inno 解包 | 1.6.5 | 2026-12-18 | 2026-12-23 |
 | 13 | [LetRecovery](https://github.com/NORMAL-EX/LetRecovery) — 免费开源的 Windows 系统重装工具（官网 letrecovery.net；官方仓库为 NORMAL-EX/LetRecovery） | `scoop install letrecovery` | 7z 便携 | 2026.11.14 | 2026-12-15 | 2026-12-15 |
-| 14 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.3.1 | 2026-12-15 | 2026-12-26 |
+| 14 | [ghx](https://github.com/zsh-cn/ghx) — GitHub 加速器（MIT） | `scoop install ghx` | zip 便携 | 2.3.2 | 2026-12-15 | 2026-12-27 |
 | 15 | [WinRust](https://github.com/Lemxy/WinRust) — Rust 编写的 Windows 外壳替代（任务栏、文件管理器、NTFS 搜索、任务管理器、磁盘清理；单 exe 安装器） | `scoop install winrust` | 单 exe 安装 | 0.9.0 | 2026-12-14 | 2026-12-26 |
 | 16 | [KuroCat](https://github.com/qianyiai/KuroCat) — 免费开源的 3D/2D 桌面打字猫宠物与 AI 陪伴（Bongo Cat 替代，Rust/Tauri，支持 Win/Mac/Linux/Android） | `scoop install kurocat` | NSIS 解包 | 5.2.7 | 2026-12-13 | 2026-12-20 |
 | 17 | [NowSub fork（腾讯云识别）](https://github.com/w3c0929/nowsub) — NowSub 实时字幕的 fork 分支（腾讯云识别 + 字幕三态） | `scoop install nowsubb` | zip 便携 | 0.2.33 | 2026-12-10 | 2026-12-10 |
@@ -232,7 +232,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 1 | [Google Chrome 109 (Win7)](https://www.google.com/chrome/) — Windows 7 / 8.1 最后可用的 Chrome 版本（官方安装器，手动安装，与新版 Chrome 相互独立） | `scoop install win7chrome` | 自托管安装器 | 109.0.5414.120 | 2026-11-25 | 2026-11-25 |
 | 2 | Windows 7 WMF 5.1 (KB3191566) — Windows 管理框架 5.1 更新包（解压即用，含 MSU 与 Install-WMF5.1.ps1） | `scoop install win7wmf` | zip 自托管 | 5.1 | 2026-11-24 | 2026-11-24 |
 | 3 | [INPHIC HUB](https://www.inphic.com/) — 英菲克外设设置工具 | `scoop install inphic` | 7z 便携 | 1.0.1.24 | 2026-10-28 | 2026-10-28 |
-| 4 | ego lite — AI Agent 浏览器（Chromium 内核，可导入 Chrome 数据；让 Claude Code / Codex 等在隔离 Space 执行网页自动化） | `scoop install egolite` | 7z 自托管 | 0.6.5.39 | 2026-10-20 | 2026-12-22 |
+| 4 | ego lite — AI Agent 浏览器（Chromium 内核，可导入 Chrome 数据；让 Claude Code / Codex 等在隔离 Space 执行网页自动化） | `scoop install egolite` | 7z 自托管 | 0.6.6.28 | 2026-10-20 | 2026-12-27 |
 | 5 | [NInfer](https://github.com/w3c0929/myscoop) — 三元推理引擎（Ternary-Bonsai 模型，CUDA 13.3 sm_89，自带运行库） | `scoop install ninfer` | zip 便携 | 1.2.0 | 2026-10-10 | 2026-10-10 |
 | 6 | [EasyTSHARK](https://github.com/xuanyuanzhifeng/easytshark) — 网络抓包分析工具（基于 Tshark 内核） | `scoop install easytshark` | zip 便携 | 1.0.2 | 2026-10-10 | 2026-10-10 |
 | 7 | BT种子转磁力链工具 — BT种子转磁力链接 | `scoop install btseed` | zip 便携 | 1.0 | 2026-10-10 | 2026-10-10 |

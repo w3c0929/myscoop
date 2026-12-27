@@ -1,15 +1,15 @@
 {
-    "version": "2.3.1",
+    "version": "2.3.2",
     "description": "GitHub加速器",
     "homepage": "https://github.com/zsh-cn/ghx",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/zsh-cn/ghx"
     },
-    "url": "https://github.com/zsh-cn/ghx/releases/download/v2.3.1/ghx.zip",
-    "hash": "sha256:9f8bb674370446176c35d4d8cefdceaa5f215693e5840328e6b8308831b9691c",
+    "url": "https://github.com/zsh-cn/ghx/releases/download/v2.3.2/ghx-v2.3.2.zip",
+    "hash": "sha256:7d630ddf3ab5f10abb9205464ab585dc76c46b19e819ee7523ef5c9ca38a3332",
     "autoupdate": {
-        "url": "https://github.com/zsh-cn/ghx/releases/download/v$version/ghx.zip"
+        "url": "https://github.com/zsh-cn/ghx/releases/download/v$version/ghx-$version.zip"
     },
     "bin": "ghx.exe",
     "shortcuts": [
