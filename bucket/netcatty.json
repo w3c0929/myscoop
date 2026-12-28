@@ -1,25 +1,16 @@
 {
-    "version": "1.2.4",
+    "version": "2.0.0",
     "description": "SSH workspace, SFTP, and terminals in one",
     "homepage": "https://netcatty.app",
     "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/binaricat/Netcatty"
     },
-    "url": "https://github.com/binaricat/Netcatty/releases/download/v1.2.4/Netcatty-1.2.4-portable-win-x64.exe",
-    "hash": "sha256:6eeae48d33223e6c09173cfe5c1b75ce4abafd112e6948e44ea28ff47f10052b",
+    "url": "https://github.com/binaricat/Netcatty/releases/download/v2.0.0/Netcatty-2.0.0-win-x64.zip",
+    "hash": "sha256:aa3d425c1d5927a80a25dbe175246a1b0cbb98acfa31c546633636ac604169a8",
     "autoupdate": {
-        "url": "https://github.com/binaricat/Netcatty/releases/download/v$version/Netcatty-$version-portable-win-x64.exe"
+        "url": "https://github.com/binaricat/Netcatty/releases/download/v$version/Netcatty-$version-win-x64.zip"
     },
-    "pre_install": [
-        "$__wrapper = Get-ChildItem \"$dir\\*.exe\" | Select-Object -First 1",
-        "Expand-7zipArchive $__wrapper.FullName \"$dir\\_nsis\"",
-        "$__app7z = Get-ChildItem \"$dir\\_nsis\" -Recurse -Filter 'app-*.7z' | Select-Object -First 1",
-        "Expand-7zipArchive $__app7z.FullName \"$dir\"",
-        "Remove-Item \"$dir\\_nsis\" -Recurse -Force",
-        "Remove-Item $__wrapper.FullName -Force",
-        "New-Item -ItemType Directory \"$dir\\data\" -Force | Out-Null"
-    ],
     "persist": "data",
     "bin": "Netcatty.exe",
     "shortcuts": [
@@ -29,8 +20,8 @@
         ]
     ],
     "notes": [
-        "NSIS 便携包装 exe 实际是 electron-builder 自解压包；安装时已解出内层 app-64.7z，主程序为 Netcatty.exe（避免每次启动向 temp 解压 127MB，也避免版本号文件名导致升级后 shim 失效）。",
-        "程序检测到 exe 同目录存在 data 目录时，会把 userData/sessionData 指向该目录；data 已持久化到 D:\\scoop\\persist\\netcatty\\data，升级不丢配置。",
-        "旧版数据在 %APPDATA%\\netcatty；如需迁移：完全退出 Netcatty 后，把该目录内容复制到 D:\\scoop\\persist\\netcatty\\data。"
+        "2.0.0 起为 Rust 原生重写（不再内置 Electron 运行时）：Windows 便携版即官方 zip，根目录 Netcatty.exe + resources/（已含 ffmpeg/mosh 等），解压即用。",
+        "便携数据：exe 同目录存在 data 目录时，profile 存在该目录；data 已持久化到 D:\\scoop\\persist\\netcatty\\data，升级不丢配置（zip 版默认不添加资源管理器右键菜单）。",
+        "从 1.2.x（Electron）升级：上游建议先备份 Vault 并关闭活动会话；persist\\data 与 %APPDATA%\\netcatty 都确认无误后再清理，可能需重新解锁 keychain。"
     ]
 }
