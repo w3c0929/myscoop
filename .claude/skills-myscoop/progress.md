@@ -695,8 +695,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 323e91a (HEAD -> main) 回退 netcatty 到 1.2.4：上游撤下 v2.0.0 release 导致直链与镜像全部 404
-* 6dae41d (origin/main, origin/HEAD) progress.md 更新提交历史
+* a3db704 (HEAD -> main) 同步 README 第三方版本与日期列
+* 7fbee7a 自动更新第三方软件
+* 9673552 (origin/main) winshun: update to 0.99.30
+* 2021c2e progress.md 更新提交历史
+* 323e91a 回退 netcatty 到 1.2.4：上游撤下 v2.0.0 release 导致直链与镜像全部 404
+* 6dae41d progress.md 更新提交历史
 * 95d5bd8 修复 netcatty 2.0.0 资产改名：改为 Rust 版 zip 便携（Netcatty-$version-win-x64.zip），删除 NSIS 解包 pre_install
 * bf2d7ed progress.md 更新提交历史
 * 6c18232 同步 README 第三方版本与日期列
@@ -1047,7 +1051,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
+* 627ebd6 winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
