@@ -1,5 +1,5 @@
 {
-    "version": "1.9.0",
+    "version": "1.9.1",
     "description": "Finch community hub",
     "homepage": "https://www.finchwork.app",
     "license": "unknown",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "32bit": {
-            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.9.0/Finch-1.9.0-setup-ia32.exe",
-            "hash": "sha256:0e692d09867c06c5861fb8e8872e36e44bc7d083ee3b85bd6c6e41a9d9935ec0"
+            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.9.1/Finch-1.9.1-setup-ia32.exe",
+            "hash": "sha256:df28daf2e2d05b46c257b5f93eb2228886d16b0430b85af540128b9b0b6b0bd4"
         },
         "64bit": {
-            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.9.0/Finch-1.9.0-setup-x64.exe",
-            "hash": "sha256:8954fb4abf5b99349fdcc0adcaf7d822759b61a6d4c04b0a34307afee1d90c1b"
+            "url": "https://github.com/finchtoys/finch-releases/releases/download/v1.9.1/Finch-1.9.1-setup-x64.exe",
+            "hash": "sha256:664af599f256380977f3baf2c6615155a58be2dfa2ee17f21a897303b0059701"
         }
     },
     "autoupdate": {
