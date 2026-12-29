@@ -1,16 +1,16 @@
 {
-    "version": "5.2.9",
+    "version": "5.3.0",
     "description": "KuroCat — Free open-source 3D/2D desktop typing cat pet & AI companion (Bongo Cat alternative, Rust/Tauri, Win/Mac/Linux/Android)",
     "homepage": "https://kurocat.org",
     "license": "MIT",
     "checkver": {
         "github": "https://github.com/qianyiai/KuroCat"
     },
-    "url": "https://github.com/qianyiai/KuroCat/releases/download/v5.2.9/KuroCat-5.2.9-x64-setup.exe",
+    "url": "https://github.com/qianyiai/KuroCat/releases/download/v5.3.0/KuroCat-5.3.0-x64-setup.exe",
     "autoupdate": {
         "url": "https://github.com/qianyiai/KuroCat/releases/download/v$version/KuroCat-$version-x64-setup.exe"
     },
-    "hash": "sha256:52b69fdb7df5f1732c692cd9a3d8868d4f19cca743f7d3debcfe407b4ea123ef",
+    "hash": "sha256:37bad276248e7d8396318bd638c263767353dc835acf6188c22088793f14a3ac",
     "bin": "KuroCat.exe",
     "shortcuts": [
         [
