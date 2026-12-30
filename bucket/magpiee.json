@@ -1,15 +1,15 @@
 {
-    "version": "0.7.2-experimental",
+    "version": "0.7.2-hotfix-experimental",
     "description": "Magpiee — Unofficial experimental Magpie fork with colour-only DLSS, FSR2 and NVIDIA RTX Video integrations",
     "homepage": "https://github.com/SAOG0721/Magpie",
     "license": "GPL-3.0",
-    "url": "https://github.com/SAOG0721/Magpie/releases/download/v0.7.2-experimental/Magpie-Experimental-x64.zip",
+    "url": "https://github.com/SAOG0721/Magpie/releases/download/v0.7.2-hotfix-experimental/Magpie-Experimental-x64-072-hotfix.zip",
     "checkver": {
         "github": "https://github.com/SAOG0721/Magpie"
     },
-    "hash": "sha256:e83cee3f3fecb002563c4cf28dab94217b09064193a3f5f37f618a922df041b5",
+    "hash": "sha256:ddf1468e89892bee51b102dc91701adb5b3e085544a773c84eeb6130d2960253",
     "autoupdate": {
-        "url": "https://github.com/SAOG0721/Magpie/releases/download/v$version-experimental.1/Magpie-Experimental-x64.zip"
+        "url": "https://github.com/SAOG0721/Magpie/releases/download/v$version/Magpie-Experimental-x64.zip"
     },
     "extract_dir": "Magpie-Experimental-x64",
     "bin": [
