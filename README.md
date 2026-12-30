@@ -31,7 +31,7 @@
 3. 按提示选择下载加速代理：直接回车用默认（`gh-proxy.org`），输入编号切换，**输入 `0` 不使用代理（仅官方 GitHub 直连，不用 nju/gitee 镜像）**；选择会被记住，以后运行回车即可
 4. 脚本全自动完成（无需其他操作）：
    - 安装 Scoop（如未装）→ 7zip、Git（镜像预下载加速）
-   - 恢复 6 个 bucket（nju 镜像 / 加速代理浅克隆；已存在 bucket 的 remote 自动自检换源；直连模式仅官方 GitHub，并会把已有 nju/gitee remote 切回官方）
+   - 恢复 6 个 bucket（nju 镜像 / 加速代理浅克隆；已存在 bucket 的 remote 自动自检换源；直连模式仅官方 GitHub，并会把已有 nju/gitee 镜像或代理前缀 remote（main/extras/versions/official/sysinternals/myscoop 非主人）切回官方）
    - 本机 SSH 已认证为 `w3c0929` 时，myscoop 桶自动使用 SSH 源（`git@github.com:w3c0929/myscoop.git`）；其他用户保持 HTTPS/加速代理
    - 自动应用本桶镜像补丁（运行 `symlink.bat`，**无需再手动部署**）：
      - 先把非 git 安装的 Scoop 转换为 git 版并清理 `new` / `.new` / `old` 残留，避免首次 `scoop install` 触发本体自更新时整目录替换、补丁失效
@@ -43,7 +43,7 @@
 >
 > - **会用到所选代理/镜像的地方**：① `scoop install/update` 的 GitHub 资产下载（`download.ps1` 镜像补丁按 `config.json` 的 `aria2-mirrors` 测速选最快）② Scoop 安装器与 7zip/Git 预下载 ③ 新建 bucket 或 remote 失效时的克隆源。
 > - **代理模式下的 remote 修正**：`main` / `extras` / `versions` 优先切到 **nju 镜像**（当前为官方 github.com 或已知代理源时才切；nju 不可达再按代理兜底）；`official` 优先 gitee；`sysinternals` / `myscoop`（非主人）切到**当前所选代理**（官方 github.com 或已知代理源都会切，旧代理会被新选择覆盖）。自定义 remote 不改写；目标都不可达时保留原 remote 并提示。
-> - **直连模式（输入 0）**：Scoop 本体与新建 bucket 只用官方 GitHub，并把已存在的 nju/gitee remote 主动切回官方（官方不可达时保留原 remote 并提示）。
+> - **直连模式（输入 0）**：Scoop 本体与新建 bucket 只用官方 GitHub，并把已存在的 nju/gitee 镜像或代理前缀 remote（含 sysinternals、非主人 myscoop）主动切回官方（官方不可达时保留原 remote 并提示）。
 > - **Scoop 本体源**：直连 → 官方 GitHub；代理 → nju 镜像（不是所选代理）。
 
 > 需要连同本机软件一起恢复时，用 `智能模式Scoop(3).ps1` 导出的 `restore-scoop-full.ps1`：内容与上面完全相同，末尾追加本机已安装软件的 `scoop install` 清单。

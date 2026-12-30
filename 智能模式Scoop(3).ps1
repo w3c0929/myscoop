@@ -441,7 +441,7 @@ try {
   }
 
   # ============================================================
-  # 直连模式：把已存在 bucket 的 nju/gitee 镜像 remote 切回官方源
+  # 直连模式：把已存在 bucket 的 nju/gitee 镜像或代理前缀 remote 切回官方源
   # （官方源可达才切换；不可达保留原 remote 并提示）
   # ============================================================
   function Switch-BucketRemoteTo {
@@ -913,7 +913,7 @@ try {
   Clone-BucketToDir 'main' $mainSources | Out-Null
   Repair-BucketRemote 'main' $mainSources
   if ($useMirrors) { Switch-BucketRemoteToNju 'main' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
-  if (-not $useMirrors) { Switch-BucketRemoteTo 'main' 'mirror\.nju\.edu\.cn' $officialUrl }
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'main' '^(?:https?://mirror\.nju\.edu\.cn/|https?://[^/]+/https://github\.com/)' $officialUrl }
   
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -995,7 +995,7 @@ try {
   Clone-BucketToDir 'extras' $extrasSources | Out-Null
   Repair-BucketRemote 'extras' $extrasSources
   if ($useMirrors) { Switch-BucketRemoteToNju 'extras' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
-  if (-not $useMirrors) { Switch-BucketRemoteTo 'extras' 'mirror\.nju\.edu\.cn' $officialUrl }
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'extras' '^(?:https?://mirror\.nju\.edu\.cn/|https?://[^/]+/https://github\.com/)' $officialUrl }
   
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -1077,7 +1077,7 @@ try {
   Clone-BucketToDir 'versions' $versionsSources | Out-Null
   Repair-BucketRemote 'versions' $versionsSources
   if ($useMirrors) { Switch-BucketRemoteToNju 'versions' $mirrorUrl @(Get-GitProxyUrls $officialUrl) }
-  if (-not $useMirrors) { Switch-BucketRemoteTo 'versions' 'mirror\.nju\.edu\.cn' $officialUrl }
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'versions' '^(?:https?://mirror\.nju\.edu\.cn/|https?://[^/]+/https://github\.com/)' $officialUrl }
   
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -1156,6 +1156,7 @@ try {
   Clone-BucketToDir 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') | Out-Null
   Repair-BucketRemote 'sysinternals' (Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git')
   if ($useMirrors) { Switch-BucketRemoteToPreferred 'sysinternals' @(Get-GitProxyUrls 'https://github.com/niheaven/scoop-sysinternals.git') }
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'sysinternals' '^https?://[^/]+/https://github\.com/niheaven/scoop-sysinternals\.git$' 'https://github.com/niheaven/scoop-sysinternals.git' }
 
   $retryCount = 0
   $bucketAddSuccess = $false
@@ -1213,6 +1214,7 @@ try {
   Clone-BucketToDir 'myscoop' $myscoopSources | Out-Null
   Repair-BucketRemote 'myscoop' $myscoopSources
   if ($useMirrors -and -not $myscoopOwner) { Switch-BucketRemoteToPreferred 'myscoop' $myscoopHttpsUrls }
+  if (-not $useMirrors -and -not $myscoopOwner) { Switch-BucketRemoteTo 'myscoop' '^https?://[^/]+/https://github\.com/w3c0929/myscoop\.git$' 'https://github.com/w3c0929/myscoop.git' }
   # 主人机器：已存在的 bucket 若 remote 仍是 HTTPS（即使可达），主动切换为 SSH
   if ($myscoopOwner) {
     $myscoopDir = Join-Path $scoopPath 'buckets\myscoop'
@@ -1310,7 +1312,7 @@ try {
   Clone-BucketToDir 'official' $officialSources | Out-Null
   Repair-BucketRemote 'official' $officialSources
   if ($useMirrors) { Switch-BucketRemoteToPreferred 'official' (@($officialGitee) + @(Get-GitProxyUrls $officialGithub)) }
-  if (-not $useMirrors) { Switch-BucketRemoteTo 'official' 'gitee\.com' $officialGithub }
+  if (-not $useMirrors) { Switch-BucketRemoteTo 'official' '^(?:https?://gitee\.com/|https?://[^/]+/https://github\.com/)' $officialGithub }
   
   $retryCount = 0
   $bucketAddSuccess = $false
