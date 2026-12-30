@@ -1,18 +1,18 @@
 {
-    "version": "1.1.37",
+    "version": "1.1.38",
     "description": "Best headless browser for AI agents. Lite, Fast, High-Compatibility. Built in Rust",
     "homepage": "https://browser.lexmount.com",
     "license": "Apache-2.0",
     "checkver": {
         "github": "https://github.com/lexmount/moli"
     },
-    "url": "https://github.com/lexmount/moli/releases/download/v1.1.37/moli-x86_64-pc-windows-msvc.zip",
-    "hash": "sha256:2a4a2d06770e417eb71e46a0a8c47914092cda20fcc40b70e2b1093e77a705f5",
+    "url": "https://github.com/lexmount/moli/releases/download/v1.1.38/moli-x86_64-pc-windows-msvc.zip",
+    "hash": "sha256:ada7574279d340dce15618ce3f790e1ec9c08fbff72ed6c90afcf6dcb178722f",
     "autoupdate": {
         "url": "https://github.com/lexmount/moli/releases/download/v$version/moli-x86_64-pc-windows-msvc.zip",
         "extract_dir": "moli-v$version-x86_64-pc-windows-msvc"
     },
-    "extract_dir": "moli-v1.1.37-x86_64-pc-windows-msvc",
+    "extract_dir": "moli-v1.1.38-x86_64-pc-windows-msvc",
     "bin": "moli.exe",
     "shortcuts": [
         [
