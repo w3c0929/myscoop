@@ -10,7 +10,7 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-27）
+## 当前状态（截至 2026-12-30）
 
 - **收录软件总数**: 211 款
 - **本地维护（自托管 Release）**: 86 款
