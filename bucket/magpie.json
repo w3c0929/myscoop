@@ -1,5 +1,5 @@
 {
-    "version": "0.1.8105",
+    "version": "0.1.8108",
     "description": "Every agent's model. One place. Codex on DeepSeek, Claude Code on Kimi, from the menu bar.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
@@ -8,12 +8,12 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/yetone/magpie/releases/download/v0.1.8105/magpie-windows-amd64.exe",
-            "hash": "sha256:1e04862963b412e990d2f9f8f8a13f9caffb55e3b474ec62f94902911cf71327"
+            "url": "https://github.com/yetone/magpie/releases/download/v0.1.8108/magpie-windows-amd64.exe",
+            "hash": "sha256:f470639cb0d6245f829153386526a86cf36fe8fd9b1516d776d84ad932087fd1"
         },
         "arm64": {
-            "url": "https://github.com/yetone/magpie/releases/download/v0.1.8105/magpie-windows-arm64.exe",
-            "hash": "sha256:4b82e003d114be57532e000ba330a77907e4033aae6e108908ca48f8fc151aa0"
+            "url": "https://github.com/yetone/magpie/releases/download/v0.1.8108/magpie-windows-arm64.exe",
+            "hash": "sha256:3cf1527df853c948a0e707d43b9ebd9f392dc37bec6c4bafb77a12d9da5cb99c"
         }
     },
     "autoupdate": {
