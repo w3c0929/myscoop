@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2026-12-30）
+## 当前状态（截至 2027-01-01）
 
-- **收录软件总数**: 211 款
+- **收录软件总数**: 212 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 125 款
+- **第三方官方（引用原项目 Release）**: 126 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -407,6 +407,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **egolite 升级 0.6.6.28 → 0.6.6.32（2026-12-31）**：CI 告警 `[错误] egolite.json: 下载失败 HTTP Error 404` 属预期（上游发新版本，自托管资产未生成）。下载官方安装器读取 FileVersion 确认上游 `0.6.6.32`；触发「打包 egolite」workflow（run 52791673334，success，pack 6m16s）→ 上传 `egolite-0.6.6.32.7z`（239,815,257 字节，sha256 `0700738d…`，workflow 日志与 release API digest 一致）→ 清单 version/url/hash 与 README 本地表版本/更新列（0.6.6.32 / 2026-12-31）同步。未本地安装实测。
 
 - **修复 magpiee 资产改名（v0.7.2-hotfix-experimental 热修包，2026-12-31）**：CI 告警 `[警告] magpiee.json: 无法匹配（资产名与模板/旧名/前缀/后缀均不匹配）`。上游 SAOG0721/Magpie 发布热修 release `v0.7.2-hotfix-experimental`（prerelease，2026-12-29），资产 `Magpie-Experimental-x64-072-hotfix.zip`（完整包 643,206,254 字节，digest `sha256:ddf1468e…`）与 `Magpie-Experimental-x64-072-hotfix-patch.zip`（3.5MB 覆盖补丁，不取）；旧模板 `v$version-experimental.1/Magpie-Experimental-x64.zip` 此前靠同名资产 `Magpie-Experimental-x64.zip` 匹配，新版资产带 `-072-hotfix` 后缀，模板/旧名/前缀重选（新旧公共前缀 `magpie-experimental-x64` 处两个资产平手且尾部非分隔符）/后缀重选均失败。处理：version 改为 `0.7.2-hotfix-experimental`，url/hash 指向完整热修包（digest 与 API 一致；Release 说明确认完整包解压为 `Magpie-Experimental-x64` 目录，extract_dir/bin/shortcuts 不变）；autoupdate 模板改为 `v$version/Magpie-Experimental-x64.zip`（tag 与 version 一致，后续常规 `vX.Y.Z-experimental` 可精确匹配，热修类命名若再现需再人工适配）。README 行同步（0.7.2-hotfix-experimental / 2026-12-31）。未下载/未安装。
+
+- **新增收录 motty（Motty 0.5.23）+ motty-data 持久化迁移（2027-01-01）**：第三方官方 `t8y2/motty`（Apache-2.0，约 6.5k stars，官网 motty.page），SSH、SFTP、端口转发、VNC/RDP、AI 助手与 MCP 一体的原生桌面应用（Go + Viva，无 WebView；另提供 Docker 浏览器版）。用户提供 `bucket/motty.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；仓库非 fork、非 archived、license Apache-2.0 与清单一致；release `v0.5.23`（2026-12-31）为 latest 正式版；资产 `motty-0.5.23-windows-amd64.zip`（32,620,857 字节）digest `sha256:41ff5c6a…` 与清单 hash **逐字一致**（同 release 另有 windows-amd64-setup.exe 与 arm64 等，未选）；checkver `github` 取 latest 正常；autoupdate 模板 `v$version/motty-$version-windows-amd64.zip` 与资产命名一致；`bin`/快捷方式 `motty.exe` 按用户已验证保留。**persist 迁移**：`motty-data` 是便携数据目录（config.db 主机/设置/known hosts、session-logs.db、icons、logs、secrets-layout、vault.key 等；README.txt 明确与 motty.exe 同目录即便携模式）→ `bucket/motty.json` 增 `"persist": "motty-data"`，并同步补到本机安装副本 `current\scoop-manifest.json`；确认 motty 已退出后运行 `scoop reset motty`（Scoop `persist_data`）→ 原 `apps\motty\current\motty-data`（config.db 等已有内容）整体移至 `D:\scoop\persist\motty\motty-data` 并建 junction（已验证 LinkType=Junction、config.db/icons/logs 等完整保留，shim/快捷方式重建）。README 第三方表置顶 + 全表重编号（125→126），计数 211→212（第三方 125→126，本地 86 不变），新行日期 2027-01-01。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
