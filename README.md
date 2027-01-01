@@ -101,7 +101,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | # | 软件 | 安装命令 | 类型 | 版本 | 创建 | 更新 |
 |--|------|---------|------|------|------|------|
 | 1 | [Foundation Sunshine](https://github.com/AlkaidLab/foundation-sunshine) — Sunshine 增强分支：Moonlight 游戏串流主机（HDR10/HDR Vivid、虚拟显示器、高级音频、优化编码器与新控制面板；便携版；GPL-3.0） | `scoop install fsunshine` | zip 便携 | 2027.101.102732.杂鱼 | 2027-01-01 | 2027-01-01 |
-| 2 | [motty](https://github.com/t8y2/motty) — SSH、SFTP、端口转发、VNC/RDP、AI 助手与 MCP 集于一身的原生桌面应用（Go + Viva，无 WebView；官网 motty.page；Apache-2.0） | `scoop install motty` | zip 便携 | 0.5.23 | 2027-01-01 | 2027-01-01 |
+| 2 | [motty](https://github.com/t8y2/motty) — SSH、SFTP、端口转发、VNC/RDP、AI 助手与 MCP 集于一身的原生桌面应用（Go + Viva，无 WebView；官网 motty.page；Apache-2.0） | `scoop install motty` | zip 便携 | 0.5.24 | 2027-01-01 | 2027-01-01 |
 | 3 | [javsub](https://github.com/sexlyf/jav-sub) — 基于官方 jav-sub 修改部分功能后的版本：为日语视频一键生成日文、中文或双语 SRT 字幕（Apache-2.0；上游 jaykwok/jav-sub） | `scoop install javsub` | zip 便携 | 1.1.9 | 2026-12-27 | 2026-12-28 |
 | 4 | [Moli](https://github.com/lexmount/moli) — 面向 AI Agent 的无头浏览器（Rust 编写，轻量、快速、高兼容；官网 browser.lexmount.com；Apache-2.0） | `scoop install moli` | zip 便携 | 1.1.39 | 2026-12-24 | 2027-01-01 |
 | 5 | [Frame Rust](https://github.com/aliumutidiz/frame-rust) — 轻量级 Windows 10/11 动态壁纸引擎（Rust 编写：Wallpaper Engine 场景、Live2D Cubism 3/4/5、视频、网页与应用，低内存/GPU 占用） | `scoop install framerust` | zip 便携 | 3.9.0 | 2026-12-21 | 2027-01-01 |
@@ -155,7 +155,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 53 | [LibreDWG](https://github.com/LibreDWG/libredwg) — GNU LibreDWG：免费开源的 DWG 文件读写 C 库，附带 dwgread / dwg2dxf / dxf2dwg / dwggrep / dwglayers 等命令行工具 | `scoop install libredwg` | 多架构 zip 便携 | 0.15 | 2026-11-05 | 2026-11-29 |
 | 54 | [Oink](https://github.com/oinkvm/oink) — 让多台电脑协同工作：跨 Mac/PC 共享键盘、鼠标、触控板、剪贴板、拖放与音频 | `scoop install oink` | MSI 安装 | 0.3.2 | 2026-11-05 | 2026-11-05 |
 | 55 | [Rust-Frp](https://github.com/Nu0vo1212/Rust-Frp) — Rust 版 FRP 客户端/服务端（兼容 Go 原版 frp） | `scoop install rustfrp` | zip 便携 | 0.7.11 | 2026-11-04 | 2026-12-03 |
-| 56 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.8197 | 2026-11-03 | 2027-01-01 |
+| 56 | [Magpie](https://github.com/yetone/magpie) — AI 模型路由/切换工具：Codex 用 DeepSeek、Claude Code 用 Kimi 等（菜单栏切换） | `scoop install magpie` | 多架构 exe 便携 | 0.1.8202 | 2026-11-03 | 2027-01-01 |
 | 57 | [XL Translator](https://github.com/KlaraGraff/XL_Translator) — 大模型文档翻译工具（Excel / Word / PDF / CAD，双语对照 + 翻译记忆库） | `scoop install xltranslator` | NSIS 解包 | 11.6.0 | 2026-10-31 | 2026-12-29 |
 | 58 | [DashBeam](https://github.com/tonyantony300/dashbeam) — 近距离与跨网络文件分享工具 | `scoop install dashbeam` | 多架构 zip 便携 | 0.7.4 | 2026-10-31 | 2026-12-19 |
 | 59 | [EditHere](https://github.com/Inginnng/EditHere) — 截图/标注并直接让 AI 调整布局的桌面工具 | `scoop install edithere` | zip 便携 | 0.14.26 | 2026-10-30 | 2026-12-21 |
@@ -165,9 +165,9 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 63 | [MiHome-Windows](https://github.com/huanyuejue/MiHome-Windows) — 米家设备 Windows 桌面控制端（扫码登录，本地查看/控制设备） | `scoop install mihome` | zip 便携 | 0.5.0 | 2026-10-28 | 2026-11-02 |
 | 64 | [MiniDock](https://github.com/wang01116/MiniDock) — 极简 Windows dock 栏工具 | `scoop install minidock` | 单 exe | 4.1.5 | 2026-10-28 | 2026-12-30 |
 | 65 | [sdkm](https://github.com/borenchan/sdkmate) — 全栈开发者的跨平台 SDK 版本管理器：Java / Node.js / Python / Maven / Go 等 40+ 工具一键安装与切换（Rust 编写，约 4MB 单文件） | `scoop install sdkm` | zip 便携 | 0.6.8 | 2026-10-24 | 2026-12-21 |
-| 66 | [网易UU远程](https://uuyc.163.com/) — 超低延迟的远程控制工具（Windows / macOS / iOS / Android / TV） | `scoop install uuyc` | NSIS 安装器 | 4.52.3 | 2026-10-10 | 2027-01-01 |
+| 66 | [网易UU远程](https://uuyc.163.com/) — 超低延迟的远程控制工具（Windows / macOS / iOS / Android / TV） | `scoop install uuyc` | NSIS 安装器 | 4.54.0 | 2026-10-10 | 2027-01-01 |
 | 67 | [evanOCR](https://github.com/duyuanfu/evan-ocr) — C++ 写了一款比 Snipaste/PixPin 更爽的免费截贴图 OCR 神器 | `scoop install evanocr` | zip 便携 | 1.2.1 | 2026-10-18 | 2026-11-26 |
-| 68 | [Sunpack](https://github.com/Qinjingxue/Sunpack) — Windows 全自动压缩包处理工具：后台监控文件夹、自动识别并解压、递归处理与崩溃恢复 | `scoop install sunpack` | 多架构 Inno 解包 | 1.5.10 | 2026-10-15 | 2027-01-01 |
+| 68 | [Sunpack](https://github.com/Qinjingxue/Sunpack) — Windows 全自动压缩包处理工具：后台监控文件夹、自动识别并解压、递归处理与崩溃恢复 | `scoop install sunpack` | 多架构 Inno 解包 | 1.5.11 | 2026-10-15 | 2027-01-01 |
 | 69 | [SVCode](https://github.com/mnigc/SVCode) — 轻量的「编辑优先」文本与代码编辑器（内置预览，Windows 优先） | `scoop install svcode` | Tauri 解包 | 0.3.2 | 2026-10-14 | 2026-10-14 |
 | 70 | [知语输入法](https://github.com/w3c0929/zhiyi_ime) — 知意输入法的自研进阶版（语音输入 / 划词翻译等，与知意输入法可共存）：自管理式安装器 script 形态装到 persist + 注册 IME | `scoop install zhiyuime` | 安装器注册 | 1.7.80 | 2026-10-14 | 2026-12-11 |
 | 71 | [StarPie](https://github.com/Star-Pie/StarPie) — 现代化 Windows 鼠标轮盘手势系统：按住键呼出轮盘、自定义手势动作与快捷键（Lightweight 便携版 zip） | `scoop install starpie` | zip 便携 | 2.0.1 | 2026-10-13 | 2026-12-13 |
@@ -184,7 +184,7 @@ Windows 7 自带的 PowerShell 版本过旧，需先安装 WMF 5.1：
 | 82 | [moonup](https://github.com/chawyehsu/moonup) — MoonBit 多版本管理器（Manage multiple MoonBit installations with ease） | `scoop install moonup` | zip 便携 | 0.7.0 | 2026-10-10 | 2026-12-03 |
 | 83 | [RustMusic](https://github.com/LingyunStudio/RustMusic) — 精美的高性能桌面音乐播放器（Rust + Tauri 2 + React）：本地曲库 / 网易云 / QQ 音乐 / QRC 逐字歌词 / 桌面歌词 / 10 段均衡器 | `scoop install rustmusic` | Inno 解包 | 1.0.2 | 2026-10-10 | 2027-01-01 |
 | 84 | [Kazumi](https://github.com/Predidit/Kazumi) — 基于自定义规则的番剧采集 APP（流媒体在线观看、弹幕、实时超分辨率） | `scoop install kazumi` | zip 便携 | 2.5.2 | 2026-10-10 | 2026-12-29 |
-| 85 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | NSIS 解包 | 1.1.0 | 2026-10-10 | 2026-12-26 |
+| 85 | [VTracer](https://github.com/visioncortex/vtracer) — 位图转矢量图工具（Raster to Vector Graphics Converter） | `scoop install vtracer` | NSIS 解包 | 1.1.0 | 2026-10-10 | 2027-01-01 |
 | 86 | [OilGit](https://github.com/oil-oil/oil-git) — 面向 AI 项目开发者的只读 Git 可视化桌面应用（Windows / macOS） | `scoop install oilgit` | Tauri 解包 | 0.1.0-test.1 | 2026-10-10 | 2026-10-10 |
 | 87 | [AnClicker](https://github.com/714248411/AnClicker) — Windows 自动化工作台：表格与流程图双编辑、可拖拽指令、深浅主题和长循环缓存保护 | `scoop install anclicker` | zip 便携 | 1.9.5 | 2026-10-10 | 2026-12-17 |
 | 88 | [Xtranslate](https://github.com/hopechen067/Xtranslate) — 中英互译输入法：热键呼出、打字即译、回车粘贴、口语化 | `scoop install xtranslate` | NSIS 解包 | 0.1.6 | 2026-10-10 | 2026-10-10 |
