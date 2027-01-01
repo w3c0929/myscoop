@@ -703,8 +703,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* 8efe148 (HEAD -> main) 新增收录 motty 0.5.23（SSH/SFTP/VNC 原生桌面客户端）+ motty-data 持久化到 persist
-* cd50ded (origin/main, origin/HEAD) progress.md 更新提交历史
+* dc4e469 (HEAD -> main) 同步 README 第三方版本与日期列
+* 702b45f 自动更新第三方软件
+* cc28fb8 (origin/main) winshun: update to 0.99.41
+* 01fffcb progress.md 更新提交历史
+* 8efe148 新增收录 motty 0.5.23（SSH/SFTP/VNC 原生桌面客户端）+ motty-data 持久化到 persist
+* cd50ded progress.md 更新提交历史
 * 5ac7cda 同步 README 第三方版本与日期列
 * cebdd81 自动更新第三方软件
 * 8a8bce0 progress.md 更新提交历史
@@ -1147,7 +1151,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
+* 627ebd6 winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
