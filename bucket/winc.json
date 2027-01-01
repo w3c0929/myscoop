@@ -2,7 +2,7 @@
     "version": "0.4.408",
     "description": "Winc is built with Rust and its own rendering engine: it starts in 0.1 seconds and uses just 52 MB of memory with 100,000 lines open. Multiple cursors, find and replace, and side-by-side diffs are all there, and every keystroke and scroll responds instantly.",
     "homepage": "https://winc.si",
-    "license": "Apache-2.0",
+    "license": "GPL-3.0",
     "checkver": {
         "github": "https://github.com/DEEIX-AI/Winc"
     },
