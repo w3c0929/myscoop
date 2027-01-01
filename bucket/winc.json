@@ -15,6 +15,7 @@
             "winc"
         ]
     ],
+    "persist": "data",
     "autoupdate": {
         "url": "https://github.com/DEEIX-AI/Winc/releases/download/v$version/Winc-$version-windows-x64-portable.zip",
         "hash": {
