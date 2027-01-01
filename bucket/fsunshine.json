@@ -1,5 +1,5 @@
 {
-    "version": "2027.101.192745.杂鱼",
+    "version": "2027.101.202248.杂鱼",
     "description": "Sunshine fork: an enhanced sunshine, a self-hosted game streaming host for Moonlight with HDR10/HDR Vivid, virtual displays, advanced audio, optimized encoders, and a modern control panel.",
     "homepage": "https://www.alkaidlab.com",
     "license": "GPL-3.0",
@@ -7,8 +7,8 @@
         "github": "https://github.com/AlkaidLab/foundation-sunshine",
         "tag_regex": "^v(\\d+\\.\\d+\\.\\d+\\.杂鱼)$"
     },
-    "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v2027.101.192745.%E6%9D%82%E9%B1%BC/Sunshine.v2027.0101.Portable-x64.zip",
-    "hash": "sha256:97f49ae092b700d56498666a50b81539d2eff11454bc9f33440aa2d98b78eeae",
+    "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v2027.101.202248.%E6%9D%82%E9%B1%BC/Sunshine.v2027.0101.Portable-x64.zip",
+    "hash": "sha256:749926a022429d4f4ee9498e6926e6704ecc6ee5726e62e3857532bbae8c6a13",
     "autoupdate": {
         "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v$version/Sunshine.v2027.0101.Portable-x64.zip"
     },

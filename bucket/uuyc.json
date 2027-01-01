@@ -1,10 +1,10 @@
 {
-    "version": "4.52.1",
+    "version": "4.54.0",
     "description": "网易UU远程（GameViewer）：超低延迟的远程控制工具，支持 Windows / macOS / iOS / Android / TV",
     "homepage": "https://uuyc.163.com/",
     "license": "Freeware",
     "url": "https://api.nrd.nie.163.com/api/v1/release/dl/1?channel=gwqd#/uuyc-setup.exe",
-    "hash": "sha256:28d5fd650e67d5ad88c68553a799ccb947b563183bdd3370364183601242bf00",
+    "hash": "sha256:3aa31b7429a67e1cb382772aee1dbe5c004e96c6d6c72b8ef0cad6103af64ee6",
     "installer": {
         "args": [
             "/S"
