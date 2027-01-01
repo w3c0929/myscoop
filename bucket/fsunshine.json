@@ -1,0 +1,29 @@
+{
+    "version": "2027.101.102732.杂鱼",
+    "description": "Sunshine fork: an enhanced sunshine, a self-hosted game streaming host for Moonlight with HDR10/HDR Vivid, virtual displays, advanced audio, optimized encoders, and a modern control panel.",
+    "homepage": "https://www.alkaidlab.com",
+    "license": "GPL-3.0",
+    "checkver": {
+        "github": "https://github.com/AlkaidLab/foundation-sunshine",
+        "tag_regex": "^v(\\d+\\.\\d+\\.\\d+\\.杂鱼)$"
+    },
+    "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v2027.101.102732.%E6%9D%82%E9%B1%BC/Sunshine.v2027.0101.Portable-x64.zip",
+    "hash": "sha256:c45ed0421ce8c6440b8fc2bbd2e7f4efef8ee27870999d851d88a76cb1cf677b",
+    "autoupdate": {
+        "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v$version/Sunshine.v2027.0101.Portable-x64.zip"
+    },
+    "extract_dir": "Sunshine",
+    "persist": "config",
+    "bin": "sunshine.exe",
+    "shortcuts": [
+        [
+            "sunshine.exe",
+            "fsunshine"
+        ]
+    ],
+    "notes": [
+        "首次运行前必须先运行便携目录里的 install_portable.bat（需要管理员权限，按提示确认）完成驱动、防火墙规则与登录自启动等初始化，成功后再启动 sunshine.exe；直接启动 sunshine.exe 会跳过这些步骤。",
+        "上游说明便携版仅供多开/测试等特殊需求，一般场景建议用官方 WindowsInstaller.exe 安装版；升级或移动前先退出 Sunshine 并备份 config 目录。",
+        "配置、应用列表、配对信息与日志都在程序同目录 config 文件夹，已持久化到 D:\\scoop\\persist\\fsunshine\\config，升级不丢配置。"
+    ]
+}
