@@ -711,9 +711,11 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* dd581f6 (HEAD -> main) 同步 README 第三方版本与日期列
+* c6c1ed9 (HEAD -> main) handy/ms-gamebar: 新增禁用/启用 Xbox Game Bar 脚本（用户自放），README 目录树同步
+* 8557355 (origin/main, origin/HEAD) progress.md 更新提交历史
+* dd581f6 同步 README 第三方版本与日期列
 * 7607976 自动更新第三方软件
-* 484adc7 (origin/main) progress.md 更新提交历史
+* 484adc7 progress.md 更新提交历史
 * 65f40eb 新增收录 fsunshine（Foundation Sunshine 2027.101.102732.杂鱼）：notes 注明首次运行需 install_portable.bat，修正 tag_regex/autoupdate 与 persist(config) 并迁移配置
 * e157ad5 progress.md 更新提交历史
 * 516aa0a winc: 许可证按上游最新更正为 GPL-3.0
@@ -1171,7 +1173,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 winshun: Update to version 0.94.2
+* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
