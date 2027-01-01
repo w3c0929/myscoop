@@ -554,7 +554,8 @@ myscoop/
 │   ├── Install-FontSystemWide.ps1  ← 用户级字体提升为系统级
 │   ├── cd-comfyui.bat / cd-models.bat ← ComfyUI 启动 / models 目录快捷跳转
 │   ├── down-node.bat / down-node.py ← ComfyUI 插件批量安装器
-│   └── VMwareWorkstation-OneClick-ZH-v1.2.4.bat ← VMware Workstation 一键汉化工具 v1.2.4（内嵌汉化包，双击即用）
+│   ├── VMwareWorkstation-OneClick-ZH-v1.2.4.bat ← VMware Workstation 一键汉化工具 v1.2.4（内嵌汉化包，双击即用）
+│   └── ms-gamebar/                  ← 禁用/启用 Xbox Game Bar：Run_As_Admin_Disable_Gamebar.bat / Run_As_Admin_Enable_Gamebar.bat（管理员运行）
 └── README.md                       ← 此文件
 ```
 
