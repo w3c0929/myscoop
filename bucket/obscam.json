@@ -1,0 +1,23 @@
+{
+    "version": "0.4.0",
+    "description": "An open-source screen recorder",
+    "homepage": "https://github.com/cubeww/obscam",
+    "license": "GPL-3.0",
+    "checkver": {
+        "github": "https://github.com/cubeww/obscam"
+    },
+    "url": "https://github.com/cubeww/obscam/releases/download/v0.4.0/Obscam-0.4.0-windows-x64.zip",
+    "hash": "sha256:8d2cda7daddacbe982660d33538717b56e00aefe81bec304f21fda22f9593426",
+    "autoupdate": {
+        "url": "https://github.com/cubeww/obscam/releases/download/v$version/Obscam-$version-windows-x64.zip",
+        "extract_dir": "Obscam-$version-windows-x64"
+    },
+    "extract_dir": "Obscam-0.4.0-windows-x64",
+    "bin": "bin/64bit/obscam.exe",
+    "shortcuts": [
+        [
+            "bin/64bit/obscam.exe",
+            "obscam"
+        ]
+    ]
+}

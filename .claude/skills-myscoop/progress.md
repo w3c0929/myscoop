@@ -10,11 +10,11 @@ scoop bucket add myscoop https://github.com/w3c0929/myscoop.git
 
 GitHub: https://github.com/w3c0929/myscoop
 
-## 当前状态（截至 2027-01-01）
+## 当前状态（截至 2027-01-02）
 
-- **收录软件总数**: 213 款
+- **收录软件总数**: 214 款
 - **本地维护（自托管 Release）**: 86 款
-- **第三方官方（引用原项目 Release）**: 127 款
+- **第三方官方（引用原项目 Release）**: 128 款
 
 ## 脚本能力（myscoop-update.py 最新）
 
@@ -417,6 +417,8 @@ ustfrp`，不再生成 `client.toml`，也不复制/共用 frp 的配置。`bin`
 - **新增收录 fsunshine（Foundation Sunshine 2027.101.102732.杂鱼）+ 静态修正与 config 持久化（2027-01-01）**：第三方官方 `AlkaidLab/foundation-sunshine`（GPL-3.0，约 9.8k stars，官网 alkaidlab.com），Sunshine 增强分支（Moonlight 游戏串流主机：HDR10/HDR Vivid、虚拟显示器、高级音频、优化编码器与新控制面板；Windows 便携版 zip）。用户提供 `bucket/fsunshine.json` 并确认已安装测试——按规则 28 **静态检查并修正**：① release `v2027.101.102732.杂鱼`（prerelease，latest 正式版仍为 2026.1202）资产 `Sunshine.v2027.0101.Portable-x64.zip`（65,584,429 字节）digest `sha256:c45ed042…` 与清单 hash 一致；license GPL-3.0 与仓库一致；② **checkver 修正**：上游最新 2027.101 为 prerelease，`checkver.github` 走 `/releases/latest` 会取到旧正式版 2026.1202 导致下次 CI 降级/告警 → 增 `"tag_regex": "^v(\d+\.\d+\.\d+\.杂鱼)$"` 纳入 prerelease（releases 列表首个匹配 v2027.101.102732.杂鱼）；③ **autoupdate 修正**：原模板 `Sunshine.v$version.Portable-x64.zip` 与资产名（tag 含时间/杂鱼、资产只用日期 `v2027.0101`）不符 → 改为 `v$version/Sunshine.v2027.0101.Portable-x64.zip`（`_norm_base` 数字归一化可命中后续日期资产）；④ **persist 修正与迁移**：原 `"persist": "data"` 错误（上游启动说明与实测：settings/apps/credentials/配对/日志都在 `config` 目录，`data` 为空）→ 改为 `"persist": "config"`；关闭正在运行的 Sunshine（sunshine-gui.exe / sunshine.exe）后把 `current\config` 完整移至 `D:\scoop\persist\fsunshine\config` 并建 junction（已验证 LinkType=Junction、persist config 205M 21 项完整，清理旧空 `data` junction 与 `persist\fsunshine\data`），同步更新已安装副本 `current\scoop-manifest.json`；⑤ 按用户要求 notes 首条写明**首次运行前必须先运行便携目录里的 install_portable.bat（管理员确认）**，并提示便携版仅特殊需求/升级前备份 config；⑥ `extract_dir: Sunshine`、bin/shortcuts `sunshine.exe` 按用户已验证保留。README 第三方表置顶 + 全表重编号（126→127），计数 212→213（第三方 126→127，本地 86 不变），新行链接指向引用仓库（规则 22）。
 
 - **handy/ms-gamebar 新增禁用/启用 Xbox Game Bar 脚本（2027-01-01）**：用户在 `handy/ms-gamebar/` 放入 `Run_As_Admin_Disable_Gamebar.bat`（614 字节，向 HKCR\ms-gamebar 与 HKCR\ms-gamebarservices 写 URL 协议并设 NoOpenWith / shell\open\command → 禁用 Game Bar）与 `Run_As_Admin_Enable_Gamebar.bat`（356 字节，恢复协议默认值并删除 NoOpenWith / shell 键 → 启用）。按 handy/ 归用户所有的约定**原样提交**（未修改/删除任何文件，按要求提交推送）；同目录另有一个由禁用脚本 `2>&1 >` 重定向产生的 `` 文件（40 字节，内容 "The operation completed successfully."）也按原样一并提交，已在回复提示用户。README handy 目录树补 `ms-gamebar/` 条目；版本次数与收录计数不变，`--check` 通过。
+
+- **新增收录 obscam（Obscam 0.4.0）（2027-01-02）**：第三方官方 `cubeww/obscam`（GPL-3.0，约 26 stars），开源 Windows x64 屏幕/游戏/设备/音频录制工具（C++20 + Qt 6 Widgets + libobs + FFmpeg；无水印、无时长限制、无遥测，支持 NVENC/QSV/AMF 硬件编码与 CPU 编码、恢复 MP4/MKV、双语界面等）。用户提供 `bucket/obscam.json` 并确认已验证——按规则 28 **仅静态检查**：JSON 合法；仓库非 fork、非 archived、license GPL-3.0 与清单一致；release `v0.4.0`（2026-12-27，latest 正式版）资产 `Obscam-0.4.0-windows-x64.zip`（56,523,674 字节）digest `sha256:8d2cda7d…` 与清单 hash **逐字一致**（该 release 唯一 Windows 资产）；checkver `github` 取 latest 正常；autoupdate 模板 `v$version/Obscam-$version-windows-x64.zip` 与 extract_dir `Obscam-$version-windows-x64` 与资产名/实际解压目录一致；`bin`/shortcuts `bin/64bit/obscam.exe` 与安装目录一致。**配置持久化排查（用户要求）**：程序目录 `data\`（libobs effect、obs-plugins 资源等 7.5M）属于随包运行资源而非用户数据，**不应 persist**；用户配置实际保存在 `%APPDATA%\Obscam`（config.json 10KB、plugin_config、logs，另有无大小写的同一目录），位于 Scoop 管理的 app 目录之外，`scoop update/uninstall obscam` 均不会动 → **无需 `persist` 字段**（并非漏配，未改动清单）。README 第三方表置顶 + 全表重编号（127→128），计数 213→214（第三方 127→128，本地 86 不变），新行日期 2027-01-02。
 
 - **HTTP 5xx 重试范围扩大到全部 5xx（2026-11-26）**：CI 报 `[错误] dsh.json: checkver 页面抓取失败: HTTP Error 525: SSL Handshake Failed with Origin Server`。`525` 是 Cloudflare 边缘与源站 TLS 握手失败的**瞬时错误**，本机实测同地址 HTTP 200（版本仍为 `0.2.2-rc.5`，与清单一致，无需更新）。根因：`fetch_json`/`fetch_text` 的白名单只含 `(429,500,502,503,504)`，525 等其它 5xx 直接抛出、不重试。修复为 `429 or 500<=code<600`，两函数同时生效；单测验证 525 三次后成功、404 不重试；`test_guards`/`test_static_au`/`test_check_struct` 全部 ALL PASS。
 
