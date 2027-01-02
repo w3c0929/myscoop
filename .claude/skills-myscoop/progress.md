@@ -713,9 +713,12 @@ scoop cat myscoop/appname
 每次提交完成后，将 `git log --oneline --decorate --graph --decorate-refs-exclude=refs/tags/*` 输出更新到此处（必须排除标签装饰——95 个 release 锚点标签全指向同一快照提交，不排除时该行可达数千字符）：
 
 ```
-* ac9dbed (HEAD -> main) 同步 README 第三方版本与日期列
+* 99461dd (HEAD -> main) handy/ms-gamebar: 禁用脚本输出残留文件内容更新（用户操作，原样提交）
+* 79e5100 新增收录 obscam 0.4.0（开源录屏/游戏录制工具）：README 第三方表置顶并重编号（127→128），计数 213→214
+* 837e96d (origin/main, origin/HEAD) progress.md 更新提交历史
+* ac9dbed 同步 README 第三方版本与日期列
 * 625b862 自动更新第三方软件
-* 725c068 (origin/main) progress.md 更新提交历史
+* 725c068 progress.md 更新提交历史
 * 44d3d39 同步 README 第三方版本与日期列
 * 668f242 自动更新第三方软件
 * 37d02d9 progress.md 更新提交历史
@@ -1193,7 +1196,7 @@ scoop cat myscoop/appname
 * e93d287 progress.md 更新提交历史
 * 62b800d 同步 README 第三方版本与日期列
 * cd41901 自动更新第三方软件
-* 627ebd6 winshun: Update to version 0.94.2
+* 627ebd6 (backup-20261215-ghx) winshun: Update to version 0.94.2
 * c5c9732 progress.md 更新提交历史
 * f8efd61 同步 README 第三方版本与日期列
 * 1e403c8 自动更新第三方软件
